@@ -5,6 +5,8 @@ description: Make a vertical animated story Short (1080x1920, 30 fps) where flat
 
 # 3D cutout Shorts
 
+**This repository is for the US motivation channel only: read `channels/motivation/` (RULES, STATUS, NOTES) first. Its rules win over the Hindi/English lines below.**
+
 The full skill is the root of this repository. Read, in this order, before doing anything else (planning, scripts, animation,
 rendering, anything):
 0. `START_HERE.md` (repository root): the last Short, the latest rules, the don't-repeat list. Start your first reply with its

@@ -3,7 +3,7 @@
     python3 tools/channels.py commit   what is about to be committed: one channel at a time, no new video files (runs by itself: tools/hooks/)
     python3 tools/channels.py all      the whole repository: every film has one channel, every rule and batch is on its own side
     python3 tools/channels.py list     which film belongs to which channel
-A Hindi film's folder holds lang.txt with "hi"; every other film is English."""
+A US motivation film's folder holds channel.txt with "motivation"; a Hindi film's folder holds lang.txt with "hi"; every other film is English."""
 import json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FILM = ('.mp4', '.mov', '.webm', '.mkv', '.avi', '.m4v')
 # film files that were on GitHub before this rule, put there at the user's request
@@ -15,10 +15,11 @@ def text(p):      # as it will be committed, else as it was (a deleted file stil
     return git('show', f':{p}') or git('show', f'HEAD:{p}')
 def side(p):
     """'hindi', 'english', or None for the engine both share."""
-    m = re.match(r'(?:channels/|inspector/calm/|inspector/MEASURED-|inspector/)(hindi|english)(?:/|\.|$)', p)
+    m = re.match(r'(?:channels/|inspector/calm/|inspector/MEASURED-|inspector/)(hindi|english|motivation)(?:/|\.|$)', p)
     if m: return m.group(1)
     if p.startswith(HINDI_ONLY): return 'hindi'
     m = re.match(r'videos/([^/]+)/', p)
+    if m and text(f'videos/{m.group(1)}/channel.txt').strip() == 'motivation': return 'motivation'
     if m: return 'hindi' if text(f'videos/{m.group(1)}/lang.txt').strip() == 'hi' else 'english'
     m = re.match(r'inspector/batches/([^/]+)/', p)
     if m:
@@ -28,8 +29,8 @@ def commit():
     bad = []; new = git('diff', '--cached', '--name-only', '--diff-filter=ACMR').split('\n'); every = git('diff', '--cached', '--name-only').split('\n')
     bad += [f'a finished film may not go to GitHub, only its code: {p}' for p in new if p.lower().endswith(FILM)]
     merging = os.path.exists(os.path.join(ROOT, git('rev-parse', '--git-path', 'MERGE_HEAD').strip() or '-'))
-    s = {'hindi': [], 'english': []}; [s[c].append(p) for p in every if p and (c := side(p))]
-    if s['hindi'] and s['english'] and not merging: bad.append('Hindi and English in one commit: make two commits, and check that no instruction crossed over\n    Hindi:   ' + ', '.join(s['hindi'][:4]) + '\n    English: ' + ', '.join(s['english'][:4]))
+    s = {'hindi': [], 'english': [], 'motivation': []}; [s[c].append(p) for p in every if p and (c := side(p))]
+    if sum(map(bool, s.values())) > 1 and not merging: bad.append('two channels in one commit: make one commit per channel, and check that no instruction crossed over\n    ' + '\n    '.join(f'{c}: ' + ', '.join(v[:4]) for c, v in s.items() if v))
     return bad
 def whole():
     bad = []; files = git('ls-files').split('\n'); own = {'english': r'E\d+|EN-', 'hindi': r'H\d+|HI-'}
@@ -47,7 +48,7 @@ def whole():
 if __name__ == '__main__':
     a = sys.argv[1] if len(sys.argv) > 1 else ''
     if a == 'list':
-        for c in ('english', 'hindi'): print(f'{c}: ' + ', '.join(sorted({p.split('/')[1] for p in git('ls-files', 'videos').split('\n') if p.count('/') > 1 and side(p) == c})))
+        for c in ('motivation', 'english', 'hindi'): print(f'{c}: ' + ', '.join(sorted({p.split('/')[1] for p in git('ls-files', 'videos').split('\n') if p.count('/') > 1 and side(p) == c})))
         sys.exit()
     if a not in ('commit', 'all'): sys.exit(__doc__)
     bad = commit() if a == 'commit' else whole()

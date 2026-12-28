@@ -1,4 +1,11 @@
-# 3D Cutout Shorts (three.js)
+# 3D Cutout Shorts Motivation (three.js)
+
+> **This repository is for one channel: the US motivation channel** (user, 28 Dec 2026). It is a copy of `3d-cutout-shorts`.
+> - Rules, status and research: `channels/motivation/` (`RULES.md`, `STATUS.md`, `NOTES.md`). Read all three before anything else. They win over anything below.
+> - Made for a US audience, without a narrator: never ask "Hindi or English?" or offer a Hindi, horror or Story Not Heard film here.
+> - `channels/hindi/`, `channels/english/`, `brand/` and the older films in `videos/` came with the copy. Their code may be read as building examples; their rules, looks and names are never used.
+> - Where a page below says "the channel's folder", it means `channels/motivation/`. New instructions are saved there.
+> - Consent before any render, QA before showing anything, one steady continuous camera, real steps and "cloud or PC?" all still hold.
 
 > **Using this repository:** this is the permanent home of the `3d-cutout-shorts` skill. Start a new chat with Claude, link this
 > repository and ask for a Short ("make a 3D cutout Short about a true story"). Claude reads `STANDING_ORDERS.md`, `SKILL.md`

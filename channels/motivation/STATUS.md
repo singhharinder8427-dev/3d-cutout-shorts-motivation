@@ -1,0 +1,15 @@
+# US motivation channel: where things stand
+
+**Finished films:** none yet.
+
+**Scripts written, waiting for the user (28 Dec 2026):**
+
+| Folder | Title | State |
+|---|---|---|
+| `videos/seat-for-dad/` | The Seat He Saved for Dad | draft, not approved |
+| `videos/outside-the-gym/` | He Couldn't Leave the Car | draft, not approved |
+| `videos/rejection-planes/` | She Got 87 Rejection Letters | draft, not approved; paper planes may remind people of Disney's *Paperman* |
+
+**Next:** the user picks one, then storyboard (STOP 3), build, board (STOP 4), render. Nothing has been rendered.
+
+**Open questions for the user:** the channel's name; a recurring hero or new people each time.

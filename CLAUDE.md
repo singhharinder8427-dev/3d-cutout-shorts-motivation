@@ -1,4 +1,11 @@
-# 3D cutout Shorts: the skill lives in this repository
+# 3D cutout Shorts Motivation: the US motivation channel
+
+> **This repository is for one channel: the US motivation channel** (user, 28 Dec 2026). It is a copy of `3d-cutout-shorts`.
+> - Rules, status and research: `channels/motivation/` (`RULES.md`, `STATUS.md`, `NOTES.md`). Read all three before anything else. They win over anything below.
+> - Made for a US audience, without a narrator: never ask "Hindi or English?" or offer a Hindi, horror or Story Not Heard film here.
+> - `channels/hindi/`, `channels/english/`, `brand/` and the older films in `videos/` came with the copy. Their code may be read as building examples; their rules, looks and names are never used.
+> - Where a page below says "the channel's folder", it means `channels/motivation/`. New instructions are saved there.
+> - Consent before any render, QA before showing anything, one steady continuous camera, real steps and "cloud or PC?" all still hold.
 
 **The Inspector Engine** (approved by the user, 27 Dec 2026) sits on top of everything below. If the user says "Inspector", "Inspector Engine" or asks for several Shorts made automatically, read `inspector/README.md` and `inspector/PARENT.md` first.
 If your first message says you are a maker in the Inspector Engine, read `inspector/MAKER.md` first; if it says you are the Inspector, read only `inspector/INSPECT.md` and what it names. In every other chat ignore the folder: the rules below are unchanged.

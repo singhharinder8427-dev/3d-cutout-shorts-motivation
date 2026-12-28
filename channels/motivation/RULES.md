@@ -1,0 +1,23 @@
+# US motivation channel: rules for this channel only
+
+Name of the channel: not chosen yet. This repository is for this channel. `channels/hindi/` and `channels/english/` came with the copy; never read or apply their rules here.
+
+**From the user**
+- **M1 (28 Dec 2026): made for a US audience.** "I say we make for US audience, Indian audience will see anyway." No Hindi version, no Hindi voice, no Hindi text.
+- **M2 (28 Dec 2026): this channel has its own repository,** a copy of `3d-cutout-shorts`.
+
+**Proposed with the first three scripts (Claude's suggestions from the research; not yet confirmed by the user)**
+- **P1: no narrator and no captions.** The picture tells the story. At most six short English words on screen, as real things in the scene (a sign, a stamp, a scoreboard).
+- **P2: 25 to 40 seconds.** The problem is clear in the first second, the turn comes near the end, and the last picture runs into the first.
+- **P3: one object carries the lesson** and is in the first and the last scene.
+- **P4: a real story, not a template.** No "X vs Y, Day 1 to Day 100" films. YouTube does not pay channels whose videos feel interchangeable, and that format is already copied everywhere.
+- **P5: American places and situations,** with feelings anyone in the world understands.
+
+**How the shared rules apply to a film without a voice**
+- `STANDING_ORDERS.md` holds, except where it speaks of words: §4c (voice, captions, lips) and "camera lands on the spoken word" become: every camera move and every change of feeling lands on an **action or a sound**.
+- §14 ("Hindi or English?") is answered: US, no words.
+- `SCRIPT_GENERATOR.md` and `tools/script-check.mjs` are for narrated true stories. A film here has `story.md` instead of `script.txt`: beats with time, picture and sound.
+- Sound carries these films, so ask the user about music and effects when the story is approved (§11).
+- §25 (new people and places every Short) stands. The research suggests a recurring hero could win more subscribers; ask the user before changing it.
+
+**Folder of a film:** `videos/<slug>/` with `channel.txt` holding `motivation`, `title.txt`, `story.md`.

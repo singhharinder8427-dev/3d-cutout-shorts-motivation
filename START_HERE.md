@@ -1,5 +1,12 @@
 # START HERE: read this before anything else
 
+> **This repository is for one channel: the US motivation channel** (user, 28 Dec 2026). It is a copy of `3d-cutout-shorts`.
+> - Rules, status and research: `channels/motivation/` (`RULES.md`, `STATUS.md`, `NOTES.md`). Read all three before anything else. They win over anything below.
+> - Made for a US audience, without a narrator: never ask "Hindi or English?" or offer a Hindi, horror or Story Not Heard film here.
+> - `channels/hindi/`, `channels/english/`, `brand/` and the older films in `videos/` came with the copy. Their code may be read as building examples; their rules, looks and names are never used.
+> - Where a page below says "the channel's folder", it means `channels/motivation/`. New instructions are saved there.
+> - Consent before any render, QA before showing anything, one steady continuous camera, real steps and "cloud or PC?" all still hold.
+
 **Rule (user, 20 Dec 2026): before you plan, research, write a script, storyboard, build, animate, render or even answer a
 question about a Short, read the instructions below.** No exceptions, every chat, every task, every revision. The point: you
 know what we did last time, what the latest instructions are, and what must not be repeated.
