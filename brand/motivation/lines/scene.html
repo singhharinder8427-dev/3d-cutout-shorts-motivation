@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#000}canvas{display:block}svg{position:absolute;width:0;height:0}</style><svg><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg><canvas id=o width=1080 height=1920></canvas>
+<script type="module">
+// The same moment five times (?s=1..5): only the way the world is outlined changes
+import {hero,defs} from './hero.js';import {full,set,S0,neck,U} from './body.js';import * as F from '/kit/flat2d/world.js';
+const s=+new URLSearchParams(location.search).get('s')||1,{W,H}=F,g=document.getElementById('o').getContext('2d'),GY=1258,Z=300,R=F.rng(21),I=[],T=6.283;
+const add=(d,fill,p,o={})=>{const q=new Path2D();p(q);I.push({d,fill,q,...o})},poly=a=>q=>{a.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.closePath()},rect=(x,y,w,h)=>q=>q.rect(x,y,w,h),gear=(x,y,r,n=12)=>q=>{for(let i=0;i<n*4;i++){const a=i/(n*4)*T,k=r*(i%4<2?1:.85);q.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k)}q.closePath();q.moveTo(x+r*.4,y);q.arc(x,y,r*.4,0,T)};
+// far away: a sleeping machine hall
+for(const[x,w,h]of[[-40,150,1100],[150,96,860],[300,170,1010],[560,120,1180],[735,150,900],[930,190,1060]]){add(0,'f0',rect(x,GY-h,w,h));for(let i=0;i<5;i++)for(let j=0;j<2;j++)if(R()<.5)add(0,'f0b',rect(x+w*.2+j*w*.36,GY-h+70+i*120,w*.2,52))}
+// nearer: cog wheels, pipes, chains, a lamp
+add(1,'f1',gear(190,430,215));add(1,'f1',gear(915,300,150,10));add(1,'f1',rect(-10,640,1100,34));add(1,'f1',rect(-10,700,1100,14));for(const x of[80,430,700,1010])add(1,'f1',rect(x-16,626,32,102));add(1,'f1',rect(488,-10,60,650));add(1,'f1',rect(476,300,84,30));add(1,'f1',rect(476,520,84,30));
+for(const x of[330,650])for(let i=0;i<9;i++)add(1,'f1',q=>q.ellipse(x,i*44-6,i%2?7:12,25,0,0,T),{fr:1});
+for(const x of[330,650])add(1,'f1',q=>{q.moveTo(x-10,390);q.lineTo(x+10,390);q.lineTo(x+10,440);q.arc(x-4,456,24,-.6,2.6)},{});
+// the road
+add(2,'f2',rect(-20,GY,1120,700));for(const x of[60,540,1020])add(2,'f2',rect(x-240,GY+18,480,150));for(const x of[60,540,1020])for(const k of[-216,216])add(2,'f2b',q=>q.arc(x+k,GY+48,8,0,T));add(2,'f2',rect(-20,GY+190,1120,26));for(let i=0;i<8;i++)add(2,'f2',poly([[i*150-40,GY+216],[i*150+50,GY+216],[i*150+5,GY+330]]));
+// the wreck of the fan: the ring burst in two, blades everywhere, the bar still in it
+const arc=(x,y,rx,ry,a,b,w,rot=0)=>q=>{const c=Math.cos(rot),n=Math.sin(rot),P=(k,t)=>{const u=Math.cos(t)*rx*k,v=Math.sin(t)*ry*k;return[x+u*c-v*n,y+u*n+v*c]};for(let i=0;i<=30;i++)q.lineTo(...P(1,a+(b-a)*i/30));const e=P(.93,b);q.lineTo(e[0]+9,e[1]-16);for(let i=30;i>=0;i--)q.lineTo(...P(w,a+(b-a)*i/30));q.closePath()};
+add(2,'f3',arc(700,880,150,420,-1.5,1.05,.84,.16));add(2,'f3b',arc(742,884,150,420,-1.5,1.05,.93,.16));add(2,'f3',arc(505,1262,250,120,3.5,6.05,.80,-.05));
+add(2,'f3',poly([[690,GY],[860,GY],[815,1130],[770,1150],[735,1105]]));const blade=(x,y,l,w,r)=>q=>{const c=Math.cos(r),n=Math.sin(r),p=(u,v)=>[x+u*c-v*n,y+u*n+v*c];q.moveTo(...p(0,-w*.3));q.quadraticCurveTo(...p(l*.5,-w),...p(l,-w*.7));q.lineTo(...p(l*.94,w*.1));q.lineTo(...p(l,w*.6));q.quadraticCurveTo(...p(l*.5,w*.7),...p(0,w*.3));q.closePath()};
+add(2,'f4',blade(560,1238,190,46,-.12));add(2,'f4',blade(330,1236,150,40,.05));add(2,'f4',blade(690,820,175,44,-2.2));add(2,'f4',blade(800,560,170,44,-.9));add(2,'f4',blade(610,470,140,38,-2.4));add(2,'f5',poly([[560,1010],[566,996],[850,1086],[845,1100]]));
+for(let i=0;i<26;i++){const a=-.3-R()*2.6,d=120+R()*430,x=690+Math.cos(a)*d,y=900+Math.sin(a)*d*.95,r=6+R()*17;add(2,'f4',poly([0,1,2,3].map(k=>[x+Math.cos(k*1.57+i)*r*(.5+R()*.8),y+Math.sin(k*1.57+i)*r*(.5+R()*.8)])),{fr:1})}for(let i=0;i<9;i++){const x=300+R()*560,r=7+R()*13;add(2,'f4',poly([[x-r,GY],[x-r*.4,GY-r],[x+r*.6,GY-r*.8],[x+r,GY]]))}
+// next in line
+add(2,'f3',q=>q.roundRect(948,850,240,GY-850,22),{});add(2,'scr',q=>q.roundRect(962,872,240,GY-900,8));for(let i=0;i<3;i++)add(2,'scr2',rect(980,892+i*118,140,92));
+const ST=[{n:'A',c:'#8fc4ff',w:3,al:[.20,.42,1],fill:{f0:'#0c111c',f0b:'#121a29',f1:'#0f1522',f2:'#141b29',f2b:'#232d42',f3:'#1c2436',f3b:'#141b2a',f4:'#26314a',f5:'#aebbd8'}},
+{n:'B',c:'#49d6ff',w:3.4,al:[.22,.5,1],glow:1,fill:{f0:'#05080f',f0b:'#07101b',f1:'#060a12',f2:'#070c15',f2b:'#0c1826',f3:'#08101b',f3b:'#060c15',f4:'#0b1826',f5:'#bfe9ff'}},
+{n:'C',c:'#dfe9fb',w:3.2,al:[.16,.36,.92],rough:1,fill:{f0:'#0d1119',f0b:'#141923',f1:'#10151e',f2:'#151a24',f2b:'#242a37',f3:'#1b212d',f3b:'#141922',f4:'#252c3a',f5:'#c5cede'}},
+{n:'D',w:3.6,al:[.35,.62,1],heart:1,fill:{f0:'#080b13',f0b:'#0b0f19',f1:'#090d16',f2:'#0d121d',f2b:'#171e2d',f3:'#121826',f3b:'#0d121d',f4:'#182033',f5:'#8d99b5'}},
+{n:'E',c:'#7fb4f5',w:4.5,al:[.30,.55,1],rim:1,fill:{f0:'#131c30',f0b:'#1d2a46',f1:'#1a2540',f2:'#22304f',f2b:'#34466d',f3:'#2c3c61',f3b:'#1e2b48',f4:'#3a4d79',f5:'#c3d2f0'}}][s-1];
+const FL={...ST.fill,scr:'#b9cbee',scr2:'#e2ebfd'};
+const LA=[0,1,2].map(()=>F.layer()),LI=F.layer(),P=full(set(S0,{hx:0,hy:.80,lean:20,head:-6,ns:-52,ne:84,fs:62,fe:74,nx:.52,ny:.36,na:12,fx:-.52,fy:.50,fa:-52}),0,0,1,1);Object.assign(P,{glow:1.1,col:'hero',heart:1,s:0,set:.9,grit:0,grin:.0,gasp:0,blink:0});
+const X0=430,Y0=GY-.50*Z,k=neck(P),rope=l=>[...Array(7)].map((_,i)=>[k[0]-.075-i*l,k[1]+Math.sin(i*.95)*.045*i**.7+i*.012]),lx=X0+(P.x+Math.sin(P.lean)*86*U+.075)*Z,ly=Y0-(P.y+Math.cos(P.lean)*86*U)*Z;
+const svg=(sy)=>new Promise(async r=>{const m=new Image();m.src='data:image/svg+xml;charset=utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs}<g transform="translate(${X0+P.x*Z} ${sy>0?Y0-P.y*Z:2*GY-Y0+P.y*Z}) scale(${U*Z} ${U*Z*sy})">${hero(P,[rope(.095),rope(.076)])}</g></svg>`);await m.decode();r(m)}),[me,mi]=[await svg(1),await svg(-1)];
+F.sky(g);F.beam(g,360,280,.2);
+for(const d of[0,1,2]){const c=LA[d];for(const o of I.filter(o=>o.d===d)){c.fillStyle=FL[o.fill];c.fill(o.q,'evenodd');
+  if(ST.rim){c.save();c.clip(o.q,'evenodd');c.lineWidth=ST.w*2;c.strokeStyle=ST.c;c.globalAlpha=ST.al[d]*(o.fill==='f0b'?.3:1);c.translate(2.5,4);c.stroke(o.q);c.restore();c.save();c.globalCompositeOperation='source-atop';c.restore()}else{const l=LI;l.clearRect(0,0,W,H);l.save();if(ST.rough)l.filter='url(#rough)';l.lineJoin=l.lineCap='round';l.lineWidth=ST.w*(d===2?1:d===1?.85:.7);l.strokeStyle=ST.heart?'#fff':ST.c;l.stroke(o.q);if(ST.rough){l.globalAlpha=.45;l.translate(2.5,-2);l.lineWidth=1.6;l.stroke(o.q)}l.restore();
+   if(ST.heart){l.save();l.globalCompositeOperation='source-in';const q=l.createRadialGradient(lx,ly,60,lx,ly,980);q.addColorStop(0,'#ffd08a');q.addColorStop(.26,'#ff9d4d');q.addColorStop(.5,'#8d86c8');q.addColorStop(.75,'#5f8fe0');q.addColorStop(1,'#33548f');l.fillStyle=q;l.fillRect(0,0,W,H);l.restore()}
+   const a=ST.al[d]*(o.fill==='f0b'?.6:1);if(ST.glow&&d>0){c.save();c.globalAlpha=a*.55;c.globalCompositeOperation='lighter';c.filter='blur(9px)';c.drawImage(l.canvas,0,0);c.restore()}c.globalAlpha=a;c.drawImage(l.canvas,0,0);c.globalAlpha=1}}
+ if(d<2)g.drawImage(c.canvas,0,0);if(d===1)F.light(g,lx,ly,640,.30,'255,140,50','lighter')}
+{const c=LA[2];F.light(c,lx,GY-60,620,.50);F.light(c,lx,GY,330,.35,'255,190,110');F.light(c,1070,1060,420,.35,'170,200,255');const q=c.createLinearGradient(0,GY+120,0,GY+560);q.addColorStop(0,'rgba(2,3,6,0)');q.addColorStop(1,'rgba(2,3,6,.97)');c.save();c.globalCompositeOperation='source-atop';c.fillStyle=q;c.fillRect(0,GY,W,H);c.restore();g.drawImage(c.canvas,0,0)}
+F.light(g,1060,1050,520,.22,'150,185,255','lighter');
+// smoke and sparks of the break
+for(let i=0;i<9;i++)F.light(g,560+R()*330,760+R()*430,90+R()*120,.10,'150,170,215','lighter');g.save();g.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const a=-R()*3.14,d=70+R()*430,x=690+Math.cos(a)*d,y=880+Math.sin(a)*d*.9;g.strokeStyle=`rgba(255,${180+R()*60|0},110,${.35+R()*.6})`;g.lineWidth=2+R()*3;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*(14+R()*26),y+Math.sin(a)*(14+R()*26));g.stroke()}g.restore();
+g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.ellipse(X0+20,GY+4,95,10,0,0,7);g.fill();
+g.drawImage(me,0,0);F.vignette(g);F.label(g,'YOU',X0+75,Y0-2.02*Z);F.label(g,'SCROLL',985,812,'#b9c5e4',26);document.title='done';
+</script>

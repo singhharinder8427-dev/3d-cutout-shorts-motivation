@@ -1,15 +1,22 @@
 # Keep It Lit
-**Draft, 28 Dec 2026. Not approved.** About 35 s. No voice. A made-up story. One narrow way through the dark, one unbroken shot from the side, a new obstacle every 3 to 4 seconds. One idea: things try to put your light out.
+**Script and storyboard, 28 Dec 2026. Waiting for the user.** About 38 s. No voice. A made-up story.
+**One idea:** everything tries to put your light out. **One road, one unbroken side-on shot,** a new obstacle every 3 to 5 seconds.
 
-| Time | Picture | Camera | Sound |
-|---|---|---|---|
-| 0-3 | He runs through the dark, his heart is the only light. Label: YOU | travels with him | low beat, steps |
-| 3-7 | A huge fan, DOUBT, blows at him. He leans in, shields his heart, jams the blades with a plank | slows, comes closer | wind; the blades stop with a clang |
-| 7-8 | The beat drops, he sprints | pulls back | **drop** |
-| 8-12 | A giant phone, SCROLL, bright and cold. He stops, looks, his heart fades. He shakes his head and smashes through | push in on his face, then out | hum, silence, glass |
-| 12-16 | Grey people, THEY, hold his scarf and arms. He drags them, step by step, and slips free | stays close | strain |
-| 16-19 | A soft armchair, LATER. He sits for one second. Dust. He kicks it off the edge | travels on | a sigh, a long fall |
-| 19-23 | The way breaks. He jumps, hangs by one hand, falls onto a lower ledge. His heart goes out. **Black for one second** | drops with him | everything stops |
-| 23-27 | One spark. He cups it in his hands, breathes on it. It catches | very close | breath, one note |
-| 27-31 | He climbs and runs, brighter than ever, everything in his way is pushed aside | pulls back, rises | the beat returns, full |
-| 31-35 | At the end sits a small grey child in the dark. He kneels and gives a part of his light. His does not get smaller. Text: **Keep it lit.** | slow, wide, holds | soft last chord |
+**The script is what you read on screen** (small labels, one last line): YOU · DOUBT · SCROLL · THEY · LATER · FAILURE · YOU (again, in the dark) · **Keep it lit.**
+
+**Rule for every obstacle (user, 28 Dec 2026):** it is really destroyed, and he goes **through or over the wreck.** Never past it like a ghost. Pieces stay on the road behind him.
+
+| # | Time | What happens | How it is destroyed, how he gets past | Camera | Sound |
+|---|---|---|---|---|---|
+| 1 | 0-3 | He is already running. His heart is the only light. YOU | | beside him | low beat, steps |
+| 2 | 3-8 | A giant fan, DOUBT, blocks the whole road. The wind pushes him back, his light shrinks. He pulls a steel bar out of the floor and throws it | The bar jams the blades, the wheel shakes, the ring **bursts in two**, blades fly. He **vaults through the gap** between the halves | closer, then shake | wind, screech, burst; **the music drops here (8 s)** |
+| 3 | 8-13 | A phone as tall as a house, SCROLL, stands across the road. Cold light. He slows, stops, his arms hang, his heart goes grey. A small spark of orange is reflected in the glass: he sees himself | He punches. Cracks. He runs **straight through the screen**, glass rains, the frame falls behind him | slow push to his face, then out fast | hum, near silence, glass |
+| 4 | 13-18 | Grey people, THEY, sit in the dark by the road. Hands take his scarf, his arm, his leg. He drags them, one step, one more | He plants his feet and turns: the scarf snaps tight, **they tumble over each other** and let go. He jumps over them | tight, low | strain, cloth, thuds |
+| 5 | 18-22 | A soft armchair, LATER, exactly in his way. He sits for one second. It starts to close over him, his light dims | He kicks out from inside, **the chair rips open**, feathers everywhere, it tips off the edge into the dark | still, then a jolt | a sigh, rip, a long fall |
+| 6 | 22-26 | FAILURE: a huge iron weight drops from above. It misses him, but **the road breaks**. He falls with the pieces | He is not faster this time. He hits the bottom. His heart goes out | drops with him | one hit, then nothing |
+| 7 | 26-29 | **Black.** One second of silence. Then one spark. He cups it in his hands and breathes on it. The word YOU comes back | | very close | breath, one note |
+| 8 | 29-34 | It catches, bigger than before. He climbs the broken road, piece by piece, and runs. The outlines of the whole world light up as he passes | A last wall in his way: he does not stop, it **breaks open around him** | pulls back, rises | the beat returns at full power |
+| 9 | 34-38 | The end of the road. A small grey child sits in the dark. He kneels and gives a part of his light. His own does not get smaller. **Keep it lit.** | | slow, wide, holds | soft last chord |
+
+**From the study (NOTES.md, principle only):** movement in frame 1, labels over heads, no cuts, obstacles instead of cuts, the drop at 8 s, silence before the turn, one calm wide last picture.
+**World:** flat 2D (`kit/flat2d`), outlined in the style the user picks from `brand/motivation/lines/lines.jpg`.

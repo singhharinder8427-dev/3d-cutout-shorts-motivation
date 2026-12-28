@@ -37,3 +37,5 @@
 **Now (28 Dec 2026):** the user did not like the visuals of the foundations film. New look as three still pictures (`brand/motivation/look2/`), next film drafted on the Simply Animated pattern: `videos/keep-it-lit/story.md`. **Waiting for the user on both.**
 
 **Full 2D world (28 Dec 2026):** the user: "I think we are over complicating the things, we can do this job in 2D also, leave the character, build the world with an eye-catching 2D world, that will also be quick." Test: `videos/test-2d/` (7 s, silent; 209 frames in 16 s on the cloud, about ten times faster than the 3D films). World code: `kit/flat2d/world.js` (layers at different depths, his light on everything, ground, foreground, labels). The hero is unchanged. **Waiting for the user's verdict,** then build `videos/keep-it-lit/` this way.
+
+**2D style approved (28 Dec 2026).** Five ways to outline the world: `brand/motivation/lines/lines.jpg` (A thin light blue, B neon, C chalk, D lit by his heart, E bright edges). Script and storyboard: `videos/keep-it-lit/story.md`. **Waiting for the user's pick and OK.**
