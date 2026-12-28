@@ -14,7 +14,7 @@ Name of the channel: not chosen yet. This repository is for this channel. `chann
 - **M9 (28 Dec 2026): simple yet eye-catching.** Look: nearly black background, the hero is the brightest thing, his scarf and heart the only warm colour, everyone else dark grey, one place, one object at a time, small labels over heads.
 - **M10 (28 Dec 2026): the world is flat 2D, simple and quick;** the hero stays as he is. Replaces the 3D world of the first films.
 - **M11 (28 Dec 2026): what he hits is really wrecked.** "When he hits inside the wheel it should wreck, then he should pass it, otherwise it looks like he is a ghost passing by it." He goes through or over the pieces, touching them; the pieces stay behind.
-- **M12 (28 Dec 2026): the 2D style is approved** ("this style is perfect"). The world gets a light outline so it can be seen; which one is being chosen.
+- **M12 (28 Dec 2026): the 2D style is approved** ("this style is perfect"). The world is outlined so it can be seen: **style D, lit by his heart** (orange lines near him, blue far away, everything goes out with him). The user left the choice to Claude.
 
 **Proposed format with a voice (Claude's suggestion, 28 Dec 2026; waiting for the user)**
 - The voice speaks to the viewer ("you"), in short plain lines with pauses: about 40 to 60 words for 30 s. The picture tells the story, the voice only says the thought.
