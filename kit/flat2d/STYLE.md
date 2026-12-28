@@ -1,0 +1,20 @@
+# The style of the channel: LOCKED
+The user, 28 Dec 2026, about `videos/keep-it-lit/`: "The concept, the bg sound, the animation, everything is perfect. The scene where failure dropped and the lights out and then the heart light up was out of the box, mind blowing. We need to continue this same style. Lock this style." **Do not change any of this without the user asking.**
+
+**Look**
+- Flat 2D world, nearly black. The hero (`kit/glow-heart/CHARACTER.md`) is the brightest thing; his scarf and heart are the only warm colour.
+- Every shape in the world is outlined. The outline is **lit by his heart**: orange near him, blue far away. When his heart fades the world fades; when it goes out there is black and silence; when it returns the world lights up.
+- Layers at different depths: city and windows far away, cog wheels and pipes nearer, the road, a few blurred shapes close to the lens.
+- **Everyone else is a dark grey silhouette with small white eyes** (`col: 'shade'`), like the small child at the end of the film. This is the default for every crowd (user, 28 Dec 2026; replaces the white-grey crowd). Small hats or hair are allowed.
+
+**Objects**
+- **Everything must be recognised in one second, with the naked eye** (user: "make it more like a sofa so that it is easily identifiable with the naked eyes, do this for everything"). Draw the details that make a thing that thing: a sofa has rolled arms, cushions, feet and a pillow, and springs when it breaks; a fan has a cage, a foot and buttons; a phone has a real feed with silhouettes, likes and comments; a wall has bricks. Test: cover the label. Is it still clear?
+- One big object at a time, with a small label over it.
+- What he hits is really wrecked, and he goes through or over the pieces, touching them (rule M11). He never walks through a part that is still whole.
+
+**Story and sound**
+- No voice. Movement from the first frame, one unbroken side-on shot, a new obstacle every 3 to 5 seconds, slow motion on the big hits, one last line.
+- Something of the film's idea goes completely wrong before the end: light out, one second of black and true silence, then the smallest possible beginning.
+- Code-made sound: a low beat, the drop on the first big break, a sweet empty loop for the temptation, silence, one note, everything at full power, a soft end.
+
+**Code to start from:** `videos/keep-it-lit/` (`motion.js`, `scene.html`, `hero.js`, `events.mjs`, `sound.py`, `check.mjs`, `seq.mjs`) and `kit/flat2d/world.js`.

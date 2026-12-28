@@ -41,3 +41,5 @@
 **2D style approved (28 Dec 2026).** Five ways to outline the world: `brand/motivation/lines/lines.jpg` (A thin light blue, B neon, C chalk, D lit by his heart, E bright edges). Script and storyboard: `videos/keep-it-lit/story.md`. **Waiting for the user's pick and OK.**
 
 **`videos/keep-it-lit/` is built (28 Dec 2026):** 40 s, full 2D, outline style D, code-made sound and music. **Waiting for the user's verdict.** Then: channel name, logo and banner, automation.
+
+**Keep It Lit version 2 (28 Dec 2026):** the user loved the film and locked the style. Sofa, fan, phone feed, wall, weight and child redrawn. **Waiting for the OK on version 2.** Next: channel name, logo and banner, automation.
