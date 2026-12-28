@@ -1,0 +1,21 @@
+// The one render tool.   node kit/flat2d/film.mjs video videos/<slug>              every frame -> out/<slug>.mp4 (silent)
+//                        node kit/flat2d/film.mjs stills videos/<slug> 3.6 5.2 ...  these story seconds, drawn new -> out/stills.jpg   (--bare: without labels)
+//                        node kit/flat2d/film.mjs sheet videos/<slug> 3.6 5.2 ...   the same from the frames of the last full render -> out/sheet.jpg
+//                        node kit/flat2d/film.mjs join videos/<slug>               out/<slug>.mp4 + out/sound.wav -> out/final.mp4
+// A film folder has motion.js (NF, FPS, story, film) and scene.html (window.draw(frame), document.title = 'ready').
+import http from 'http';import fs from 'fs';import path from 'path';import {createRequire} from 'module';import {execFileSync} from 'child_process';import {pathToFileURL} from 'url';
+const ROOT=path.resolve(import.meta.dirname,'../..'),ff=a=>execFileSync('ffmpeg',['-y','-loglevel','error',...a]);
+export async function shoot(V,list,put,{bare=false,ext='jpeg'}={}){
+ const {chromium}=createRequire('/')('playwright'),srv=http.createServer((q,r)=>{const f=path.join(ROOT,path.normalize(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':{'.html':'text/html','.js':'text/javascript'}[path.extname(f)]||'text/plain'});r.end(d)})}).listen(0),b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});let n=0;const bad=[];
+ try{await Promise.all([0,1,2,3].slice(0,list.length).map(async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>bad.push(String(e)));await p.goto(`http://localhost:${srv.address().port}/${path.relative(ROOT,V)}/scene.html`);await p.waitForFunction(()=>document.title==='ready',null,{timeout:20000});if(bare)await p.evaluate(()=>{window.BARE=true});
+  while(n<list.length){const i=list[n++];await p.evaluate(i=>draw(i),i);const d=await p.evaluate(x=>document.querySelector('canvas').toDataURL('image/'+x,.96),ext);put(i,Buffer.from(d.split(',')[1],'base64'))}}))}finally{await b.close();srv.close()}
+ if(bad.length)throw Error('the scene has errors:\n'+[...new Set(bad)].join('\n'))}
+export const sheet=(files,out,C=8,w=300)=>{const h=Math.round(w*16/9);ff([...files.flatMap(f=>['-i',f]),'-filter_complex',files.map((_,i)=>`[${i}]scale=${w}:${h}[a${i}]`).join(';')+(files.length>1?';'+files.map((_,i)=>`[a${i}]`).join('')+`xstack=inputs=${files.length}:fill=black:layout=${files.map((_,i)=>`${i%C*w}_${(i/C|0)*h}`).join('|')}`:'').replace(/^$/,''),...(files.length>1?[]:['-map','[a0]']),'-frames:v','1',out])};
+export const load=V=>import(pathToFileURL(V+'/motion.js').href);
+if(process.argv[1]===import.meta.filename){const [mode,v,...r]=process.argv.slice(2),V=path.resolve(v||'.'),name=path.basename(V),out=V+'/out',num=r.filter(a=>!a.startsWith('--')).map(Number),t0=Date.now();
+ if(!['video','stills','sheet','join'].includes(mode)||!fs.existsSync(V+'/scene.html')){console.error('usage: node kit/flat2d/film.mjs video|stills|sheet|join videos/<slug> [story seconds]');process.exit(1)}
+ const M=await load(V),id=i=>String(i).padStart(4,'0')+'.jpg',at=(M.film?num.map(t=>Math.round(M.film(t)*M.FPS)):num.map(t=>Math.round(t*M.FPS))).map(i=>Math.min(M.NF-1,i));
+ if(mode==='video'){const d=out+'/f';fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d,{recursive:true});await shoot(V,[...Array(M.NF).keys()],(i,b)=>fs.writeFileSync(d+'/'+id(i),b));ff(['-framerate',M.FPS,'-i',d+'/%04d.jpg','-c:v','libx264','-crf','16','-preset','medium','-pix_fmt','yuv420p','-movflags','+faststart',`${out}/${name}.mp4`]);console.log(M.NF,'frames',((Date.now()-t0)/1000).toFixed(0),'s ->',`out/${name}.mp4`)}
+ if(mode==='stills'){const d=out+'/s';fs.mkdirSync(d,{recursive:true});await shoot(V,[...new Set(at)],(i,b)=>fs.writeFileSync(d+'/'+id(i),b),{bare:r.includes('--bare')});sheet(at.map(i=>d+'/'+id(i)),out+'/stills.jpg');console.log(at.length,'stills -> out/stills.jpg')}
+ if(mode==='sheet'){sheet(at.map(i=>out+'/f/'+id(i)),out+'/sheet.jpg',10,240);console.log('out/sheet.jpg')}
+ if(mode==='join'){ff(['-i',`${out}/${name}.mp4`,'-i',out+'/sound.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart',out+'/final.mp4']);console.log('out/final.mp4')}}

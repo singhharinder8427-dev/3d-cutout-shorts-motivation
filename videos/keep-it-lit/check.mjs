@@ -1,4 +1,0 @@
-import * as M from './motion.js';import {knee,faced} from './body.js';const B=[];const add=(k,t,v)=>{const b=B.find(b=>b.k===k&&t-b.b<.15);if(b){b.b=t;b.v=Math.max(b.v,v)}else B.push({k,a:t,b:t,v})};let l;
-for(let i=0;i<=M.END*60;i++){const t=i/60,P=M.pose(t),U=M.U,Q=faced(P),fly=t>23.5&&t<24.72;const g=x=>t<23.5?0:t<28.8?P.Y:M.G(x);for(const f of['N','F']){const k=knee([P.x,P.y],Q[f]),kx=P.x+(k[0]-P.x)*P.dir;if(!fly){if(k[1]-17*U<g(kx)-.03)add('knee in ground',t,(g(kx)-k[1]+17*U)*100);const e=P[f].y-12*U-g(P[f].x);if(e<-.03)add('foot in ground',t,-e*100)}}
- if(l){const v=Math.hypot(P.x-l.x,P.y-l.y)*60;if(v>5.5&&!fly)add('jump',t,v)}l=P}
-B.sort((a,b)=>a.a-b.a);for(const x of B)console.log(x.k.padEnd(18),x.a.toFixed(2),'-',x.b.toFixed(2),x.v.toFixed(1));console.log('film',M.DUR.toFixed(1),'s; places',Object.entries(M.P).map(([k,v])=>k+' '+v.toFixed(1)).join(', '),'top',M.TOP.toFixed(2),'stairs from',M.foX(M.n0).toFixed(2));

@@ -1,0 +1,3 @@
+// node hero.mjs -> hero.json: the big sounds, the silence and the hits, for inspector/film_check.py
+import * as M from './motion.js';import fs from 'fs';const F=t=>+M.film(t).toFixed(2),E=M.E,L=(name,a,d=1)=>({name,from:F(a)-.05,to:+(F(a)+d).toFixed(2)});
+fs.writeFileSync(import.meta.dirname+'/hero.json',JSON.stringify({loud:[L('bar hits the fan',E.hit),L('fan bursts',E.burst),L('punch',E.punch),L('phone shatters',E.smash),L('sofa rips',E.rip),L('weight lands',E.slam),L('he hits the bottom',E.bottom),L('heart lights up',E.catch),L('wall breaks',E.wall)],quiet:M.QUIET.map(q=>q.map(F)),black:[[E.out,E.breath+.2].map(F)],moments:[E.hit,E.burst,E.punch,E.smash,E.yank,E.rip,E.slam,E.bottom,E.catch,E.wall,E.give].map(F)},null,1));

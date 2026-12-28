@@ -1,5 +1,5 @@
 // "Keep It Lit": one road, one shot. Metres, y up. Everything he hits is wrecked and he goes through the pieces.
-import {C,act,full,reach,set,S0,hand,world,neck,knee,track,ss,mix,cl,U,TH,SH,FOOT} from './body.js';export {ss,mix,cl,U,world,hand,neck,C,full,set,S0,reach,track};
+import {C,act,full,reach,set,S0,hand,world,neck,knee,track,ss,mix,cl,U,TH,SH,FOOT} from '../../kit/flat2d/people.js';export {ss,mix,cl,U,world,hand,neck,C,full,set,S0,reach,track};
 const A=.056,D=Math.PI/180,lerp=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),bump=(a,b,c,d,t)=>ss(a,b,t)*(1-ss(c,d,t));
 export const FPS=30,END=38.6;
 export const E={throw:4.86,hit:5.0,burst:5.62,vault:6.42,land:7.12,scroll:8.8,punch:11.2,smash:11.62,grab:13.2,yank:15.75,sit:18.55,close:19.0,rip:20.35,drop:22.95,slam:23.3,fall:23.5,bottom:24.72,out:24.95,spark:26.1,breath:27.2,catch:28.2,wall:32.05,give:35.55,text:36.3};
@@ -73,3 +73,6 @@ export function ropes(){const out=[[],[]],sub=8;[[.085,7,0],[.066,7,2]].forEach(
   if(j===sub-1&&i>=0)out[r].push(p.map(z=>[...z]))}});return out}
 const cx=track([[0,.35],[2.1,.3],[3,1.1],[4,1.24],[5.3,1.3],[6.3,1.15],[7.3,.5],[8.2,.6],[8.9,.95],[10.4,.62],[11.1,.85],[11.8,.6],[12.6,.1],[13.4,-.62],[15.4,-.66],[16.4,0],[17.2,.5],[18.2,.05],[20.2,-.02],[21,.2],[22.3,.7],[23.2,.95],[24.4,.5],[25,.35],[28,.25],[29,.3],[30.5,.6],[31.7,.95],[32.5,.6],[34,.55],[34.9,.48],[60,.48]]),zm=track([[0,392],[2.1,380],[3,286],[4,272],[5.4,268],[6.2,274],[7.2,318],[8.1,290],[9,250],[10.5,330],[11.1,300],[11.7,276],[12.7,310],[13.6,306],[15.4,322],[16.3,300],[17.4,318],[18.5,340],[20.1,420],[20.5,330],[21.5,318],[22.7,270],[23.4,255],[24.6,285],[26,470],[28,560],[28.5,430],[29.3,330],[31.5,275],[32.4,285],[33.6,300],[35.4,400],[36.4,372],[38.6,318]]);
 export const cam=t=>{const sh=(q,a,r)=>t>q?a*Math.exp(-(t-q)*r):0,s=sh(E.hit,.05,8)+sh(E.burst,.10,6)+sh(11.2,.07,8)+sh(E.yank,.05,7)+sh(E.rip,.08,7)+sh(E.slam,.16,5)+sh(E.bottom,.10,7)+sh(E.wall,.12,6),w=wind(t)*.006,x=X(t),b=t<E.fall?0:t<28.8?Math.max(LOW,-4.9*Math.max(0,t-E.fall-.06)**2):base(t,x);return{x:x+cx(t)+s*Math.sin(t*90)+w*Math.sin(t*51),y:b+s*Math.sin(t*77+1)+w*Math.sin(t*43),z:zm(t)}};
+
+// for tools/qa.mjs: his body may not be inside one of these while it is still whole [name, from x, to x, whole until]; he is in the air or falling at FLY
+export const SOLID=[['fan',P.fan-.2,P.fan+.5,E.burst],['phone',P.phone+.12,P.phone+1.9,E.smash],['weight',P.weight-1,P.weight+1,E.slam+.12,E.slam-.1],['wall',P.wall+.05,P.wall+.7,E.wall+.05]],FLY=[[E.fall,E.bottom]],SEAT=[[17.95,20.95]],ground=(x,t,B)=>t<E.fall?0:t<28.8?B.Y:G(x),QUIET=[[E.bottom+.5,E.spark-.05]];

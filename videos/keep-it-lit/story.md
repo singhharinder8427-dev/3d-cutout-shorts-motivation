@@ -1,5 +1,5 @@
 # Keep It Lit
-**Built 28 Dec 2026, waiting for the user's verdict.** 40 s. No voice. A made-up story.
+**Built 28 Dec 2026, final (the user: "done and brilliant").** 40 s. No voice. A made-up story.
 **One idea:** everything tries to put your light out. **One road, one unbroken side-on shot,** a new obstacle every 3 to 5 seconds.
 
 **The script is what you read on screen** (small labels, one last line): YOU · DOUBT · SCROLL · THEY · LATER · FAILURE · YOU (again, in the dark) · **Keep it lit.**
@@ -22,4 +22,4 @@
 **World:** flat 2D (`kit/flat2d`), outlined in the style the user picks from `brand/motivation/lines/lines.jpg`.
 
 **Outline:** style D, lit by his heart (the user asked Claude to choose, 28 Dec 2026).
-**Files:** `motion.js` (poses, places, slow motion `SP`, camera), `scene.html` (world, wrecks, light), `events.mjs` then `sound.py` (needs numpy) for the soundtrack, `seq.mjs` for contact sheets, `check.mjs`. Render: `node render.mjs video`, about 1.5 minutes on the cloud.
+**Files:** `motion.js` (everything in numbers), `scene.html` (world, wrecks, light), `events.mjs` then `sound.py` for the sound, `hero.mjs` for the checker. Render: `node kit/flat2d/film.mjs video videos/keep-it-lit`.

@@ -17,4 +17,4 @@ The user, 28 Dec 2026, about `videos/keep-it-lit/`: "The concept, the bg sound, 
 - Something of the film's idea goes completely wrong before the end: light out, one second of black and true silence, then the smallest possible beginning.
 - Code-made sound: a low beat, the drop on the first big break, a sweet empty loop for the temptation, silence, one note, everything at full power, a soft end.
 
-**Code to start from:** `videos/keep-it-lit/` (`motion.js`, `scene.html`, `hero.js`, `events.mjs`, `sound.py`, `check.mjs`, `seq.mjs`) and `kit/flat2d/world.js`.
+**Code:** `people.js`, `world.js`, `draw.js`, `film.mjs` here, the hero in `kit/glow-heart/hero.js`; example `videos/keep-it-lit/`.

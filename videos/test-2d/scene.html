@@ -1,6 +1,6 @@
 <!doctype html><meta charset=utf8><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id=o width=1080 height=1920></canvas>
 <script type="module">
-import * as K from './motion.js';import {hero,defs} from './hero.js';import * as F from '/kit/flat2d/world.js';const {W,H,px,ss,mix}= {...F,...K},g=document.getElementById('o').getContext('2d'),ob=F.layer(),hl=F.layer(),rp=K.ropes(),R=F.rng(5);
+import * as K from './motion.js';import {hero,defs} from '/kit/glow-heart/hero.js';import * as F from '/kit/flat2d/world.js';const {W,H,px,ss,mix}= {...F,...K},g=document.getElementById('o').getContext('2d'),ob=F.layer(),hl=F.layer(),rp=K.ropes(),R=F.rng(5);
 const lerpR=(r,x)=>{const i=Math.min(r.length-1.001,x),a=i|0,f=i-a;return r[a].map((p,k)=>[mix(p[0],r[a+1][k][0],f),mix(p[1],r[a+1][k][1],f)])};
 const streak=[...Array(64)].map(()=>({y:R()*2.9+.05,p:R(),v:7+R()*7,l:.3+R()*1.1,w:2+R()*4,a:.15+R()*.55})),bits=[...Array(90)].map((_,i)=>({a:Math.PI*(.55+R()*.95),v:1.5+R()*6,r:R(),s:R(),k:i<62?'spark':'chip'})),dust=[...Array(26)].map(()=>({x:R(),y:R(),v:.4+R(),r:.01+R()*.03}));
 function fan(q,c,t){const[x,y]=px(c,K.FAN,1.62),z=c.z,rx=.50*z,ry=1.5*z,dp=.30*z,jam=t>K.HIT,dx=jam?Math.exp(-(t-K.HIT)*8)*Math.sin((t-K.HIT)*80)*.03*z:0,X=x+dx;

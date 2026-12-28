@@ -1,5 +1,5 @@
 // 2D test: he runs, the wind of a giant fan stops him, he throws a steel bar into it. Metres, y up, ground at 0.
-import {gait,full,reach,set,S0,hand,world,neck,track,ss,mix,cl,U} from './body.js';export {ss,mix,cl,U,world,hand,neck};
+import {gait,full,reach,set,S0,hand,world,neck,track,ss,mix,cl,U} from '../../kit/flat2d/people.js';export {ss,mix,cl,U,world,hand,neck};
 export const FPS=30;const SP=track([[0,1],[3.95,1],[4.08,.3],[4.34,.3],[4.6,1],[6.3,1]]),W=[0];while(W[W.length-1]<6.05)W.push(W[W.length-1]+SP(W[W.length-1])/FPS/4);export const NF=(W.length-1)>>2,story=f=>{const i=Math.min(W.length-1.001,f*4),a=i|0;return mix(W[a],W[a+1],i-a)};
 export const FAN=7.35,BAR=5.42,HIT=4.17,THROW=4.03;
 const V=track([[0,2.4],[1.35,2.4],[1.85,.62],[2.9,.5],[3.3,0],[4.42,0],[4.95,2.7],[7,2.7]]),S=600,ac=[0];for(let i=1;i<=7*S;i++)ac.push(ac[i-1]+V((i-.5)/S)/S);
