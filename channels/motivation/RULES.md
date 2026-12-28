@@ -5,6 +5,7 @@ Name of the channel: not chosen yet. This repository is for this channel. `chann
 **From the user**
 - **M1 (28 Dec 2026): made for a US audience.** "I say we make for US audience, Indian audience will see anyway." No Hindi version, no Hindi voice, no Hindi text.
 - **M2 (28 Dec 2026): this channel has its own repository,** a copy of `3d-cutout-shorts`.
+- **M3 (28 Dec 2026): not a copy channel.** "We don't want to look like a copy channel, we can copy their video topics and present them with our style." A topic may be taken; the title, scenes, order of events, character design and ending are our own.
 
 **Proposed with the first three scripts (Claude's suggestions from the research; not yet confirmed by the user)**
 - **P1: no narrator and no captions.** The picture tells the story. At most six short English words on screen, as real things in the scene (a sign, a stamp, a scoreboard).
