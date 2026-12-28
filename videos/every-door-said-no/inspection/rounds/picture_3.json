@@ -1,0 +1,94 @@
+{
+ "gate": "picture",
+ "round": 3,
+ "passed": true,
+ "time": "2026-12-28 18:38 UTC",
+ "subject": "scene.html",
+ "subject_sha": "a2d3386bb17a14d85d6a3535c8ccb96512d790ed0ea34e7295eab4151c82aa9c",
+ "sources": "d3ca448c3c4cdea31bb204d161e1ff8808cf4b83a25c421f0c2d0c8847e21ae1",
+ "items": {
+  "P1": [
+   "pass",
+   "QA PASSED on this motion.js (run again, 44.4 s), now also with 'no arm leaps from one frame to the next'. SOLID is empty; by eye he runs through nothing."
+  ],
+  "P2": [
+   "pass",
+   "20.0 s, frames 570-577: the leaf shuts behind him, he turns in one clean frame (575 to 576), the handle stays in his fist, no thin strip any more. Planks fall behind him and stay. Each plank now changes layer only at the moment he takes it (31.13 and 33.57 s), before it was 0.8 s in front of his heart."
+  ],
+  "P3": [
+   "pass",
+   "Bare set named without labels: panelled doors, NO board on a nail, standing lamp, letter slot, round-window door, chairs, clock, WAIT board, great carved door with carpet, planks, hammer, sunrise. Only the half-round crown behind the wreck at 29 s cannot be named."
+  ],
+  "P4": [
+   "pass",
+   "5.6-5.82 s: the far foot is now lifted 5 cm and set back as a small step, then stays at one spot (6.855 m) while he pushes. Measured frame by frame."
+  ],
+  "P5": [
+   "pass",
+   "14-17 s: the three grey people and the small one sit on the seats, feet down or dangling. Nobody walks away from us."
+  ],
+  "P6": [
+   "pass",
+   "Nearly black hall, lines orange near him and blue far away, crowd dark grey with white eyes. The other doors shine pale and cold, only his own door is warm."
+  ],
+  "P7": [
+   "pass",
+   "His gripping hand is now blue with the dark outline and finger lines on handle, hammer, planks and at the tug (3.4-3.7, 29.4-36 s). The scarf stays on his neck at 1.87-2.05 s."
+  ],
+  "P8": [
+   "pass",
+   "24-27.6 s: both forearms come up from below, the same on both sides, both hands on the short edges of the board, still in every frame; they only shake with the tug and turn with the board. 32.85-33.7 s: the small one bends down, both its hands lie on the front of the wood while it rises, its face stays free beside the board, and his blue hand takes over at 33.57 s. 2.0 s: the far arm stays in front, no swing behind the neck. Left over: two small slips, see faults."
+  ],
+  "P9": [
+   "pass",
+   "20.85-21.2 s: the hammer falls behind his head and body and stands on the planks behind his back, on its iron foot, clear of face, heart and sign (20.9-22.3 s and again 27.7-29 s). At 29.0 s his near hand takes the handle there and lifts it."
+  ],
+  "P10": [
+   "pass",
+   "11.4-12.1 s: gasp while the door slams and he falls, then sad on the floor, then teeth. No smile. Face free in the black: only the eyes above the board."
+  ],
+  "P11": [
+   "pass",
+   "YOU fades out at 1.95 s and is away while the NO board flies past his head (2.05-2.5 s), back at 2.6 s. All signs and the end line are spelled right."
+  ],
+  "P12": [
+   "pass",
+   "2 turns of the camera in the worst 10 s; no single-frame jumps between the slams in all 1307 frames; he is always in the picture, though near the right edge at 37.8-39.3 s."
+  ],
+  "P13": [
+   "pass",
+   "Nothing says ON before 26 s; he never looks at the back of the sign; the great door stays shut behind him in the last picture."
+  ],
+  "P14": [
+   "pass",
+   "No logo, brand or user name anywhere."
+  ]
+ },
+ "faults": [
+  {
+   "id": "P8",
+   "at": 25.72,
+   "what": "In the black, second half of the turn (frames 768-775, about a quarter of a second): both hands let go to change ends and the board turns on by itself in the gap between them. It can be read as letting go and catching, but one hand kept on it would be better.",
+   "weight": "small"
+  },
+  {
+   "id": "P2",
+   "at": 28.6,
+   "what": "Frame 862 to 863: as he puts the ON board down it jumps in one frame from in front of his shin to behind both legs. Change the layer when it no longer overlaps his leg.",
+   "weight": "small"
+  },
+  {
+   "id": "P2",
+   "at": 33.57,
+   "what": "Frame 1017 to 1018: the lower end of the third plank jumps from behind to in front of his leg in one frame; the same at 31.13 s (936 to 937) with the second plank over his chest, where the far hand is also drawn over the near arm for four frames. Both at the moment he takes it, so hardly seen.",
+   "weight": "small"
+  },
+  {
+   "id": "P4",
+   "at": 32.76,
+   "what": "The small one drops from standing to kneeling in three frames (990-993, a tenth of a second); it snaps. Give the bend twice the time. Its shadow is also missing from 32.6 to 33.9 s.",
+   "weight": "small"
+  }
+ ],
+ "summary": "The three serious faults are repaired: the arms in the black are calm and hold the board, the hammer lands behind him and touches neither face nor sign, and the small one is seen lifting the board with both hands. The five small ones are repaired too; four new or left-over slips of a few frames remain, none of which a viewer would stop for."
+}
