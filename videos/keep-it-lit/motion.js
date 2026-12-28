@@ -76,3 +76,4 @@ export const cam=t=>{const sh=(q,a,r)=>t>q?a*Math.exp(-(t-q)*r):0,s=sh(E.hit,.05
 
 // for tools/qa.mjs: his body may not be inside one of these while it is still whole [name, from x, to x, whole until]; he is in the air or falling at FLY
 export const SOLID=[['fan',P.fan-.2,P.fan+.5,E.burst],['phone',P.phone+.12,P.phone+1.9,E.smash],['weight',P.weight-1,P.weight+1,E.slam+.12,E.slam-.1],['wall',P.wall+.05,P.wall+.7,E.wall+.05]],FLY=[[E.fall,E.bottom]],SEAT=[[17.95,20.95]],ground=(x,t,B)=>t<E.fall?0:t<28.8?B.Y:G(x),QUIET=[[E.bottom+.5,E.spark-.05]];
+export const FASTARM=[[4.8,4.92]];

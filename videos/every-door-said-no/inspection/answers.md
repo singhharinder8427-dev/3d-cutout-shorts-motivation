@@ -13,3 +13,9 @@
 - Hands on top of things are drawn like his own (blue, dark outline, forearm, fingers); in the black whole arms run behind the board, only the hands lie in front.
 - Smile flashes, face hidden in the dive, scarf loose, NO over the label, string, thin strip, dragging feet at the door, tilted cross, third person at the edge, ON going dark: all changed.
 - SOLID is empty on purpose: he passes only in front of doors.
+
+# Picture gate, round 2: what was repaired
+- In the black: forearms come up out of the dark on both sides, hands keep their own sides; the board turns a quarter in his hands, the string snaps, it swings on and he catches it. No elbows, no leaps. New test in `tools/qa.mjs`: no arm leaps from one frame to the next.
+- The hammer falls behind him, stands beside him at the pillar (DX+1.55), and he takes it at 29.02 before the handle.
+- The small one stands in front of the board it lifts: face, sign and both hands are seen.
+- Boards stay behind him unless he carries them. Gasp and pain in the dive. The far foot is lifted at door 2. The handle breaks off earlier, so no arm behind his neck. He turns within one frame, no strip.
