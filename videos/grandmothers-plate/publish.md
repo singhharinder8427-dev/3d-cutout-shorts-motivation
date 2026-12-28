@@ -1,0 +1,14 @@
+# Publish notes: Grandmother's Plate (channel: Small Tales)
+**Title:** Don't Forget Dadi's Plate 😨
+Other options: Grandmother's Plate 😨 · The Plate Outside the Closed Room
+
+**Description** (the user's preferred shape: one Hindi line, one English question, hashtags):
+हर रात दादी बंद कमरे के बाहर थाली रखती हैं... और सुबह वो खाली मिलती है। 🍽️
+Then who eats it every night?
+
+🎧 Headphones लगाकर देखो।
+
+#horrorstory #hindihorror #horrorshorts #bhootkikahani #shorts #SmallTales
+
+**Pinned comment:** वो पूरी वीडियो में कितनी बार दिखा? ध्यान से गिनकर बताओ... 👀
+**Video:** `grandmothers-plate_sound.mp4` (55 s, with horror music and 178 sound cues). The user keeps the Epidemic Sound recordings, knowing a claim is possible (27 Dec 2026, `sfx_sources.md`).
