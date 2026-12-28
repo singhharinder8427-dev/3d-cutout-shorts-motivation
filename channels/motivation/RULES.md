@@ -1,6 +1,6 @@
 # US motivation channel: rules for this channel only
 
-Name of the channel: not chosen yet. This repository holds only this channel.
+Name of the channel: **One Spark Left** (user, 28 Dec 2026). This repository holds only this channel.
 
 **From the user**
 - **M1 (28 Dec 2026): made for a US audience.** "I say we make for US audience, Indian audience will see anyway." No Hindi version, no Hindi voice, no Hindi text.

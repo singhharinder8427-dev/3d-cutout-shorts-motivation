@@ -5,7 +5,7 @@
 |---|---|
 | `videos/keep-it-lit/` "Keep It Lit", 40 s | **final** (user, 28 Dec 2026: "done and brilliant", no new render). First film of the channel, not uploaded as far as we know. |
 
-**Next, in the order agreed with the user:** 1. channel name, 2. logo and banner (with the hero and his heart, `brand/motivation/`), 3. automation: the Inspector for these films. Then the next film, the first with rule M15.
+**Next, in the order agreed with the user:** 1. channel name (done), 2. logo and banner (with the hero and his heart, `brand/motivation/`), 3. automation: the Inspector for these films. Then the next film, the first with rule M15.
 
 **Being made in other chats:** nothing.
 
@@ -15,4 +15,6 @@
 
 **28 Dec 2026, clean-up at the user's wish:** one 2D engine in `kit/flat2d/`, new QA, Inspector changed to films without a voice, everything of the older channels removed. Test: every frame of `test-2d` and 1,206 of 1,209 of `keep-it-lit` came out byte for byte as before; the other three depended on drawing order, an old fault, now fixed.
 
-**Channel name, shortlist shown to the user (28 Dec 2026), not chosen yet.** @names with no YouTube page that day in brackets: One Spark Left (`OneSparkLeftFilms`; a 1-subscriber channel already has the plain name), Lit Inside (`LitInside`), Heart Stays Lit (`HeartStaysLit`), Ember and Rise (`EmberAndRise`), Heartlight Films (`HeartlightFilms`). Trademarks not checked.
+**Channel name: One Spark Left** (user, 28 Dec 2026). Suggested @name: `OneSparkLeftFilms` (no page that day; not registered as far as we know).
+
+**Logo and banner:** three of each in `brand/motivation/channel/` (`logos.jpg` 1 to 3, `banners.jpg` A to C, `node make.mjs` draws the full files). **Waiting for the user's pick.**

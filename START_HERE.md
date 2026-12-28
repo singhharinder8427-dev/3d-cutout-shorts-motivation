@@ -1,6 +1,6 @@
 # START HERE
 
-**One channel: US motivation Shorts.** Flat 2D films without a voice, about a blue hero with an orange scarf and a glowing heart. The channel's name is not chosen yet.
+**One channel: US motivation Shorts.** Flat 2D films without a voice, about a blue hero with an orange scarf and a glowing heart. The channel is **One Spark Left**.
 Before you plan, write, build, render or answer anything about a film, read these, in this order:
 
 1. `channels/motivation/STATUS.md`: what is finished and what comes next.
