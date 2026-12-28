@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Audio pipeline: cues + tension curve -> sfx + music -> ducked under the voice -> loudness-matched mix, checked with numbers.
+"""Kept from the older channels: mixes effects under a narrator. Films without a voice use their own sound.py (guide/audio.md).
+Audio pipeline: cues + tension curve -> sfx + music -> ducked under the voice -> loudness-matched mix, checked with numbers.
 
     python3 tools/audio/mix.py videos/<slug>                       build out/audio/{sfx,music,mix}.wav and the report
     python3 tools/audio/mix.py videos/<slug> --mux video.mp4 out.mp4   also lay the mix over a rendered video (video stream copied, no re-render)

@@ -36,4 +36,4 @@ Start your first reply about a film with three short lines: the last film, the n
 | `brand/motivation/` | character and style pictures; name, logo and banner will go here |
 
 The first films (`heavy-door`, `foundations`, `foundations-silent`, `test-glow-run`) were 3D. They are kept for their moves and stand on their own (`npm install` for three.js).
-The older channels' films, 3D engine and rules were removed on 28 Dec 2026 at the user's wish. All of it is still in the original repository `3d-cutout-shorts`, which is never changed from here, and in this repository's history before that day.
+The older channels' films, 3D engine and rules were removed on 28 Dec 2026 at the user's wish. All of it is still in the original repository `3d-cutout-shorts`, which is never changed from here, and in this repository's history (commit `f0900f2`).
