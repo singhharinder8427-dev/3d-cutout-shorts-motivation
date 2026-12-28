@@ -15,4 +15,5 @@
 **Open questions for the user:** the channel's name; a recurring hero or new people each time.
 
 **Order agreed with the user (28 Dec 2026):** 1. character style, 2. channel name, 3. logo and banner, 4. first film, 5. automation (adapt the Inspector Engine to films without a voice).
-- Character style: four test pictures in `brand/motivation/styles/styles.jpg` (code beside it): 1 Paper Person, 2 Glow Heart, 3 Clay Kid, 4 Block Head. **Waiting for the user's pick.**
+- Character style: four test pictures in `brand/motivation/styles/styles.jpg` (code beside it): 1 Paper Person, 2 Glow Heart, 3 Clay Kid, 4 Block Head. The user could not judge them behind the car, so full bodies on a plain background are in `brand/motivation/styles/full.jpg` (down and strong). **Waiting for the user's pick.**
+- Next after the character: a minimal background for the channel (the user, 28 Dec 2026: "we also need to select a minimalistic bg, first the characters").
