@@ -12,3 +12,5 @@ Approved by the user on 28 Dec 2026: "I approved the style and it is dang, I lov
 **Free per film:** poses, feelings, the place, the object, other people (same build, their own colour, no scarf).
 `hero.js` here is the master drawing; `motion.js` shows how he is posed in numbers. Copy them into a film's folder and change only the motion.
 He is flat: the camera stays within about 30 degrees of his front. Known limit: a front arm swinging forward hides the heart for a moment.
+
+**Other people** (user, 28 Dec 2026): the crowd is drawn like him in soft white-grey (`#d9dce8`), a second main person has his own colour (mint `#6fd6b4` in `videos/foundations/`). The newest drawing code with all faces and people is `videos/foundations/hero.js`.
