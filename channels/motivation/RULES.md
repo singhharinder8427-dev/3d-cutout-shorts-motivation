@@ -12,6 +12,7 @@ Name of the channel: not chosen yet. This repository is for this channel. `chann
 - **M7 (28 Dec 2026): he does things with objects while the story goes on** (carries, builds, opens, climbs, pushes), not only stands or runs.
 - **M8 (28 Dec 2026): try films without a voice.** "Make it voiceless", the story told by the picture only, with very few words on screen. If the user likes the first one, this becomes the main style and M5 (voice-over) is for exceptions.
 - **M9 (28 Dec 2026): simple yet eye-catching.** Proposed look, waiting for the user: nearly black background, the hero is the brightest thing, his scarf and heart the only warm colour, everyone else dark grey, one place, one object at a time, small labels over heads.
+- **M10 (28 Dec 2026): the world is flat 2D, simple and quick;** the hero stays as he is. Replaces the 3D world of the first films.
 
 **Proposed format with a voice (Claude's suggestion, 28 Dec 2026; waiting for the user)**
 - The voice speaks to the viewer ("you"), in short plain lines with pauses: about 40 to 60 words for 30 s. The picture tells the story, the voice only says the thought.
