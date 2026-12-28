@@ -6,9 +6,16 @@ Name of the channel: not chosen yet. This repository is for this channel. `chann
 - **M1 (28 Dec 2026): made for a US audience.** "I say we make for US audience, Indian audience will see anyway." No Hindi version, no Hindi voice, no Hindi text.
 - **M2 (28 Dec 2026): this channel has its own repository,** a copy of `3d-cutout-shorts`.
 - **M3 (28 Dec 2026): not a copy channel.** "We don't want to look like a copy channel, we can copy their video topics and present them with our style." A topic may be taken; the title, scenes, order of events, character design and ending are our own.
+- **M4 (28 Dec 2026): the character style is locked.** `kit/glow-heart/CHARACTER.md`.
+- **M5 (28 Dec 2026): films have a voice-over, added by the user.** "I'll also add the voice over to the clip." This replaces P1 (no narrator).
+
+**Proposed format with a voice (Claude's suggestion, 28 Dec 2026; waiting for the user)**
+- The voice speaks to the viewer ("you"), in short plain lines with pauses: about 40 to 60 words for 30 s. The picture tells the story, the voice only says the thought.
+- One simple 3D object per film stands for the problem (a door, a stone, a rope, a mirror), and the hero fights with it by hand: touch, change, result.
+- Order: script, the user's voice, then the animation timed to the voice. Short captions, the exact spoken words.
 
 **Proposed with the first three scripts (Claude's suggestions from the research; not yet confirmed by the user)**
-- **P1: no narrator and no captions.** The picture tells the story. At most six short English words on screen, as real things in the scene (a sign, a stamp, a scoreboard).
+- ~~P1: no narrator and no captions.~~ (replaced by M5) The picture tells the story. At most six short English words on screen, as real things in the scene (a sign, a stamp, a scoreboard).
 - **P2: 25 to 40 seconds.** The problem is clear in the first second, the turn comes near the end, and the last picture runs into the first.
 - **P3: one object carries the lesson** and is in the first and the last scene.
 - **P4: a real story, not a template.** No "X vs Y, Day 1 to Day 100" films. YouTube does not pay channels whose videos feel interchangeable, and that format is already copied everywhere.
