@@ -17,4 +17,4 @@
 
 **Channel name: One Spark Left** (user, 28 Dec 2026). Suggested @name: `OneSparkLeftFilms` (no page that day; not registered as far as we know).
 
-**Logo and banner:** three of each in `brand/motivation/channel/` (`logos.jpg` 1 to 3, `banners.jpg` A to C, `node make.mjs` draws the full files). **Waiting for the user's pick.**
+**Logo 1 and banner C are LOCKED** (user, 28 Dec 2026). Files to upload: `brand/motivation/channel/one-spark-left-logo.png` and `one-spark-left-banner.png`. The banner was then made larger for phones (he is seen from the knees up on phone and computer, whole on a TV); how it looks: `devices.jpg`. **Waiting for the OK on that version.**
