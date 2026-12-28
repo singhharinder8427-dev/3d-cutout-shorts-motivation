@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';import * as K from './motion.js';import {hero,defs} from './hero.js';
+const k=+new URLSearchParams(location.search).get('k')||1,W=1080*k,H=1920*k,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);document.body.append(R.domElement);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.NoToneMapping;
+const S=new T.Scene();S.background=new T.Color();S.fog=new T.Fog('#1f2b4d',7,19);const cam=new T.PerspectiveCamera(28,W/H,.1,60);
+const std=c=>new T.MeshStandardMaterial({color:c,roughness:1}),A=std('#6f7fb4'),B=std('#5f6fa4'),WL=std('#5a6796');
+const box=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;S.add(o);return o};
+for(let j=-14;j<44;j++)box(K.RUN,6,3.2,(j+.5)*K.RUN,j*K.RISE-3,-.1,j&1?A:B);                                         // the steps
+const sl=Math.atan2(K.RISE,K.RUN);{const w=box(60,14,.4,8,8*K.RISE/K.RUN-7+1.0,-3.4,WL);w.rotation.z=0;w.position.y=0}      // back wall base
+for(let j=-6;j<16;j++){const x=j*2.6+.4;box(.62,26,.62,x,x*.44+2,-3.0,WL)}                                             // plain tall pillars
+S.add(new T.Mesh(new T.PlaneGeometry(80,60),new T.MeshStandardMaterial({color:'#525f8f',roughness:1})).translateZ(-3.6));
+const hemi=new T.HemisphereLight('#a9c0ff','#33406e',1);S.add(hemi);const moon=new T.DirectionalLight('#9fb8ff',1);moon.position.set(-3,8,6);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);Object.assign(moon.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:30});moon.shadow.bias=-.0006;moon.shadow.normalBias=.01;moon.shadow.radius=6;S.add(moon,moon.target);
+const HL=new T.PointLight('#ff9a3c',10,9,1.5);S.add(HL);
+const CW=3.3,CH=2.9,Q=560,cv=document.createElement('canvas');cv.width=CW*Q;cv.height=CH*Q;const cx=cv.getContext('2d'),tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=8;
+const card=new T.Mesh(new T.PlaneGeometry(CW,CH),new T.MeshBasicMaterial({map:tx,transparent:true,fog:false,side:2,alphaTest:.02}));card.renderOrder=5;S.add(card);
+const cast=new T.Mesh(card.geometry,new T.MeshBasicMaterial({map:tx,alphaTest:.6,side:2,colorWrite:false,depthWrite:false}));cast.castShadow=true;S.add(cast);
+const sc=document.createElement('canvas');sc.width=sc.height=128;{const g=sc.getContext('2d'),q=g.createRadialGradient(64,64,4,64,64,64);q.addColorStop(0,'rgba(8,10,28,1)');q.addColorStop(.5,'rgba(8,10,28,.55)');q.addColorStop(1,'rgba(8,10,28,0)');g.fillStyle=q;g.fillRect(0,0,128,128)}
+const blob=()=>{const o=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false,fog:false}));o.rotation.x=-Math.PI/2;o.renderOrder=2;S.add(o);return o},bl=[blob(),blob()];
+let sd=5;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;const em=Array.from({length:46},()=>{const o=new T.Mesh(new T.SphereGeometry(1,10,8),new T.MeshBasicMaterial({color:'#ffc46b',transparent:true,depthWrite:false,fog:false}));o.renderOrder=6;S.add(o);return{o,b:rnd(),a:rnd()*6.28,s:.35+rnd()*1.1,r:.008+rnd()*.014,z:(rnd()-.5)*.9}});
+const ropes=K.scarves(),day=new T.Color('#24325c'),night=new T.Color('#070b18');
+window.draw=async i=>{const t=i/K.FPS,P=K.pose(t),g=Math.max(0,P.glow),gg=Math.min(1,g),cy=P.line+.93;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${CW*Q}" height="${CH*Q}">${defs}<g transform="translate(${CW*Q/2} ${CH*Q/2-(P.y-cy)*Q}) scale(${K.U*Q})">${hero(P,[ropes[0][i],ropes[1][i]])}</g></svg>`;
+ const im=new Image();im.src='data:image/svg+xml;charset=utf8,'+encodeURIComponent(svg);await im.decode();cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0);tx.needsUpdate=true;
+ card.position.set(P.x,cy,.35);cast.position.copy(card.position);
+ [P.N,P.F].forEach((f,q)=>{const x=f.x+Math.cos(f.a)*K.FOOT*.5,n=Math.floor(x/K.RUN),h=Math.max(0,f.y-K.ANK-n*K.RISE),e=Math.min((x-n*K.RUN),((n+1)*K.RUN-x));bl[q].position.set(x,n*K.RISE+.006,.35);bl[q].scale.set(Math.min(.46,e*2+.02),.42,1);bl[q].material.opacity=.62*Math.max(0,1-h/.3)});
+ const hx=P.x+Math.sin(P.lean)*86*K.U+.075,hy=P.y+Math.cos(P.lean)*86*K.U;HL.position.set(hx+.05,hy,.95);HL.intensity=.3+15*g;moon.position.set(P.x-3,P.line+8,5);moon.target.position.set(P.x,P.line,0);
+ hemi.intensity=K.mix(.3,.95,gg);moon.intensity=K.mix(.3,.7,gg);S.background.copy(night).lerp(day,gg);S.fog.color.copy(S.background);
+ for(const e of em){const T0=4.36+e.b*.32,q=(t-T0)/1.35;e.o.visible=q>0&&q<1;if(e.o.visible){const d=e.s*(1-(1-q)**2.4);e.o.position.set(hx+Math.cos(e.a)*d+ .25*q,hy+Math.sin(e.a)*d*.8+q*q*.5,.42+e.z*.3);e.o.scale.setScalar(e.r*(1-q*q));e.o.material.opacity=1-q}}
+ const c=K.camera(t),d=c.h/(2*Math.tan(14*Math.PI/180));cam.position.set(c.tx+Math.sin(c.yaw)*Math.cos(c.pitch)*d,c.ty+Math.sin(c.pitch)*d,.35+Math.cos(c.yaw)*Math.cos(c.pitch)*d);cam.lookAt(c.tx,c.ty,.35);R.render(S,cam)};
+document.title='ready';
+</script>
