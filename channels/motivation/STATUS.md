@@ -18,3 +18,5 @@
 **Channel name: One Spark Left** (user, 28 Dec 2026). Suggested @name: `OneSparkLeftFilms` (no page that day; not registered as far as we know).
 
 **Logo 1 and banner C are LOCKED** (user, 28 Dec 2026). Files to upload: `brand/motivation/channel/one-spark-left-logo.png` and `one-spark-left-banner.png`. The banner was then made larger for phones (he is seen from the knees up on phone and computer, whole on a TV); how it looks: `devices.jpg`. **Waiting for the OK on that version.**
+
+**Channel description, keywords and short bio:** approved (user, 28 Dec 2026), in `brand/motivation/channel/ABOUT.md`.
