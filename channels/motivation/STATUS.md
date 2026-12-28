@@ -21,3 +21,6 @@
 - Next after the character: a minimal background for the channel (the user, 28 Dec 2026: "we also need to select a minimalistic bg, first the characters").
 
 **Now (28 Dec 2026):** the user wants to settle the voice-over and how a film works before the name and logo. Proposal in `RULES.md`; example film `videos/heavy-door/` (script and story, draft). The three earlier stories were written for films without a voice.
+
+**`videos/heavy-door/` built (28 Dec 2026):** "render the same video without the voice, I want to see what it will be like." 30 s, silent, 1080x1920, words on screen at a guessed speaking pace (`WORDS` in `motion.js`). **Waiting for the user's verdict.** When the voice comes: move the keys in `motion.js` to its real word times.
+  - `node check.mjs` (loop, body in door or floor, legs too short), `node render.mjs stills .5`, `node render.mjs video 1` (about 7 minutes on the cloud).
