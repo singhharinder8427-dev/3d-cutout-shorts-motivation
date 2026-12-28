@@ -1,0 +1,63 @@
+<!doctype html><meta charset=utf8><style>body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Glow Heart: one head, six slim bodies (?s=1..6), each "down" and "strong"
+import * as T from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const v=+new URLSearchParams(location.search).get('s')||1,W=1000,H=1100,V=T.Vector3;
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);document.body.append(R.domElement);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const S=new T.Scene();S.background=new T.Color('#a9bcc4');S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.35;
+const cam=new T.PerspectiveCamera(16,W/H,.1,50);cam.position.set(0,1.2,7.3);cam.lookAt(0,.91,0);
+const fl=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({opacity:.32,color:'#1c2c3a'}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+S.add(new T.HemisphereLight('#fff','#8fa0a8',1));const key=new T.DirectionalLight('#fff0dc',2.5);key.position.set(-2,4.6,3.6);key.castShadow=true;key.shadow.mapSize.set(4096,4096);Object.assign(key.shadow.camera,{left:-2,right:2,top:2.4,bottom:-1});key.shadow.bias=-.0004;key.shadow.normalBias=.01;key.shadow.radius=4;S.add(key);const rim=new T.DirectionalLight('#bfe0ff',.9);rim.position.set(3,2,-2);S.add(rim);
+const k=new T.MeshPhysicalMaterial({color:'#232a45',roughness:.75,sheen:1,sheenColor:new T.Color('#5a78c8'),sheenRoughness:.5}),white=new T.MeshBasicMaterial({color:'#fff'});
+const M=(g,m,x,y,z,p)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const ball=(p,r,m,x,y,z,a=1,b=1,c=1)=>{const o=M(new T.SphereGeometry(r,48,36),m,x,y,z,p);o.scale.set(a,b,c);return o};
+// a limb whose thickness changes along the way: r = list of radii
+const limb=(p,pts,r,m=k)=>{const c=new T.CatmullRomCurve3(pts.map(a=>new V(...a)),false,'centripetal'),N=60,Q=24,g=new T.TubeGeometry(c,N,1,Q),P=g.attributes.position,q=new V(),d=new V();const rad=t=>{const x=t*(r.length-1),i=Math.min(r.length-2,x|0),f=x-i,e=f*f*(3-2*f);return r[i]+(r[i+1]-r[i])*e};
+ for(let i=0;i<=N;i++){c.getPointAt(i/N,q);for(let j=0;j<=Q;j++){const n=i*(Q+1)+j;d.fromBufferAttribute(P,n).sub(q).normalize().multiplyScalar(rad(i/N)).add(q);P.setXYZ(n,d.x,d.y,d.z)}}g.computeVertexNormals();M(g,m,0,0,0,p);ball(p,r[0],m,...pts[0]);ball(p,r.at(-1),m,...pts.at(-1))};
+const hs=new T.Shape();hs.moveTo(0,-.05);hs.bezierCurveTo(-.075,0,-.06,.055,-.028,.052);hs.bezierCurveTo(-.01,.052,0,.035,0,.025);hs.bezierCurveTo(0,.035,.01,.052,.028,.052);hs.bezierCurveTo(.06,.055,.075,0,0,-.05);
+const C=[0,
+ {arm:[.024,.024,.024],leg:[.028,.028,.028],hand:'dot',foot:'line',torso:'line'},                 // 1 line
+ {arm:[.047,.04,.034],leg:[.066,.052,.04],hand:'mitt',foot:'soft',torso:'slim'},                   // 2 mannequin
+ {arm:[.062,.05,.036],leg:[.08,.056,.04],hand:'fist',foot:'soft',torso:'vee'},                     // 3 athlete
+ {arm:[.026,.026,.028],leg:[.031,.031,.031],hand:'mitt',foot:'shoe',torso:'bean'},                 // 4 bean
+ {arm:[.036,.032,.03],leg:[.046,.038,.034],hand:'mitt',foot:'soft',torso:'lantern'},               // 5 lantern
+ {arm:[.047,.04,.034],leg:[.066,.052,.04],hand:'mitt',foot:'soft',torso:'slim',scarf:1}][v];        // 6 scarf
+for(const m of[0,1]){const G=new T.Group();G.position.x=m?.42:-.44;S.add(G);
+ const sh=({line:.13,slim:.155,vee:.215,bean:.105,lantern:.165})[C.torso],hp=({line:.035,slim:.07,vee:.075,bean:.075,lantern:.06})[C.torso];
+ const Y=m?1.235:1.12,Z=m?0:.075,hipY=.7,hx=m?0:.015,headY=m?1.5:1.335,headZ=m?.01:.15; // shoulders, chest lean, hips, head
+ // legs and feet
+ for(const s of[-1,1]){const fx=s*(m?.17:.085);limb(G,[[s*hp,hipY+(C.torso==='bean'?.09:0),0],[s*(m?.125:.085),.39,m?.01:.055],[fx,.05,0]],C.leg);
+  if(C.foot==='line')limb(G,[[fx,.03,0],[fx+s*(m?.05:.02),.03,.11]],[.028,.028]);
+  else if(C.foot==='shoe'){const f=ball(G,.075,k,fx+s*.012,.048,.04,.9,.64,1.45);f.rotation.y=s*(m?.4:.1)}
+  else limb(G,[[fx,.042,0],[fx+s*(m?.045:.012),.034,.12]],[.044,.036])}
+ // torso
+ let hy=m?1.08:.98,hz=.13,hS=1;
+ if(C.torso==='line'){limb(G,[[0,hipY,0],[0,(Y+hipY)/2,m?-.005:.0],[0,Y,Z]],[.036,.03,.03]);limb(G,[[-sh,Y,Z],[0,Y+.012,Z],[sh,Y,Z]],[.024,.028,.024]);hy=m?1.06:.965;hz=Z*.6+.05;hS=1.25;ball(G,.088,k,0,hy,hz-.055,1,1,.5)}
+ if(C.torso==='slim'||C.torso==='vee'){const vv=C.torso==='vee',g=new T.LatheGeometry(new T.SplineCurve((vv?[[0,-.05],[.09,-.045],[.115,.03],[.105,.14],[.14,.27],[.2,.42],[.2,.5],[.12,.56],[0,.575]]:[[0,-.05],[.09,-.045],[.118,.02],[.108,.15],[.125,.3],[.148,.43],[.13,.505],[.07,.55],[0,.56]]).map(p=>new T.Vector2(...p))).getPoints(70),56),P=g.attributes.position;
+  for(let i=0;i<P.count;i++){const y=P.getY(i),t=Math.max(0,y/.55);P.setZ(i,P.getZ(i)*(vv?.58:.68)+(m?0:t*t*.085));P.setY(i,y*(m?1:.82))}g.computeVertexNormals();M(g,k,0,hipY,0,G);hy=m?1.08:1.0;hz=(vv?.128:.1)+(m?0:.062);hS=vv?1.25:1.1}
+ if(C.torso==='bean'){const b=ball(G,.17,k,0,m?.99:.92,m?0:.035,.95,1.56,.85);b.rotation.x=m?0:.2;hy=m?1.06:.99;hz=m?.143:.198;hS=1.3}
+ if(C.torso==='lantern'){ // a glass chest with the heart floating inside
+  const cy=m?1.045:.96,cz=m?0:.045,gl=new T.MeshPhysicalMaterial({color:m?'#ffe9c4':'#c5d3e6',transparent:true,opacity:m?.2:.26,roughness:.06,clearcoat:1,envMapIntensity:3,depthWrite:false});const o=ball(G,.17,gl,0,cy,cz,.95,1.12,.85);o.castShadow=false;
+  for(const s of[-1,1])for(const a of[.0,.95])limb(G,Array.from({length:9},(_,i)=>{const t=-Math.PI/2+i/8*Math.PI,r=Math.cos(t);return[s*r*.166*Math.cos(a),cy+Math.sin(t)*.194,cz+r*.148*Math.sin(a)*(a?1:0)]}),[.011,.011]);
+  const cp=M(new T.CylinderGeometry(.06,.085,.055,40),k,0,cy+.2,cz,G);const bs=M(new T.CylinderGeometry(.085,.075,.07,40),k,0,cy-.2,cz*.8,G);limb(G,[[0,cy-.22,cz*.7],[0,hipY,0]],[.06,.072]);limb(G,[[-sh,Y,Z],[0,Y+.02,Z],[sh,Y,Z]],[.036,.042,.036]);hy=cy;hz=cz+.02;hS=1.6}
+ // arms and hands
+ const hand=(x,y,z,dx,dy,f)=>{if(C.hand==='dot')return ball(G,.036,k,x,y,z);if(f)return void(ball(G,C.hand==='fist'?.058:.05,k,x,y,z,1,1,.9),limb(G,[[x-.035,y-.01,z+.03],[x+.02,y,z+.05]],[.016,.016]));
+  limb(G,[[x,y,z],[x+dx*.05,y+dy*.05,z+.005],[x+dx*.085,y+dy*.085,z+.012]],[.034,.04,.027]);limb(G,[[x+.02,y,z+.02],[x+.034,y-.045,z+.04]],[.016,.014])};
+ if(m){limb(G,[[sh,Y-.02,0],[.34,Y-.06,.03],[.37,Y+.2,.08]],C.arm);hand(.372,Y+.245,.085,0,1,1);limb(G,[[-sh,Y-.02,0],[-.36,.99,-.01],[-.15,.8,.09]],C.arm);hand(-.125,.785,.1,1,0,1)}
+ else for(const s of[-1,1]){limb(G,[[s*sh,Y-.02,Z],[s*(sh+.05),.9,Z+.03],[s*(sh+.03),.69,Z+.09]],C.arm);hand(s*(sh+.028),.665,Z+.095,s*-.1,-1,0)}
+ // neck and head (the head the user liked)
+ limb(G,[[0,Y,Z],[hx*.5,(Y+headY)/2-.05,(Z+headZ)/2]],C.torso==='line'?[.03,.03]:[.05,.045]);
+ const h=new T.Group();h.position.set(hx,headY,headZ);h.rotation.set(m?-.06:.26,m?0:.1,m?-.05:.08);G.add(h);const hr=.185;ball(h,hr,k,0,0,0);
+ for(const s of[-1,1]){const e=ball(h,.028,white,s*.065,0,hr*.925,1,m?1.4:.95,.4);e.castShadow=false;if(!m){const l=ball(h,.04,k,s*.065,.031,hr*.88,1.1,.62,.5);l.rotation.z=-s*.4}}
+ if(m)limb(h,[-1,-.6,-.2,.2,.6,1].map(t=>{const x=t*.05,y=-.088+t*t*.022;return[x,y,Math.sqrt(hr*hr-x*x-y*y)+.001]}),[.0065,.0065],white);
+ if(C.scarf){const sc=new T.MeshPhysicalMaterial({color:m?'#ff6a3d':'#b9573f',roughness:.85,sheen:.6,sheenColor:new T.Color('#ffc09a')});const t=M(new T.TorusGeometry(.082,.036,18,48),sc,0,Y+.055,Z*1.1+.005,G);t.rotation.x=1.45;t.scale.set(1.12,1,1.15);
+  const rib=(pts,w0,w1,flat)=>{const c=new T.CatmullRomCurve3(pts.map(a=>new V(...a))),N=60,g=new T.PlaneGeometry(1,1,N,10),P=g.attributes.position;for(let i=0;i<P.count;i++){const t=P.getX(i)+.5,u=P.getY(i),q=c.getPointAt(t),w=w0+(w1-w0)*t;const wob=Math.sin(u*5+t*6)*.007;flat?P.setXYZ(i,q.x+u*w,q.y,q.z+wob):P.setXYZ(i,q.x,q.y+u*w,q.z+wob+u*.02)}g.computeVertexNormals();const a=sc.clone();a.side=2;M(g,a,0,0,0,G)};
+  if(m){rib([[-.05,Y+.05,-.03],[-.17,Y+.1,-.07],[-.29,Y+.045,-.09],[-.4,Y+.1,-.1]],.06,.12);rib([[-.05,Y+.04,-.05],[-.15,Y+.02,-.1],[-.25,Y-.02,-.12],[-.33,Y+.03,-.13]],.055,.1);ball(G,.036,sc,-.075,Y+.05,.015,1,1.1,1)}
+  else{rib([[.07,Y+.035,Z+.095],[.085,Y-.04,Z+.115],[.09,Y-.21,Z+.1]],.05,.075,1);ball(G,.034,sc,.065,Y+.04,Z+.085,1.1,1,.8)}}
+ // heart and its light
+ hS*=m?1:.72;const hm=new T.Mesh(new T.ShapeGeometry(hs,30),new T.MeshBasicMaterial({color:m?(C.torso==='lantern'?'#ff9d2e':'#ffd36b'):'#b9793d',toneMapped:false}));const hX=C.scarf&&!m?-.04:0;hm.position.set(hX,hy,hz);hm.scale.setScalar(hS);G.add(hm);
+ const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),q=g.createRadialGradient(128,128,4,128,128,128),a=(m?1:.3)*(m&&C.torso==='lantern'?.42:1);q.addColorStop(0,`rgba(255,190,90,${.9*a})`);q.addColorStop(.3,`rgba(255,140,50,${.4*a})`);q.addColorStop(1,'rgba(255,120,30,0)');g.fillStyle=q;g.fillRect(0,0,256,256);const ct=new T.CanvasTexture(c);ct.colorSpace=T.SRGBColorSpace;
+ const ha=new T.Sprite(new T.SpriteMaterial({map:ct,depthWrite:false,blending:T.AdditiveBlending}));ha.scale.setScalar(m?.5:.26);ha.position.set(0,hy,hz+.03);G.add(ha);const l=new T.PointLight('#ff9a3c',m?1.1:.15,1.6,1.6);l.position.set(0,hy,hz+.2);G.add(l)}
+R.render(S,cam);R.render(S,cam);document.title='done';
+</script>
