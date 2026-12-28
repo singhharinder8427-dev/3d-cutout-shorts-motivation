@@ -18,5 +18,22 @@ Read from public YouTube pages. Channels were found through their hits, so faile
 - **Test:** 15 Shorts. One above 1M and three above 100K: continue. None above 100K: change the format. (Judgement calls, not measured limits.)
 - Whether Indian viewers watch these channels in large numbers is not proven; check "viewers by country" in Studio after every five Shorts.
 
+## 28 Dec 2026: Rise to Joy (@RisetoJoy), studied at the user's request
+Joined 13 Dec 2026; 1.54K subscribers, 3.64M views, 11 Shorts, one a day. Studied from public numbers, titles and four preview pictures per film, not from watching the films (YouTube blocked the video pages).
+
+| Date | Views | Film | Object that carries it |
+|---|---|---|---|
+| 26 Dec | 3,027,685 | Comfort Grows Weak Roots, Struggle Holds | tree in a glass dome against a tree in the wind, roots seen underground |
+| 25 Dec | 471,435 | Husband Wife Story | he digs in a pit, she holds the falling weights off him |
+| 24 Dec | 209,943 | Discipline Outgrows Motivation | two carrots growing underground |
+| 23 Dec | 111,187 | Life Hits Every Couple | a boulder marked LIFE |
+| 27 Dec | 71,655 | Spending vs Saving | two cabins, firewood, winter |
+| 19 Dec | 22,123 | Obsession bleeds. Discipline climbs. | numbered steps |
+| the other five | 1,800 to 2,500 each | text-heavy films, races in split screen, an office, a slingshot, a lunch box | |
+
+- The change on 23 Dec: from words, scoreboards and races to **one physical thing that grows, holds or breaks**, with something hidden being shown (roots, underground, the other side).
+- One film is 83% of all views.
+- Do not copy: the glass dome tree, the carrots, the boulder marked LIFE. Take the principle only (M3).
+
 ## Feedback from the user
 - **28 Dec 2026, The Door Was Never Locked (silent):** "Great, I really loved the background and all the animation." Keep: the world, the light, the acting. Flagged: the run is too fast for the distance (rule M6). No new render of this film wanted.
