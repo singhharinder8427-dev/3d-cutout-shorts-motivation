@@ -20,3 +20,14 @@
 **Logo 1 and banner C are LOCKED** (user, 28 Dec 2026). Files to upload: `brand/motivation/channel/one-spark-left-logo.png` and `one-spark-left-banner.png`. The banner was then made larger for phones (he is seen from the knees up on phone and computer, whole on a TV); how it looks: `devices.jpg`. **Waiting for the OK on that version.**
 
 **Channel description, keywords and short bio:** approved (user, 28 Dec 2026), in `brand/motivation/channel/ABOUT.md`.
+
+**Automation plan approved by the user (28 Dec 2026):** stage 1, one trial film (the user also approves its story); stage 2, three films at once (the user only picks and watches); stage 3, a weekly routine with five new ideas. Uploading stays with the user.
+
+**Five ideas offered 28 Dec 2026, waiting for the pick.** Never offer these again as new.
+| # | Title | Idea | He wins with | Score of 25 |
+|---|---|---|---|---|
+| 1 | Every Door Said No | endless hallway, each door slams NO in his face and breaks a piece off; at the end there is no door, only wall | the pieces of the doors that shut on him: he builds his own | 23 |
+| 2 | The Lighthouse Went Dark | he rows through a storm toward someone else's light; it goes out | FEAR, the anchor that held him back, breaks the lighthouse door; his heart becomes the lamp | 23 |
+| 3 | Everyone Passed Him | old bicycle, fast machines laugh past; the power dies for all | the pedal lamp he made himself | 22 |
+| 4 | He Couldn't Outrun It | rooftops at night, his own shadow, YESTERDAY, hunts him | the shadow itself, once he turns round and gives it light | 22 |
+| 5 | 5 More Minutes | his warm bed attacks him like a monster, morning fades outside | the alarm clock he kept throwing away | 19 |
