@@ -1,0 +1,178 @@
+{
+ "gate": "picture",
+ "round": 1,
+ "passed": false,
+ "time": "2026-12-28 18:19 UTC",
+ "subject": "scene.html",
+ "subject_sha": "bbd6c3c1e09e4bbbb30952fa7d81e91ccc1b94a193e08a733a5e940c93261503",
+ "sources": "9736b72d79fd24f3c1261b83d624b75e6cc37aea2fd336733c918573b1f2e9af",
+ "items": {
+  "P1": [
+   "pass",
+   "QA PASSED on this motion.js. SOLID is an empty list, so QA prints no ghost line at all; by eye he goes through no whole thing (every door is shut behind him, his own door swings away before he steps in at 40 s)."
+  ],
+  "P2": [
+   "pass",
+   "1.92, 8.3, 10.3, 10.88, 11.46, 20.0 s, each 0.2 s before / at / after: the leaf shuts beside or behind him, he is thrown back, chips and handles stay. The planks of the great slam stay on the floor and become his door."
+  ],
+  "P3": [
+   "pass",
+   "Bare set named without labels: panelled doors, NO board on a nail, standing lamp, letter slot, round-window door, chairs, clock, WAIT board, great carved door with carpet, planks, hammer, sunrise. Only the half-round crown behind the wreck at 29 s cannot be named."
+  ],
+  "P4": [
+   "fail",
+   "Steps at 0-1.3, 4-5, 9.3-11, 13, 17-19 and 40 s are real. But at 36.4-36.7 s both flat feet drag 0.34 m to the left while he pushes his door; the far foot also slides 0.34 m at 5.5-5.7 s and 0.41 m at 16.5-16.8 s."
+  ],
+  "P5": [
+   "pass",
+   "14-17 s: the three grey people and the small one sit on the seats, feet down or dangling. Nobody walks away from us."
+  ],
+  "P6": [
+   "pass",
+   "Nearly black hall, lines orange near him and blue far away, crowd dark grey with white eyes. The other doors shine pale and cold, only his own door is warm."
+  ],
+  "P7": [
+   "fail",
+   "Body, scarf, heart and shaded far limbs are right, but his gripping hand is painted as a beige-grey ball with an orange line instead of blue with the dark outline: 3.4-3.75, 29.4-31.0, 30.95-35.95 and 33.9-34.35 s."
+  ],
+  "P8": [
+   "fail",
+   "30.75-36 s: handle hangs alone on the bare wall, the hammer appears in his hand and vanishes from it, planks rise and fly by themselves, the small one's hands do not reach the board it holds up. 24.3-27.6 s: hands are discs with sawn-off slabs, joined to nothing."
+  ],
+  "P9": [
+   "fail",
+   "Slams, landing, heart and own door have contact, reaction and aftermath. But the great slam's planks are in the air at 19.9 s, before the door moves; and at 1.72-1.95 s his hand stops short of the handle."
+  ],
+  "P10": [
+   "fail",
+   "Faces read well and change (grin 1 s, teeth 3.6 and 7 s, sad 13 s, laugh 39.5 s). But at 11.4-12.5 s his whole face is under his arm and the sign, and a smile flashes in the wrong moments (2.8, 3.55, 21.1 s)."
+  ],
+  "P11": [
+   "fail",
+   "NO, WAIT, ON, YOU and Turn it around. are spelled right and readable. At 2.05-2.35 s the flying NO board and its string lie on YOU."
+  ],
+  "P12": [
+   "pass",
+   "2 turns of the camera in the worst 10 s; no single-frame jumps between the slams in all 1307 frames; he is always in the picture, though near the right edge at 37.8-39.3 s."
+  ],
+  "P13": [
+   "pass",
+   "Nothing says ON before 26 s; he never looks at the back of the sign; the great door stays shut behind him in the last picture."
+  ],
+  "P14": [
+   "pass",
+   "No logo, brand or user name anywhere."
+  ]
+ },
+ "faults": [
+  {
+   "id": "P8",
+   "at": 30.75,
+   "what": "The building runs without hands. 30.8-30.95 s (frames 924-929): he lets go and the handle hangs in the air on the bare wall until a plank slides in behind it. 31.25-31.5 s: the second plank lifts itself off the floor while his hand hangs down. 32.0-32.2 s: the third rises, hand beside it. 34.5-34.85 s: the crossboard flies across his body with no hand to be seen on it. Each piece needs a hand that touches it from the floor to the wall.",
+   "weight": "serious"
+  },
+  {
+   "id": "P8",
+   "at": 30.95,
+   "what": "The hammer pops into his hand from nothing (frame 930, not there in 929) and is gone again at 35.95 s (there in frame 1072, not in 1073). The viewer never sees where it comes from or where it goes; he must pick it up from the wreck and drop it.",
+   "weight": "serious"
+  },
+  {
+   "id": "P8",
+   "at": 33.85,
+   "what": "The heart of the scene: the small one holds the board up to him, but its stretched hands end about 30 pixels short of the board (33.85-34.05 s, frames 1010-1019). The board leans in the air between the two of them, held by nobody.",
+   "weight": "serious"
+  },
+  {
+   "id": "P9",
+   "at": 19.9,
+   "what": "Four big planks pop into the air beside the great door in one frame (570), while the door is still wide open and nothing has happened; they hang still until after the slam (about frame 588). They give the slam away and look like a drawing error. They must come off the wall at the slam.",
+   "weight": "serious"
+  },
+  {
+   "id": "P8",
+   "at": 24.3,
+   "what": "In the black, his hands are two plain discs, each with a short square-cut slab behind it, one pointing down, one sticking out sideways, joined to nothing (24.3-27.6 s). They look like blocks, in the most important three seconds of the film. Needs real forearms with round ends that run back into the dark, and hands with a grip.",
+   "weight": "serious"
+  },
+  {
+   "id": "P7",
+   "at": 30.95,
+   "what": "His hand changes colour: whenever it grips something it is a beige-grey ball with an orange line, not the blue hand with the dark outline. Seen for five seconds on the hammer (30.95-35.95 s), on the handle (29.4-31 s), and at 3.4-3.75 s, where the ball lies loose on the O of NO with no arm to it.",
+   "weight": "serious"
+  },
+  {
+   "id": "P8",
+   "at": 25.5,
+   "what": "The snapped string flies off as two thick curved lines above the upright board and looks like antennae or horns; there was no string to see before it snapped.",
+   "weight": "small"
+  },
+  {
+   "id": "P9",
+   "at": 1.95,
+   "what": "The handle: his hand stops just short of it at 1.72-1.9 s, then it is gone from the door while his hand is still empty (frames 60-65). Let him close his fist round it and keep it in view as the door tears away; he needs it later.",
+   "weight": "small"
+  },
+  {
+   "id": "P9",
+   "at": 35.0,
+   "what": "The hammer comes down on his own left hand, sparks on the fist (frames 1046-1049); also half on his hand at the first blow (31.25 s).",
+   "weight": "small"
+  },
+  {
+   "id": "P9",
+   "at": 35.55,
+   "what": "The letters of ON go from glowing to dark (frame 1060) and back to glowing within a quarter of a second.",
+   "weight": "small"
+  },
+  {
+   "id": "P7",
+   "at": 1.93,
+   "what": "The scarf tail is torn off his neck: a loose orange scrap floats behind him with a clear gap (frames 58-64, slow motion).",
+   "weight": "small"
+  },
+  {
+   "id": "P10",
+   "at": 11.4,
+   "what": "The dive: arm and sign cover his whole face for about a second; lying there he is a blue log with a board on it, and the blow on the floor cannot be seen.",
+   "weight": "small"
+  },
+  {
+   "id": "P10",
+   "at": 21.1,
+   "what": "A smile flashes between two feelings: after the first slam (2.8 s), before the tug (3.55 s), and right after he crashes into the wreck (21.1 s, frame 632).",
+   "weight": "small"
+  },
+  {
+   "id": "P4",
+   "at": 36.4,
+   "what": "Both flat feet drag along the floor (0.34 m) while he pushes his own door; smaller slides at 5.5 and 16.5 s.",
+   "weight": "small"
+  },
+  {
+   "id": "P11",
+   "at": 2.05,
+   "what": "The flying NO board and its string lie across the label YOU (frames 66-77).",
+   "weight": "small"
+  },
+  {
+   "id": "P8",
+   "at": 20.05,
+   "what": "When he is blown round he becomes a thin strip and the sign hangs beside him with its string in the air (frames 578-581).",
+   "weight": "small"
+  },
+  {
+   "id": "also",
+   "at": 20.7,
+   "what": "The upright plank and the small one across it form a tilted cross that hangs over him for about a second as he falls (20.6-21.3 s). Reads as a religious sign; move the crossboard apart.",
+   "weight": "small"
+  },
+  {
+   "id": "also",
+   "at": 41.8,
+   "what": "In the last picture the third grey person is cut in half by the left edge, face and sign.",
+   "weight": "small"
+  }
+ ],
+ "summary": "The look, the idea and the first 19 seconds are strong, and NO turning into ON reads at once. The building part (30.8-36 s) falls apart because handle, planks and hammer move, appear and vanish without a hand, and planks hang in the air before the great slam; that needs repair before the full render."
+}

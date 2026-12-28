@@ -58,7 +58,7 @@ for t in np.arange(w0, E['open'], .5): fx(L.tick({}), t, -15 if t < w1 else -22,
 fx(L.cough({}), w0 + .5, -20, -.5, .4); fx(L.thud({'pitch': 210, 'dur': .12}), E['sitpat'] + .15, -17, .1); fx(L.thud({'pitch': 210, 'dur': .12}), E['sitpat'] + .42, -17, .1); fx(L.creak({'dur': .5}), E['sit'] + .3, -20, .1); mu(bellp(89, 2), E['see'] + .1, -19, .5, .9); mu(bellp(93, 2), E['see'] + .35, -20, .5, .9)
 n = groove(w1, E['open'], .8, .8, .85)
 # the great door: hope climbs. Then nothing is left of it
-g0, g1 = E['open'], E['slam'] + .08; groove(g0, g1, 1.15, 0, 1, MAJ)
+g0, g1 = E['open'], E['slam'] + .02; groove(g0, g1, 1.15, 0, 1, MAJ)
 for k, ms in enumerate(((53, 60, 65, 69), (55, 60, 67, 72), (58, 65, 70, 74), (60, 67, 72, 76))):
     a = g0 + k * (g1 - g0) / 4
     for m in ms: mu(choir(m, (g1 - g0) / 4 + .25, .12 if k else .5, .2), a, -17 + 1.6 * k, (m % 5 - 2) * .2, .5); mu(strings(m + 12, (g1 - g0) / 4 + .2, .1, .15), a, -20 + 1.8 * k, (m % 3 - 1) * .3, .4)
@@ -96,6 +96,7 @@ fx(L.wood_scrape({'dur': .3}), h[0] - .4, -14); fx(L.wood_scrape({'dur': .3}), h
 for i in range(6): fx(L.footsteps({'n': 1, 'pitch': 1.4}), E['smallwalk'] + .32 * i, -25, -.6, .2)
 for i, m in enumerate((81, 84, 89)): mu(bellp(m, 2), E['lift'] + .2 + .2 * i, -15, -.3, .8)
 fx(L.breath({}), E['sure'] - .4, -15)
+fx(L.clank({}), E['take'], -14, .2, .2); fx(L.clang({'dur': .4, 'pitch': 620}), E['letgo'], -13, .2, .3); fx(L.thud({'pitch': 140}), E['letgo'], -10, .2)
 # his door
 o = E['open2'] + .06; mu(L.riser({'dur': .65}), o - .65, -11, 0, .3); fx(L.creak({'dur': .5}), o - .05, -11, 0, .3); knob(o - .3, -12)
 fx(L.impact({'dur': 1.6}), o, -3, 0, .5); fx(L.boom({}), o, -5, 0, .3); fx(L.whoosh({'dur': 1.4, 'hi': 8000, 'up': False}), o, -7, 0, .4); fx(L.chime({}), o + .05, -12, .2, .8)

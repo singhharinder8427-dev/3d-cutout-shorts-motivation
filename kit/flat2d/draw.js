@@ -1,6 +1,6 @@
 // The stage: draws one shape at a time with a dark fill, his light on it and an outline lit by his heart (style D), and lets things break into pieces.
 // const {lay,ob,S,ctx,piece,drawP,shard,R,smoke,label} = stage(g, seed)
-import * as F from './world.js';import {cl,mix} from './people.js';
+import * as F from './world.js';import {cl,mix,hand,U} from './people.js';
 const {W,H}=F,GY=H*F.GY,T2=Math.PI*2;
 export const lerpR=(r,x)=>{const i=Math.min(r.length-1.001,x),a=i|0,f=i-a;return r[a].map((p,k)=>[mix(p[0],r[a+1][k][0],f),mix(p[1],r[a+1][k][1],f)])};
 export const hx2=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),cl(k))).toString(16).padStart(2,'0')).join('');
@@ -25,4 +25,9 @@ const shard=(r)=>{const n=3+(R()*2|0);return poly([...Array(n)].map((_,i)=>{cons
 const smoke=(x,y,r,a,col='150,170,215')=>{const[p,q]=S(x,y);F.light(g,p,q,r*ctx.zf,a,col,'lighter')};
 // a small word over a thing; window.BARE = true hides them all (the "clear without its label?" test)
 const label=(s,x,y,a,col='#c6d2ee',size=38)=>{if(a<.01||globalThis.BARE)return;const p=S(x,y);g.save();g.globalAlpha=a;F.label(g,s,p[0],p[1],col,size);g.restore()};
-return{ctx,lay,ob,S,PC,R,piece,drawP,shard,smoke,label}}
+// an arm and its hand drawn once more ON TOP of what they hold, in the character's own look. P = a pose from full(); from = 1: from the shoulder; dark = 1: only a warm edge, for the black; grip = direction of the fingers; only = 1: the hand without the arm
+const PALA={hero:['#7db0ff','#4b68a8','#3f6fd0','#293f74'],shade:['#565e76','#565e76','#3d4458','#3d4458']},D=Math.PI/180;
+function armTop(P,w,{sc=1,from=0,dark=0,al=1,grip=null,only=0}={}){const Q=P.raw,i=w==='n'?4:6,A0=Q[i]*D,A1=A0+Q[i+1]*D,h=hand(Q,w),u=p=>[P.X+P.dir*p[0]*sc,P.Y+p[1]*sc],el=[h[0]-Math.sin(A1)*60*U,h[1]+Math.cos(A1)*60*U],sh=[el[0]-Math.sin(A0)*58*U,el[1]+Math.cos(A0)*58*U],c=PALA[P.col||'hero'],me=(P.col||'hero')==='hero',k=me?1-cl(P.glow):0,col=dark?'#1b2a4c':hx2(c[w==='n'?0:2],c[w==='n'?1:3],k),ink=dark?'#c98a4e':'#0b1126',bw=dark?2:3.4,L=(p,q,r)=>{g.beginPath();g.moveTo(...u(p));g.lineTo(...u(q));g.lineWidth=r*2*U*sc;g.stroke()};
+ g.save();g.globalAlpha=al;g.lineCap='round';for(const[s,o]of[[ink,bw],[col,0]]){g.strokeStyle=g.fillStyle=s;if(from)L(sh,el,14.5+o);if(!only)L(el,h,12.6+o);g.beginPath();g.arc(...u(h),(15+o)*U*sc,0,T2);g.fill()}
+ if(grip!==null){g.strokeStyle=ink;g.lineWidth=2.2*U*sc;const p=u(h);for(const q of[-.55,0,.55]){const b=grip+q;g.beginPath();g.moveTo(p[0]+Math.cos(b)*6*U*sc,p[1]+Math.sin(b)*6*U*sc);g.lineTo(p[0]+Math.cos(b)*14.5*U*sc,p[1]+Math.sin(b)*14.5*U*sc);g.stroke()}}g.restore()}
+return{ctx,lay,ob,S,PC,R,piece,drawP,shard,smoke,label,armTop}}

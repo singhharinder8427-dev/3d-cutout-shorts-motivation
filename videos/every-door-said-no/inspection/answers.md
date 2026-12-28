@@ -7,3 +7,9 @@
 6. 21 s: he slows down and lifts his foot toward the opening; the slam comes in that moment.
 7. 33 to 37.5 s: blows: handle, board, crossboard, the board handed up, sign, sign = six. The hand-over gets a full second; the film may be up to 1 s longer for it.
 8. 3 s: he tugs at the sign with his near hand.
+
+# Picture gate, round 1: what was repaired
+- Every board, the handle, the hammer and the sign now follow a hand; the gap between hand and thing was measured (at most 10 cm for a few frames, normally 0). The boards are the cladding of the end wall until the great slam tears them off; the hammer leans by the pillar, is taken at 30.55 and dropped at 35.86. The small one carries the board with both hands.
+- Hands on top of things are drawn like his own (blue, dark outline, forearm, fingers); in the black whole arms run behind the board, only the hands lie in front.
+- Smile flashes, face hidden in the dive, scarf loose, NO over the label, string, thin strip, dragging feet at the door, tilted cross, third person at the edge, ON going dark: all changed.
+- SOLID is empty on purpose: he passes only in front of doors.
