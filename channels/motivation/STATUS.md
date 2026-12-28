@@ -33,3 +33,5 @@
   - `motion.js` has reusable moves (dig, stack, carry, lay, laugh, cheer, shrug, brace, throw, pull, hang, sit) that melt into each other; `hero.js` draws hero, neighbour and crowd.
 
 **`videos/foundations-silent/` (28 Dec 2026):** the same film without a voice, 34 s, four short texts, full code-made sound and music. **Waiting for the user's verdict** on the voiceless style and on the sound.
+
+**Now (28 Dec 2026):** the user did not like the visuals of the foundations film. New look as three still pictures (`brand/motivation/look2/`), next film drafted on the Simply Animated pattern: `videos/keep-it-lit/story.md`. **Waiting for the user on both.**

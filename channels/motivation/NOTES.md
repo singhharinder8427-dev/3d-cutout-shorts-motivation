@@ -35,5 +35,16 @@ Joined 13 Dec 2026; 1.54K subscribers, 3.64M views, 11 Shorts, one a day. Studie
 - One film is 83% of all views.
 - Do not copy: the glass dome tree, the carrots, the boulder marked LIFE. Take the principle only (M3).
 
+## 28 Dec 2026: Simply Animated, frame by frame
+Watched by Claude in Chrome on the user's computer (one frame a second, sound measured, not heard) and pasted by the user; the look comes from preview pictures of their 12 biggest films. 682K subscribers, 697.6M views, 221 films.
+
+- **No voice.** Stick figures with a small label over each head (MONEY, HARD WORK), music, movement from the first frame. No intro, no title card, no "subscribe" at the end.
+- **Hard Work Beats Money** (66M, 37 s) and **Discipline Doesn't Negotiate** (61M, 37 s): one unbroken side-on shot; speed comes from a **new obstacle every 2 to 5 seconds**, not from cuts.
+- **Don't Follow the Crowd** (65.7M, 43 s): four cuts (6, 9, 11, 13 s), then one long shot. The real danger is shown at 11 s. The sound nearly stops at 20-21 s and drops hard at 22 s, exactly when he takes the blindfold off.
+- The music jumps at about 8 s in two of them. Endings: one quiet, wide picture of the win or the change.
+- **Look:** background almost black, only the hero is bright, others dark grey-blue, one strong extra colour, one place, one idea.
+- Do not copy: the stair with temptations, money steps and pistons, blindfolded crowd, their tracks (M3).
+
 ## Feedback from the user
 - **28 Dec 2026, The Door Was Never Locked (silent):** "Great, I really loved the background and all the animation." Keep: the world, the light, the acting. Flagged: the run is too fast for the distance (rule M6). No new render of this film wanted.
+- **28 Dec 2026, Nobody Claps for Foundations (voiceless):** "I don't think this is good, the visuals I don't like. It should be simple yet eye catching." Causes: too many colours, a crowd brighter than the hero, five places in one film. The new look answers this: `brand/motivation/look2/look.jpg`.
