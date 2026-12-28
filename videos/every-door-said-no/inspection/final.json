@@ -1,0 +1,106 @@
+{
+ "gate": "final",
+ "round": 1,
+ "passed": false,
+ "time": "2026-12-28 18:41 UTC",
+ "subject": "out/final.mp4",
+ "subject_sha": "fa90ea4904a2e393ff4e03f008bb49a56f4ee501958348f1333ce51ccde7e4f2",
+ "sources": "d3ca448c3c4cdea31bb204d161e1ff8808cf4b83a25c421f0c2d0c8847e21ae1",
+ "items": {
+  "F1": [
+   "pass",
+   "Report belongs to this exact file (same sha256), no FAIL. All 16 sheets opened. LOOKs: 2.23, 8.30, 10.10, 10.67, 11.27 and 19.07 s are doors slamming, 19.23, 27.80 and 37.13 s are the light flashes of the great slam, the heart and his own door; all wanted. Trembling at 7.5 s is the push at door 2, at 24.0 and 24.5 s the tug in the black, not the lens. Last frame against first: no loop is intended."
+  ],
+  "F2": [
+   "fail",
+   "0.83 to 1.13 s: the NO board that hangs on the back wall is drawn in front of him and slides over his face and eyes. 27.63 to 27.73 s: double picture with four arms. 28.73 to 28.77 s: the ON board jumps from in front of his legs to behind them in one frame. The camera itself is calm, nothing flickers."
+  ],
+  "F3": [
+   "pass",
+   "By numbers only, I cannot hear. The slams jump 5 to 14 dB over what is just before them and start before or at the hit; the ten big sounds lie between -4.0 and +5.5 dB against the film on a phone. The great door (+0.4 dB) is weaker than the first small door (+4.2 dB), though it is the biggest fall of the story."
+  ],
+  "F4": [
+   "pass",
+   "Measured: -90 to -120 dB from 22.5 to 23.1 s; picture black from 22.25 s to about 23.45 s. First piano note 23.28 s, the letters come up from 23.45 s; full music at 27.7 s with the burst of light at 27.8 s."
+  ],
+  "F5": [
+   "fail",
+   "Door 1: the bang starts at 2.08 s while the door still stands wide open (frame 2.07); it is shut at 2.23 s. That is 0.15 s, 4 to 5 frames, too early, on the first big hit and the drop. All other slams and blows are within 0.07 s of the contact. The hammer clangs at 36.73 s and touches the floor at 36.87 s. His first step away from the bench (15.83 s) and his steps at 36.45 to 36.9 s have no sound of their own."
+  ],
+  "F6": [
+   "pass",
+   "Hero in the morning light with his hand out, the small one on the threshold, three people with ON. Everybody stands still from about 42.9 s, the line 'Turn it around.' is fully there from 42.25 to 44.4 s, 2.1 s for three words. It says what the film showed."
+  ],
+  "F7": [
+   "pass",
+   "1080x1920, 30 fps, h264, 44.4 s, 41 MB."
+  ],
+  "F8": [
+   "pass",
+   "Title, two-line description, 4 hashtags, the question 'How many doors have said no to you?', and 'Animation, music and sound: our own'. All there."
+  ]
+ },
+ "faults": [
+  {
+   "id": "F2",
+   "at": 1.0,
+   "what": "Frames 25 to 34 (0.83 to 1.13 s): the NO board on its nail on the back wall is drawn in front of him. It slides over his forehead and eyes, in the very first second, as if he ran behind the wall. YOU also lies on its nail and string. Draw the board behind him until it jumps off its nail at the slam.",
+   "weight": "serious"
+  },
+  {
+   "id": "F5",
+   "at": 2.08,
+   "what": "The first slam is heard 0.15 s before the door is shut: bang at 2.08 s, door still wide open at 2.07 s, half shut at 2.13 s, shut with the flash at 2.23 s. The bang and everything timed from it (crash, gasp, NO notes, start of the beat) must move to 2.23 s. Sound only, no new picture needed.",
+   "weight": "serious"
+  },
+  {
+   "id": "F2",
+   "at": 27.67,
+   "what": "Frames 829 to 831: the black picture is faded over the lit one, so for a tenth of a second he has four arms and double eyes, at the moment the light returns. The flash hides most of it.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 28.77,
+   "what": "Frame 862 to 863: the glowing ON board jumps from in front of his legs to behind them in one frame, with no hand on it.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 33.05,
+   "what": "The small one drops from standing to kneeling in about a tenth of a second; it snaps.",
+   "weight": "small"
+  },
+  {
+   "id": "F5",
+   "at": 36.73,
+   "what": "The dropped hammer clangs 0.14 s before it reaches the floor (36.87 s).",
+   "weight": "small"
+  },
+  {
+   "id": "F5",
+   "at": 15.83,
+   "what": "His first step after he straightens up at the bench has no footstep; neither have the steps while he turns from hammering to pushing (36.45 to 36.9 s).",
+   "weight": "small"
+  },
+  {
+   "id": "F3",
+   "at": 19.15,
+   "what": "The great door, the biggest slam of the story, measures 4 dB weaker on a phone than the first small door (+0.4 against +4.2 dB), and his landing is weaker still (-4.0 dB).",
+   "weight": "small"
+  },
+  {
+   "id": "also",
+   "at": 28.2,
+   "what": "27.8 to 30.4 s and again at 40.3 s: half-transparent eyebrows lie like a grey smudge over his smiling eyes; in the close-up at 28.2 s it looks like a drawing error.",
+   "weight": "small"
+  },
+  {
+   "id": "also",
+   "at": 43.5,
+   "what": "The lowest quarter of the picture is plain black with a row of points for the whole film. In the last picture everyone is small on a phone, while that quarter stays empty.",
+   "weight": "small"
+  }
+ ],
+ "summary": "The film holds together in motion: calm camera, NO turning into ON reads at once, the silence is real and the last picture is quiet and clear. Two things in the first two and a half seconds must be repaired: the wall sign slides over his face, and the first slam sounds 0.15 s before the door shuts."
+}

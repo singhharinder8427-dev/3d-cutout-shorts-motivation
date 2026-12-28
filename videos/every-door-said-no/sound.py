@@ -29,7 +29,7 @@ def knob(t, db=-14): fx(L.clang({'dur': .35, 'pitch': 1250}), t, db, .1, .3); fx
 # 0: he is sure of himself. A light knock of a beat
 t = 0.; n = 0
 while t < E['slam1'] - .1: mu(kick(), t, -12); mu(pizz([62, 62, 62, 65][n % 4], .4), t, -11, .2, .3); mu(pizz([62, 62, 62, 69][n % 4], .4), t + Q, -15, -.2, .3); mu(hat(), t + Q, -22); t += 2 * Q; n += 1
-fx(L.creak({'dur': .7}), .3, -23, .4); s1 = E['slam1'] + .15
+fx(L.creak({'dur': .7}), .3, -23, .4); s1 = E['shut1']
 fx(L.squeak({}), E['grab'], -20, .2); slam(s1, 2); fx(L.crash({}), s1, -13, .1, .2); fx(L.grunt({}) if hasattr(L, 'grunt') else L.gasp({}), s1 + .08, -13)
 fx(L.twang({}), s1 + .1, -15, -.3, .2); fx(L.whoosh({'dur': .5}), s1 + .25, -17, -.3); fx(L.wobble({}) if hasattr(L, 'wobble') else L.clank({}), E['sign'], -16, 0, .2); fx(L.thud({'pitch': 180, 'dur': .2}), E['sign'], -10); NO(s1 + .02, -9)
 n = groove(s1, E['run1'], .7, 0, .75); fx(L.breath({}), E['look'] + .1, -14); knob(E['look'] + .15, -19)
@@ -63,9 +63,9 @@ for k, ms in enumerate(((53, 60, 65, 69), (55, 60, 67, 72), (58, 65, 70, 74), (6
     a = g0 + k * (g1 - g0) / 4
     for m in ms: mu(choir(m, (g1 - g0) / 4 + .25, .12 if k else .5, .2), a, -17 + 1.6 * k, (m % 5 - 2) * .2, .5); mu(strings(m + 12, (g1 - g0) / 4 + .2, .1, .15), a, -20 + 1.8 * k, (m % 3 - 1) * .3, .4)
 fx(L.creak({'dur': 1.4}), g0 + .05, -12, .3, .4); fx(L.rumble({'dur': 1.8}), g0, -17, .2); mu(L.riser({'dur': 1.3}), g1 - 1.3, -13, 0, .2)
-fx(L.slam({'dur': 2.0}), g1, 2, 0, .6); fx(L.boom({}), g1, 0, 0, .3); fx(L.impact({'dur': 2.0}), g1, 1, 0, .5); fx(L.crash({}), g1 + .05, -3, .3, .3); fx(L.timber({'dur': 1.3}), g1 + .12, -5, .4, .2); fx(L.glass({}), g1 + .2, -9, .5, .3); fx(L.wind({'dur': 1.9}), g1, -5, .3, .1); fx(L.gasp({}), g1 + .15, -14)
+fx(L.slam({'dur': 2.0}), g1, 6, 0, .6); fx(L.slam({'dur': 1.2}), g1 + .01, 4, 0, .4); fx(L.clank({}), g1 + .02, -3, 0, .4); fx(L.boom({}), g1, 0, 0, .3); fx(L.impact({'dur': 2.0}), g1, 4, 0, .5); fx(L.crash({}), g1 + .03, 3, .3, .3); fx(L.timber({'dur': 1.3}), g1 + .10, 0, .4, .2); fx(L.glass({}), g1 + .2, -9, .5, .3); fx(L.wind({'dur': 1.9}), g1, -5, .3, .1); fx(L.gasp({}), g1 + .15, -14)
 for i in range(6): fx(L.clank({}), g1 + .45 + .16 * i + .06 * rng.random(), -13 - i * .4, -.3 + .15 * i, .25); fx(L.thud({'pitch': 100 + 40 * rng.random()}), g1 + .8 + .17 * i, -10 - i, .4 - .14 * i, .2)
-la = E['land']; fx(L.impact({'dur': 1.1}), la, 1, .1, .4); fx(L.crash({}), la, -5, .1, .2); fx(L.timber({'dur': .5}), la + .03, -6, 0, .2); fx(L.thud({'pitch': 58, 'dur': .5}), la, -2); fx(L.rocks({'dur': 1.0, 'n': 14}), la + .1, -12, 0, .2)
+la = E['land']; fx(L.impact({'dur': 1.1}), la, 3, .1, .4); fx(L.crash({}), la, 0, .1, .2); fx(L.timber({'dur': .5}), la + .03, -1, 0, .2); fx(L.thud({'pitch': 58, 'dur': .5}), la, -2); fx(L.rocks({'dur': 1.0, 'n': 14}), la + .1, -12, 0, .2)
 for i in range(6): knob(E['roll'] + .12 + .15 * i + .02 * i * i, -17 - 1.4 * i)
 fx(L.wood_scrape({'dur': .3}), E['cover'] - .2, -19); mu(strings(50, 1.6, .5, .8), la + .3, -20, 0, .5); mu(strings(49, .9, .3, .5), E['cover'] - .1, -20, 0, .5)
 # the black. One second of nothing. Then two letters
