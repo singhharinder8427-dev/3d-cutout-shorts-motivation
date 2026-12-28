@@ -1,0 +1,8 @@
+// His scarf as two pulled ropes, worked out once for the whole film. ropes(pose, END, {wind, ground, free}) -> [frames of rope 1, frames of rope 2], 30 a second in story time
+import {neck,cl,mix} from './people.js';
+export function ropes(pose,END,{wind=()=>0,ground=()=>0,fall=()=>0}={}){const out=[[],[]],sub=8;[[.085,7,0],[.066,7,2]].forEach(([l,n,q],r)=>{let p,o,lx,ly;for(let i=-24;i<(END+.3)*30;i++)for(let j=0;j<sub;j++){const T=(i+j/sub)/30,t=Math.max(0,T),B=pose(t),k=neck(B),a=[k[0]-B.dir*.075*Math.cos(B.lean),k[1]+.075*Math.sin(B.lean)-(r?.03:0)],h=1/30/sub;if(T<0)a[0]+=2.5*T;if(!p){p=[...Array(n)].map((_,c)=>[a[0]-c*l,a[1]]);o=p.map(z=>[...z]);lx=a[0]-2.5*h;ly=a[1]}
+  const v=cl((a[0]-lx)/h,-4,4),vy=cl((a[1]-ly)/h,-9,5);lx=a[0];ly=a[1];const w=wind(t),fal=fall(t);
+  for(let c=1;c<n;c++){const dx=p[c][0]-o[c][0],dy=p[c][1]-o[c][1];o[c]=[...p[c]];const b=.9*v/2.4,B2=Math.abs(b)+1.5*Math.abs(w),wx=-3.3*(b+1.5*w)+Math.sin(T*9+c)*.5*B2,wy=.9*B2-vy*.55+Math.sin(T*(15+9*w)-c*1.1+q)*2.6*Math.min(2,B2+fal);p[c][0]+=dx*.965+wx*3*h*h;p[c][1]+=dy*.965+(-7+wy*7)*h*h}
+  p[0]=a;for(let it=0;it<14;it++)for(let c=1;c<n;c++){const dx=p[c][0]-p[c-1][0],dy=p[c][1]-p[c-1][1],d=Math.hypot(dx,dy)||1e-6,e=(d-l)/d;if(c===1){p[c][0]-=dx*e;p[c][1]-=dy*e}else{p[c][0]-=dx*e/2;p[c][1]-=dy*e/2;p[c-1][0]+=dx*e/2;p[c-1][1]+=dy*e/2}}
+  const gy=ground(B.x,t);for(let c=1;c<n;c++){p[c][1]=Math.max(p[c][1],gy+.03+.004*c);if(Math.abs(B.lean)<.95){const M=k[0]-B.dir*.1+(p[c][1]-k[1])*Math.tan(cl(B.lean,-.7,.7))*B.dir;if((p[c][0]-M)*B.dir>0)p[c][0]=mix(p[c][0],M,.6)}if(!w&&Math.abs(v)<.4&&!fal){const e=p[c][1]-(a[1]+.02);if(e>0)p[c][1]-=e*.22}}
+  if(j===sub-1&&i>=0)out[r].push(p.map(z=>[...z]))}});return out}
