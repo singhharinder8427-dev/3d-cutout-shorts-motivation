@@ -31,3 +31,5 @@
 | 3 | Everyone Passed Him | old bicycle, fast machines laugh past; the power dies for all | the pedal lamp he made himself | 22 |
 | 4 | He Couldn't Outrun It | rooftops at night, his own shadow, YESTERDAY, hunts him | the shadow itself, once he turns round and gives it light | 22 |
 | 5 | 5 More Minutes | his warm bed attacks him like a monster, morning fades outside | the alarm clock he kept throwing away | 19 |
+
+**Trial film: `videos/every-door-said-no/`** (picked by the user, 28 Dec 2026). The story passed the Inspector in round 3 (rounds 1 and 2: 5 serious faults, all repaired). **Waiting for the user's OK on the story, then build.** What stage 1 has shown so far: the Inspector finds real faults on paper, before anything is built; each inspection takes about two minutes and about 120,000 tokens. An edit that failed was nearly inspected as if it were new: check that the file changed before starting an Inspector.

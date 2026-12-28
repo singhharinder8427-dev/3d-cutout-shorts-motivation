@@ -1,0 +1,98 @@
+{
+ "gate": "story",
+ "round": 3,
+ "passed": true,
+ "time": "2026-12-28 17:45 UTC",
+ "subject": "story.md",
+ "subject_sha": "06c609b49f9a526616c3c4757dd1b5f7bd2da8a28e1a13799c7f892482e7070a",
+ "sources": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "items": {
+  "S1": [
+   "pass",
+   "Being turned away at door after door is felt at once by anyone, and the title only names the problem, not the turned sign or the own door. The sentence carries two ideas (turn the NO, build a door), but they join."
+  ],
+  "S2": [
+   "pass",
+   "made.sh run again, Keep It Lit compared. The last picture is now its own: the small one on the threshold with its own ON, morning outside, everybody turns their own sign, nothing given away by the hero. The opening differs from The Door Was Never Locked: this door is really shut on him. The black second and small grey child remain related to Keep It Lit, but that is the locked style."
+  ],
+  "S3": [
+   "pass",
+   "Drawn as a test with the real character: at 4.5 m across the small one is about 250 pixels tall, its sign 108 wide, and ON is readable at phone size; the grey people's signs are still readable at 7 m. The turn has a full second alone at 39.5 to 41.5 s. The small one slides off the bench at 18 s, walks in from the left from 33 s and stands at his door by 39.5 s: one place at a time. Door 2 throws him back left and he runs past it shut; the great door opens away from us and throws him right."
+  ],
+  "S4": [
+   "pass",
+   "0 s he is already running with a hand out, about 1 s he grabs the handle, 1.5 s slam, handle off and sign over his head, 3 s he looks at sign and handle, then runs on. Something new every second."
+  ],
+  "S5": [
+   "pass",
+   "New trouble at 1.5, 5, 9.5, 14 and 19.5 s. All doors but one, yet different fights: shut out, shoulder in the gap, race and trapped scarf, temptation to sit, false hope. Gaps are 3.5 to 5.5 s, a little over the limit twice."
+  ],
+  "S6": [
+   "pass",
+   "23 s he lands sitting with knees up, the knees push the level sign over the heart, light out, handle rolls and stops; 24.5 to 25.5 s black and silent; then only NO. Test drawing: sitting from the side, knees and sign over the heart fit, and his eyes are free above the board."
+  ],
+  "S7": [
+   "pass",
+   "The NO falls on him at 1.5 to 3 s, large and readable. 26 to 28.3 s it is turned flat toward us and held as ON for a second and a half. Then 3 s, not 1.5, for light, looking, getting on one knee and the handle on the bare wall. One big payoff, one small one (the handle)."
+  ],
+  "S8": [
+   "pass",
+   "The sign goes from both hands (30 s) to leaning on the wall (31 s) to nailed on the door (37 s). The handle goes from fist to floor (24 s) to hand (32 s) to the first board with its own nails. The hammer is a fallen standing lamp that stood there before. Nothing floats for a stretch of the film any more; what is left is in the small faults."
+  ],
+  "S9": [
+   "pass",
+   "The bench people are tired, one pats the seat, each turns its own sign with its own hands and they come walking at 40.5 s. The small one leans to the light, slides off, follows, turns first, looks out. All have a cause and an act."
+  ]
+ },
+ "faults": [
+  {
+   "id": "S7",
+   "at": 7.5,
+   "weight": "small",
+   "what": "At door 2 he 'rolls over once' with the sign round his neck, and every sign always faces us. Half way through the roll the NO is upside down and reads ON: the turn of the film, given away 20 seconds early. The same can happen in the flight at 23 s. Let him fall on his seat and slide, or say that the sign swings and never goes past its side."
+  },
+  {
+   "id": "S3",
+   "at": 40,
+   "weight": "small",
+   "what": "Dark on dark: the letters are cut through and shine only with light behind them. His blue body and heart light them, but behind the small one's and the grey people's signs is a dark grey body, and the warm light comes from behind them. In the test drawing the small one's NO nearly disappears, and it must be read before it is turned. Say what lights it: for example a warm outline round the letters, or his heart shining on the board from the front, brighter once it says ON."
+  },
+  {
+   "id": "S3",
+   "at": 37.5,
+   "weight": "small",
+   "what": "The boards are nailed one by one to a solid wall, nothing joins them, and then they swing away as one door with sky behind. The wonder is fine, but it needs one picture of cause: for example a crossboard, or a thin line of warm light running round the boards after the last blow, before he pushes."
+  },
+  {
+   "id": "S3",
+   "at": 37.5,
+   "weight": "small",
+   "what": "Left over from round 2: his door opens away from us, so the ON nailed on it is seen edge-on and is lost at the moment of the payoff. Hold the finished shut door with its ON for half a second before he turns the handle, and say on which side its hinges are and what we see of the open leaf."
+  },
+  {
+   "id": "S3",
+   "at": 41.5,
+   "weight": "small",
+   "what": "He 'steps through the opening' and stands outside 'a little higher': that is a walk into the depth, and he is drawn only from the side. Say how it is done, for example a side step over the threshold behind the door frame, so that he does not glide up the picture."
+  },
+  {
+   "id": "S3",
+   "at": 21,
+   "weight": "small",
+   "what": "At the great door he runs along in front of it and is already past the middle when it slams. A stranger may see him run past the door he wants. Let him slow down in the middle of the light and lift his first foot to go in, a little right of the middle, and then the slam."
+  },
+  {
+   "id": "S8",
+   "at": 33,
+   "weight": "small",
+   "what": "The blows do not add up: handle, second board, third board, third board again and two nails in the sign are at least six, not five, and the first board only leans. In the same 4.5 s he also picks up the lamp, the third board falls, the small one hands it up and he looks at it. Count one blow per thing and give the hand-over a clear second; the third board could simply still be missing when the small one brings it."
+  },
+  {
+   "id": "S8",
+   "at": 3,
+   "weight": "small",
+   "what": "He tugs at the sign with a hand at 3 s, but the table says no hand touches it before 26 s, and his far fist already holds the handle. Name the near hand."
+  }
+ ],
+ "summary": "The serious fault is repaired: a test drawing shows that the small one's NO becoming ON can be seen and read on a phone at 4.5 m, and it is in one place at a time. Sitting in the dark, the order of understanding, and the sign and handle now hold together; what remains is small, first of all the roll at door 2 that would show ON too early."
+}

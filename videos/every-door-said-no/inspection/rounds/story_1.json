@@ -1,0 +1,137 @@
+{
+ "gate": "story",
+ "round": 1,
+ "passed": false,
+ "time": "2026-12-28 17:37 UTC",
+ "subject": "story.md",
+ "subject_sha": "f4af0566e71085a2f46527245f5b6eb0f324b5231ab6e03cafc8c3635ed68106",
+ "sources": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "items": {
+  "S1": [
+   "pass",
+   "Being turned away at door after door is felt at once by anyone, and the title only names the problem, not the turned sign or the own door. The sentence carries two ideas (turn the NO, build a door), but they join."
+  ],
+  "S2": [
+   "fail",
+   "made.sh run, earlier stories compared. The NO/ON sign and the patchwork door are new here, but the last scene (38.5 s: the hero, a small grey child, warm light, one last line) is the last scene of Keep It Lit again, and the opening (runs at a big door, it stops him) is the opening of The Door Was Never Locked. The story only compares itself with Keep It Lit."
+  ],
+  "S3": [
+   "fail",
+   "The order of events is clear, but the place does not work: doors in the back wall face us while he runs past them in profile, and the last door is on an end wall we would see edge-on. At 35 to 38.5 s the bench and all doors must be seen while he stands at the far end."
+  ],
+  "S4": [
+   "pass",
+   "0 s he is already running with a hand out, about 1 s he grabs the handle, 1.5 s slam, handle off and sign over his head, 3 s he looks at sign and handle, then runs on. Something new every second."
+  ],
+  "S5": [
+   "pass",
+   "New trouble at 1.5, 5, 9.5, 14 and 19.5 s. All doors but one, yet different fights: shut out, shoulder in the gap, race and trapped scarf, temptation to sit, false hope. Gaps are 3.5 to 5.5 s, a little over the limit twice."
+  ],
+  "S6": [
+   "fail",
+   "The great door, the wreck, the covered heart and the thin line of light are a strong dark moment with a very small way back. But the sign cannot hang beside the heart on his body, so its covering the heart has no clear moment, and the silence has no seconds of its own."
+  ],
+  "S7": [
+   "fail",
+   "The NO sign is gained at 1.5 s and is a clever thing to win with, but at 26 to 30 s the text does not say how we, and not only he, get to read ON. Handle, plank and hinge make three small payoffs, not two at most."
+  ],
+  "S8": [
+   "fail",
+   "The plank has no hand between 9.5 and 24.5 s while he dives, pulls the scarf, catches the hinge, sits and runs with open arms. No row for the scarf, the hammer (broken lamp foot), the nails or the bench people's signs. Handle: belt in the story, neck in the table."
+  ],
+  "S9": [
+   "fail",
+   "The hero, the one who pats the seat and the small one all have a feeling, a cause and an act. The other grey people do nothing in the story after their signs turn at 38 s; that they stand up is only in the table."
+  ]
+ },
+ "faults": [
+  {
+   "id": "S3",
+   "at": 0,
+   "weight": "serious",
+   "what": "The hallway contradicts the action. The doors are in the back wall and face us, but he is a flat figure seen from the side who runs left to right. So no door is in his way: he could simply run past. Slam in his face, shoulder in the gap, thrown back, feet against the frame and the run with open arms at the great door all happen into the depth of the picture, where this figure cannot be turned. And his own door stands on the wall at the END of the hallway, which from the side is seen edge-on: nobody would see the door, the ON sign or the sky. Decide for every door where it stands and which way he faces, for example doors across the hallway in his path drawn slightly turned so the panels show. Also say which way the great slam throws him (back would be past the bench) and why an endless hallway has an end."
+  },
+  {
+   "id": "S7",
+   "at": 26,
+   "weight": "serious",
+   "what": "The turn of the whole film is not staged so that the viewer sees it. When he tilts the hanging sign up to read it, HE reads ON, but we see its edge or its back. For us to read ON it must be turned half a circle flat towards us, which is another movement, with the string round his neck. It is also black, and the only light is behind the board, so burned-in letters are dark on dark. Write it as a picture: which hand, which way it turns, what lights the letters, and at which second a stranger reads NO becoming ON."
+  },
+  {
+   "id": "S3",
+   "at": 35,
+   "weight": "serious",
+   "what": "The payoff cannot be seen as written. He is at the far end with his new door; the doors, and the bench from 14 s, are the whole film away. In 3.5 s of one unbroken shot we should see his door burst open, the light run back through the whole hallway, every door open, the signs on the bench turn, and him with his arms up. Either the camera leaves him and races there and back, or it happens outside the picture. Then the small one walks that distance in about a second. Say where the camera is, and bring the bench and doors close enough or show less."
+  },
+  {
+   "id": "S8",
+   "at": 9.5,
+   "weight": "serious",
+   "what": "The long plank has no hand for 15 seconds. It is on his shoulder from 9.5 s and is dropped at 24.5 s, but in between he dives at a door, pulls his scarf free with feet on the frame, catches a flying hinge, bends to sit on a full bench and runs with OPEN ARMS. It would float, vanish or go through things."
+  },
+  {
+   "id": "S8",
+   "at": 31,
+   "weight": "small",
+   "what": "Things he touches without a row: the scarf (does the end tear off or come free? the sound says snap), the broken lamp foot he hammers with (the lamps hang on walls), nails, the signs on the bench people. The handle goes into a belt he does not have (story) or into the scarf at his neck (table)."
+  },
+  {
+   "id": "S8",
+   "at": 24,
+   "weight": "small",
+   "what": "The great slam tears doors off the walls, but at 37 s every shut door flies open. Say which doors were torn off, and that those stay wreck."
+  },
+  {
+   "id": "S6",
+   "at": 3,
+   "weight": "small",
+   "what": "His heart sits at the front edge of a narrow chest seen from the side. A sign big enough to read NO on a phone cannot hang beside it: it covers the heart from the start, so the covering at 25 s is no event. Let it hang clearly lower, on the belly, and show what lifts it over the heart."
+  },
+  {
+   "id": "S6",
+   "at": 24.5,
+   "weight": "small",
+   "what": "In 1.5 s he lands, planks and doors rain down, the sign swings and stops, the light goes. At 26 s the thin line already glows. The black silence, the strongest moment, has no time of its own; give it a full second."
+  },
+  {
+   "id": "S7",
+   "at": 3,
+   "weight": "small",
+   "what": "He already looks down at the hanging sign here, exactly the view that later says ON, and takes it as NO. Let him feel it or push it aside without reading it."
+  },
+  {
+   "id": "S7",
+   "at": 31,
+   "weight": "small",
+   "what": "Three small payoffs (handle, plank, hinge) besides the sign; the limit is two. The hinge gets its own flight and catch. With one falling board, the laugh and hanging the sign, 4 s of building is also too full to read. The hinge can go."
+  },
+  {
+   "id": "S9",
+   "at": 37,
+   "weight": "small",
+   "what": "The grey people are left as decoration at the end: their signs turn by themselves and nothing shows what they feel or do. That they stand up is only in the table. Also not said: does the small one wear a NO, and what does it say when they walk through?"
+  },
+  {
+   "id": "S2",
+   "at": 38.5,
+   "weight": "small",
+   "what": "The final picture is close to the final picture of Keep It Lit: hero, small grey child, warm light, one last line. Together with the grey people and the seat that tempts him, it can feel like the same film again. Give the last picture something only this film has. Say also what sets the opening apart from The Door Was Never Locked."
+  },
+  {
+   "at": 30,
+   "weight": "small",
+   "what": "From reading ON to building a door is a jump without a picture: he understands is not something we see. One second would do it: he takes the handle out of the scarf, looks at it, looks at the bare wall."
+  },
+  {
+   "at": 35,
+   "weight": "small",
+   "what": "The sign was made to hang as NO. Turned over, its string is at the bottom. Say what holds it on his door as ON."
+  },
+  {
+   "at": 40,
+   "weight": "small",
+   "what": "The last line is close to a well-known saying usually credited to Milton Berle (if opportunity doesn't knock, build a door). From memory, not looked up. Fine as a common thought, but do not call it our own invention."
+  }
+ ],
+ "summary": "A strong idea with a clever turn, a real low point and a good bench scene, and the wish to see what he does next holds. It goes back because the hallway, the reading of ON, the big payoff and the plank cannot be drawn as they are written; all four can be settled on paper before anything is built."
+}

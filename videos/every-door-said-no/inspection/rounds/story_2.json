@@ -1,0 +1,103 @@
+{
+ "gate": "story",
+ "round": 2,
+ "passed": false,
+ "time": "2026-12-28 17:41 UTC",
+ "subject": "story.md",
+ "subject_sha": "31fae85573f717d8ae21cbfd60f262167ea9ebbbf1db9c438bd887c40ddbeb0b",
+ "sources": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "items": {
+  "S1": [
+   "pass",
+   "Being turned away at door after door is felt at once by anyone, and the title only names the problem, not the turned sign or the own door. The sentence carries two ideas (turn the NO, build a door), but they join."
+  ],
+  "S2": [
+   "pass",
+   "made.sh run again, Keep It Lit compared. The last picture is now its own: the small one on the threshold with its own ON, morning outside, everybody turns their own sign, nothing given away by the hero. The opening differs from The Door Was Never Locked: this door is really shut on him. The black second and small grey child remain related to Keep It Lit, but that is the locked style."
+  ],
+  "S3": [
+   "fail",
+   "The hallway now works: right-hand hinges, a leaf that sweeps left against him, a bare wall that faces us. But the payoff at 38 to 40.5 s, drawn as a test at 14 m across our upright picture, makes the small one 80 pixels tall and its letters about 12 pixels. Nobody on a phone sees it turn NO to ON. It is also at the bench at 39 s and beside his door at 40.5 s."
+  ],
+  "S4": [
+   "pass",
+   "0 s he is already running with a hand out, about 1 s he grabs the handle, 1.5 s slam, handle off and sign over his head, 3 s he looks at sign and handle, then runs on. Something new every second."
+  ],
+  "S5": [
+   "pass",
+   "New trouble at 1.5, 5, 9.5, 14 and 19.5 s. All doors but one, yet different fights: shut out, shoulder in the gap, race and trapped scarf, temptation to sit, false hope. Gaps are 3.5 to 5.5 s, a little over the limit twice."
+  ],
+  "S6": [
+   "pass",
+   "23 to 25.5 s: hits the floor, the sign slides from the belly over the heart, light out, handle rolls and stops, then one full black silent second. The way back is two glowing letters. A test drawing shows a 45 by 25 cm sign fits under his heart without hiding it."
+  ],
+  "S7": [
+   "pass",
+   "The sign falls on him at 1.5 to 3 s, readable. At 25.5 to 30 s NO glows, is turned half a circle flat toward us, stops at 28.3 s and stays ON for a second and a half. Half a turn of NO really gives ON. He never reads it before. One big payoff, one small one (the handle); plank and hinge are gone."
+  ],
+  "S8": [
+   "fail",
+   "The plank is gone, scarf, hammer, nails and bench signs have rows, the wreck is told apart from what opens. Still open: from 30 to 35.5 s the sign has no place or hand, and nothing holds the handle on the bare wall while both his hands build."
+  ],
+  "S9": [
+   "pass",
+   "The bench people are tired, one pats the seat, each turns its own sign with its own hands and they come walking at 40.5 s. The small one leans to the light, slides off, follows, turns first, looks out. All have a cause and an act."
+  ]
+ },
+ "faults": [
+  {
+   "id": "S3",
+   "at": 38,
+   "weight": "serious",
+   "what": "The big payoff is too small to see. Our picture is upright: 14 m across it is 77 pixels a metre (Keep It Lit used about 250 to 390). Drawn as a test, the hero is 133 pixels tall of 1920, the small one about 80, a sign 35 pixels wide, its letters about 12 pixels high, under 1 mm on a phone, and most of the picture is empty black. So the moment that carries the message, the small one turning its own NO into ON, is not seen; we only find it finished at 40.5 s. In the same 2.5 s lamps wake, the great door opens, five or six signs turn one after the other and he waves. And the small one contradicts itself: at 39 s it is at the bench, at 40.5 s it is 'already close because it had followed him', which no row shows. Suggestion: let us see it following (for example small in the dark behind the wreck while he builds), let the light meet it a few steps from his door, and show that one sign turning at 4 to 5 m across. The others can turn behind it as small lights, or come later."
+  },
+  {
+   "id": "S3",
+   "at": 18,
+   "weight": "small",
+   "what": "The great door breaks the hallway rule: it has two leaves, so the left one has its hinges on the left. If they open toward us like the others, the left leaf stands in his way and he runs through it like a ghost to reach the middle of the light. Say that it opens away from us, and how the closing leaves throw him to the right."
+  },
+  {
+   "id": "S3",
+   "at": 9,
+   "weight": "small",
+   "what": "Door 2 sweeps to the left when it shuts, but its kick 'throws him past it', which is to the right. Say how he gets past: thrown back left, then he runs by the shut door."
+  },
+  {
+   "id": "S6",
+   "at": 23,
+   "weight": "small",
+   "what": "His position in the dark does not fit. He lies on his back with his head lowest: then the sign would lie sideways with him, not read NO upright, and his eyes cannot open ABOVE the sign. Let him sit up in the black, or say that the sign lies level and where his eyes are."
+  },
+  {
+   "id": "S7",
+   "at": 30,
+   "weight": "small",
+   "what": "Too much in 1.5 s for the moment where we must understand: lowers the sign, heart bursts, sees handle, boards and wall one after the other, picks up the handle, holds it to the wall, looks, grins. That he gets up from the floor is not written at all. Give it about 3 s; take it from the building or the bench."
+  },
+  {
+   "id": "S8",
+   "at": 30,
+   "weight": "small",
+   "what": "No hand or place for the sign between lowering it at 30 s and nailing it at 35.5 s (its string is broken, so it cannot hang on him). And nothing holds the handle on the bare wall when he lets go to hold boards and hammer: it would float. Say for example that he sets it on the first board, with its own two screws."
+  },
+  {
+   "id": "S8",
+   "at": 25.5,
+   "weight": "small",
+   "what": "Letters cut right through wood: the middle of the O would fall out. Draw it like a stencil with two small bridges, the same top and bottom, so that it also looks right upside down."
+  },
+  {
+   "id": "S8",
+   "at": 31.5,
+   "weight": "small",
+   "what": "A lamp on a hallway wall has a bracket, not a foot. Call and draw it as an iron wall bracket, or have a standing lamp there before the slam, so the hammer is recognised."
+  },
+  {
+   "at": 40.5,
+   "weight": "small",
+   "what": "The last picture asks for two things at once: the small one looks OUT through a door in the back wall, so away from us, but we should read ON on its chest. Going through this door is also a walk into the picture, and the character code has only side views. Say which way it stands (for example side-on in the doorway, head turned to the light) and when he goes through. The ON on his own door is gone from view too, because the open leaf is seen edge-on."
+  }
+ ],
+ "summary": "Most of round 1 is well repaired: the hallway works, NO becoming ON is now a clear picture, the black second has its own time and the plank is gone. It goes back for one thing: at 38 s the camera is so far away that nobody can see the small one turn its sign, and it stands in two places within a second and a half."
+}
