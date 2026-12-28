@@ -26,3 +26,5 @@
   - `node check.mjs` (loop, body in door or floor, legs too short), `node render.mjs stills .5`, `node render.mjs video 1` (about 7 minutes on the cloud).
 
 **Next (28 Dec 2026):** the user pastes a viral script; make our own version of it in our style, with the hero handling objects (M3, M6, M7).
+
+**`videos/foundations/` (28 Dec 2026):** script and scene plan for "exactly something like" the 3-million roots film of Rise to Joy, in our style. Draft, **waiting for the user.**
