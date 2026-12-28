@@ -1,0 +1,78 @@
+{
+ "gate": "final",
+ "round": 2,
+ "passed": true,
+ "time": "2026-12-28 18:46 UTC",
+ "subject": "out/final.mp4",
+ "subject_sha": "6a7e7ba238cbb8c77da826bbd797d440c05ff6043d932c81c4043baa60a9bf20",
+ "sources": "d184a4758ba624a21876be520b33d4ec520050aff1f6963d5344f5af9842ddba",
+ "items": {
+  "F1": [
+   "pass",
+   "The report belongs to this exact file (sha256 6a7e7ba2...), no FAIL. All 16 sheets opened. LOOKs: 2.23, 8.30, 10.10, 10.67, 11.27 and 19.07 s are doors slamming, 12.37 s is him getting up from the floor, 19.23, 27.80 and 37.13 s are the wanted light flashes of the great slam, the heart and his door. Trembling at 24.0 and 24.5 s is his tug at the sign in the black. Last against first frame: no loop is intended."
+  ],
+  "F2": [
+   "pass",
+   "Looked frame by frame. 0.47 to 1.40 s: the NO board now hangs above his head and above YOU, behind him, and touches neither. 2.23 to 2.80 s: it swings, falls over his head and hangs. 27.63 to 27.77 s: one body, one pair of eyes, two arms; only one almost black frame (829) still shows a trace of the old hands. 28.1 to 30 s: ON stays in front of his legs, no layer jump. 32.80 to 33.03 s: the small one now kneels in a quarter of a second. Camera calm."
+  ],
+  "F3": [
+   "pass",
+   "By numbers only, I cannot hear. Against the film on a phone: great door +4.4 dB, door 1 +3.4, his landing +0.1, heart and his own door +5.4. The great slam is now louder than the first small door. Each starts at the hit."
+  ],
+  "F4": [
+   "pass",
+   "Measured: -87 dB or less from 22.50 to 23.16 s, picture black from about 22.3 s. First note 23.28 s, letters visible from about 23.5 s, full level about 27.75 s with the burst of light at 27.80 s."
+  ],
+  "F5": [
+   "pass",
+   "Door 1: shut in frame 2.23, spark at 2.27, the bang jumps 13 dB at 2.28 s: on the contact now. Great door shut 19.15, sound 19.16. Landing 20.80, sound 20.80. Hammer flat on the floor 36.87 to 36.90, clang at 36.89. Two quiet steps of his still have no sound of their own (see faults)."
+  ],
+  "F6": [
+   "pass",
+   "42.9 to 44.4 s: hero in the morning light with his hand out, the small one on the threshold, three smiling people with ON, 'Turn it around.' fully there for 2.1 s. People are about a tenth larger than before and less is black below."
+  ],
+  "F7": [
+   "pass",
+   "1080x1920, 30 fps, h264, 44.4 s, 41 MB."
+  ],
+  "F8": [
+   "pass",
+   "Title, two-line description, 4 hashtags, the question 'How many doors have said no to you?', and 'Animation, music and sound: our own'. All there."
+  ],
+  "P1": [
+   "pass",
+   "tools/qa.mjs run again: QA PASSED, no FAIL. SOLID is empty; checked by eye: he runs only in front of doors that lie in the back wall, he goes through nothing whole."
+  ],
+  "P2": [
+   "pass",
+   "2.07 / 2.27 / 2.43 s: the leaf sweeps into him and throws him left. 8.03 / 8.30 / 8.40 s: shoulder on the leaf, kicked to the floor. 19.20 to 20.80 s: the slam throws him, the boards tear off and fly before he reaches them, he lands among them, they stay on the floor until he builds with them."
+  ],
+  "P3": [
+   "pass",
+   "Ten stills with --bare: door with panels and knob, standing lamp, NO board on a string, door with a round window, wall clock, WAIT sign, chairs with waiting people, tall carved double door with carpet, boards with nails, hammer, crooked board door, sunrise. All known at once."
+  ],
+  "P4": [
+   "pass",
+   "Runs at 0 to 1.9, 4.1 to 5.7 and 15.7 to 19 s: foot planted, knee up, next foot down, no slide in the frames, no floating; the only flights are the falls and the dive. The far foot steps back and is planted at 36.63 s, the step over the threshold at 40.7 to 41.3 s is real."
+  ],
+  "P6": [
+   "pass",
+   "Nearly black hallway, outlines orange round him and blue far away, he is the brightest, scarf and heart the warm colour until his own door opens on the sunrise; everybody else is a dark silhouette with white eyes. Light out 22.3 s, back 27.7 s."
+  ]
+ },
+ "faults": [
+  {
+   "id": "F5",
+   "at": 15.8,
+   "what": "Two steps still have no sound of their own, although answers.md says they were added: the first step away from the bench (foot down 15.77 to 15.80 s; only the beat at 15.72 s is near) and the foot he sets back before he pushes (36.63 s). out/events.json has no step between 13.98 and 16.41 s and none between 18.74 and 40.92 s.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 40.25,
+   "what": "Frame 1207 to 1208: both hands of the small one lie over the ON and are behind it one frame later. He is small in the picture and sparks fly there, so it is hardly seen.",
+   "weight": "small"
+  }
+ ],
+ "summary": "Both serious faults are repaired: the wall sign no longer touches his face, and the first slam sounds when the door shuts. The other repairs hold and I found nothing broken beside them; only two silent footsteps and a one-frame hand jump of the small one are left."
+}

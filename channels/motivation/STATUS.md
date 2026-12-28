@@ -33,3 +33,6 @@
 | 5 | 5 More Minutes | his warm bed attacks him like a monster, morning fades outside | the alarm clock he kept throwing away | 19 |
 
 **Trial film: `videos/every-door-said-no/`** (picked by the user, 28 Dec 2026). The story passed the Inspector in round 3 (rounds 1 and 2: 5 serious faults, all repaired). **Waiting for the user's OK on the story, then build.** What stage 1 has shown so far: the Inspector finds real faults on paper, before anything is built; each inspection takes about two minutes and about 120,000 tokens. An edit that failed was nearly inspected as if it were new: check that the file changed before starting an Inspector.
+
+**Every Door Said No is finished as a film (28 Dec 2026), 44 s, waiting for the user's verdict.** All three gates passed: story in round 3, picture in round 3, final in round 2. Left on purpose: two footsteps without a sound (15.8 and 36.6 s).
+**What stage 1 of the automation showed:** 8 inspections, about 1.5 million tokens for inspecting alone, so three films at once would be heavy. 11 serious picture, sound and story faults were found that the numbers and the maker had passed. Cheaper next time: measure every grip (`grip.mjs`), arms (`tools/qa.mjs`), drawing order and sound against the visible contact before calling the Inspector, and give the Inspector the drawn frames.

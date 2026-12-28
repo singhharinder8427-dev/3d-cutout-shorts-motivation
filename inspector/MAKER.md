@@ -9,7 +9,7 @@ You were opened by the parent chat. The user is not reading along: do not ask th
 At each step: `python3 inspector/engine.py stage videos/<slug> <stage> "<note>"`, commit, push.
 1. **story** `story.md`, `title.txt`, `channel.txt`, by `STORY_GENERATOR.md`. Gate **story**, subject `story.md`.
 2. **build** by `SKILL.md`. New drawing code goes into the film's folder; do not change `kit/` for one film.
-3. **picture** `tools/qa.mjs` until it passes, stills of every moment, repair everything in one go. Gate **picture**, subject `scene.html`.
+3. **picture** `tools/qa.mjs` until it passes, stills of every moment, repair everything in one go. Before the gate, measure how far each hand is from what it holds (`videos/every-door-said-no/grip.mjs` shows how), and look at frames in a row wherever a thing changes from behind him to in front of him, or from one drawing to another. Render the film once first: the Inspector then uses the frames in `out/f/`. Gate **picture**, subject `scene.html`.
 4. **render** the whole film once, about two minutes.
 5. **sound** `events.mjs`, `sound.py`, `hero.json`, join, `film_check.py`, `publish.md`. Gate **final**, subject `out/final.mp4`.
 6. **done** only when `engine.py stage ... done` accepts it. Send the film with `SendUserFile`, message the parent.

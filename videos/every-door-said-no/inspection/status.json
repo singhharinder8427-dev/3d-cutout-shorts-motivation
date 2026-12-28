@@ -34,9 +34,14 @@
    "2026-12-28 18:38 UTC",
    "sound",
    "film and sound ready"
+  ],
+  [
+   "2026-12-28 18:47 UTC",
+   "done",
+   "passed all three gates; two footsteps without sound left"
   ]
  ],
- "stage": "sound",
- "note": "film and sound ready",
- "time": "2026-12-28 18:38 UTC"
+ "stage": "done",
+ "note": "passed all three gates; two footsteps without sound left",
+ "time": "2026-12-28 18:47 UTC"
 }

@@ -22,4 +22,4 @@
 
 # Final gate, round 1: what was repaired
 - The NO board hangs higher, over his head and label, and is drawn behind him until the slam. The first slam sounds when the door is shut (`shut1`).
-- No double picture when the light returns; ON stays in front of his legs, no layer jump; the small one kneels in a quarter of a second and has its shadow; the hammer clangs when it lands; missing steps added; great door and landing louder; no half brows; people in the last picture larger, less black below.
+- No double picture when the light returns; ON stays in front of his legs, no layer jump; the small one kneels in a quarter of a second and has its shadow; the hammer clangs when it lands; missing steps NOT added (two of them stay silent, 15.8 and 36.6 s); great door and landing louder; no half brows; people in the last picture larger, less black below.
