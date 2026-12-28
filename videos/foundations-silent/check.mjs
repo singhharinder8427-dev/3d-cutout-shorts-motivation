@@ -1,0 +1,5 @@
+import * as M from './motion.js';const B=[];const add=(k,t,v)=>{const b=B.find(b=>b.k===k&&t-b.b<.15);if(b){b.b=t;b.v=Math.max(b.v,v)}else B.push({k,a:t,b:t,v})};let l={};
+for(let i=0;i<=37.5*30;i++){const t=i/30;for(const[n,P]of[['hero',M.pose(t)],['mate',M.mate(t)],...[0,1,2,3,4,5].map(c=>['crowd',M.crowd(c,t)]).filter(x=>x[1].on)]){if(n==='mate'&&t>24.4&&t<26.95)continue;const Q=M.faced(P),U=M.U,y0=P.Y;for(const f of['N','F']){const k=M.knee([P.x,P.y],Q[f]);if(k[1]-17*U<y0-.02)add(n+' knee under ground',t,(y0-k[1]+17*U)*100);if(P[f].y-12*U<y0-.015)add(n+' foot under ground',t,(y0-P[f].y+12*U)*100);if(P[f].y+Math.sin(P[f].a)*M.FOOT-9*U<y0-.02)add(n+' toe under ground',t,(y0-P[f].y-Math.sin(P[f].a)*M.FOOT+9*U)*100)}
+ for(const w of['n','f']){const h=M.world(P,M.hand(P.raw,w));if(h[1]<y0+.03)add(n+' hand under ground',t,(y0-h[1])*100)}
+ if(n!=='crowd'){const o=l[n];if(o&&Math.hypot(P.x-o.x,P.y-o.y)*30>5&&!(t>5.9&&t<17))add(n+' jump',t,Math.hypot(P.x-o.x,P.y-o.y)*30);l[n]=P}}}
+B.sort((a,b)=>a.a-b.a);for(const x of B)console.log(x.k.padEnd(26),x.a.toFixed(2),'-',x.b.toFixed(2),x.v.toFixed(1));console.log('done',B.length);

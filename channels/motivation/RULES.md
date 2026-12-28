@@ -10,6 +10,7 @@ Name of the channel: not chosen yet. This repository is for this channel. `chann
 - **M5 (28 Dec 2026): films have a voice-over, added by the user.** "I'll also add the voice over to the clip." This replaces P1 (no narrator).
 - **M6 (28 Dec 2026): a calmer, natural run.** "He looks like he is running so fast yet running a small distance. Slow down the back and forth movement of the arms and legs." Cause: about 4.3 steps a second with 0.6 m steps in `heavy-door`. Next film, to be tested in motion first: about 3 steps a second, steps of about 0.8 m, a smaller arm swing. Arms and legs never move faster than the ground he covers.
 - **M7 (28 Dec 2026): he does things with objects while the story goes on** (carries, builds, opens, climbs, pushes), not only stands or runs.
+- **M8 (28 Dec 2026): try films without a voice.** "Make it voiceless", the story told by the picture only, with very few words on screen. If the user likes the first one, this becomes the main style and M5 (voice-over) is for exceptions.
 
 **Proposed format with a voice (Claude's suggestion, 28 Dec 2026; waiting for the user)**
 - The voice speaks to the viewer ("you"), in short plain lines with pauses: about 40 to 60 words for 30 s. The picture tells the story, the voice only says the thought.

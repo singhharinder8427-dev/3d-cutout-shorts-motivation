@@ -31,3 +31,5 @@
   - **Story approved by the user, 28 Dec 2026** ("storyboard is approved"). Crowd: "the same style our character is but different color, maybe white": white-grey, no scarf, no heart, small caps and buns; small hearts light up in them at the end.
   - Built silent, 38 s, words on screen at a guessed pace. The ending changed while building: they stand and cross their shovels (the blades make a heart) instead of digging again, so the film does not loop exactly. **Waiting for the user's verdict.**
   - `motion.js` has reusable moves (dig, stack, carry, lay, laugh, cheer, shrug, brace, throw, pull, hang, sit) that melt into each other; `hero.js` draws hero, neighbour and crowd.
+
+**`videos/foundations-silent/` (28 Dec 2026):** the same film without a voice, 34 s, four short texts, full code-made sound and music. **Waiting for the user's verdict** on the voiceless style and on the sound.
