@@ -1,6 +1,6 @@
 # The style of the channel: LOCKED
 
-> **29 Dec 2026: the world has a new look,** a quest through beautiful places (rule M17, `brand/motivation/quest/quest.jpg`). Where this page speaks of the dark city, the machine world and outlines, the quest look wins. Everything about the hero, objects, story and sound still holds.
+> **29 Dec 2026, THE WORLD IS LOCKED.** The user, on the storyboard of `videos/one-thread/`: "Everything is dark, and those mountains, the muted colors. I like it perfect. This is the background actually we need to lock ... our feed will look really good. Please lock this style." It is code: **`kit/flat2d/night.js`** (sky, moon, far mountains, the small warm window, hills, snow, his light, wool, the quiet line of text). Every new film uses it; the place may change (another land, another far light), the colours, the darkness and the simplicity do not. `hope` 0 = night, 1 = morning: brighter only when there is hope. Where this page speaks of the dark city, the machine world and outlines, the night wins; the hero, objects, story and sound still hold.
 The user, 28 Dec 2026, about `videos/keep-it-lit/`: "The concept, the bg sound, the animation, everything is perfect. The scene where failure dropped and the lights out and then the heart light up was out of the box, mind blowing. We need to continue this same style. Lock this style." **Do not change any of this without the user asking.**
 
 **Look**

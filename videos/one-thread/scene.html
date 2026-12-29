@@ -1,0 +1,82 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Quiet;src:url(/fonts/montserrat-latin-500-normal.woff2)}body{margin:0;background:#000}canvas{display:block}</style><canvas id=o width=1080 height=1920></canvas>
+<script type="module">
+import * as K from './motion.js';import {hero,defs} from '/kit/glow-heart/hero.js';import {faced} from '/kit/flat2d/people.js';import {stage} from '/kit/flat2d/draw.js';import {night,W,H,GP,gy} from '/kit/flat2d/night.js';
+const {ss,mix,cl,U,E,bump,neckOf,handOf,TAKE}=K,g=document.getElementById('o').getContext('2d'),N=night(g),ST=stage(g),T2=Math.PI*2,PI=Math.PI,{glow,thread,knit,disc}=N,rp=K.scarf();await document.fonts.load('500 42px Quiet');
+const HERO=(P,S,z)=>{const[X,Y]=S(P.x,P.y);let b=hero(faced(P),null);const i=b.lastIndexOf('<g stroke',b.lastIndexOf('stroke-width="7"')-60);return{X,Y,b}};
+// his body without the flat band round the neck: the knitted one is drawn instead
+const strip=b=>{const m=/<g stroke="#0b1126" stroke-width="7" stroke-linejoin="round" fill="#0b1126">(?:<path d="[^"]*"\/>)<\/g><g fill="#(?!7db0ff)[0-9a-f]{6}">(?:<path d="[^"]*"\/>)<\/g>(?=<g stroke="#0b1126" stroke-width="7" stroke-linejoin="round" fill="#0b1126">(?:<path d="[^"]*"\/>)*<\/g><g fill="#[0-9a-f]{6}">(?:<path d="[^"]*"\/>)*<\/g>$)/;return b.replace(m,'')};
+const TALL=['#2f374d','#222a3d','#0a0e18'],svgOf=(P,S,z)=>{if(!P||P.al<=.01)return'';const k=P.sc||1,[X,Y]=S(P.X+(P.x-P.X)*k,P.Y+(P.y-P.Y)*k);let b=hero(faced(P),null);if(P.col==='hero')b=strip(b.trim());if(P.tallOne)b=b.replaceAll('#565e76',TALL[0]).replaceAll('#3d4458',TALL[1]).replaceAll('#0b1126',TALL[2]);return`<g opacity="${(P.al??1).toFixed(3)}" transform="translate(${X.toFixed(2)} ${Y.toFixed(2)}) scale(${P.dir*(P.wide||1)*U*z*k} ${U*z*k})">${b}</g>`};
+const paint=async b=>{if(!b)return;const im=new Image();im.src='data:image/svg+xml;charset=utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs}${b}</svg>`);await im.decode();g.setTransform(1,0,0,1,0,0);g.drawImage(im,0,0)};
+const shade=(P,S,z)=>{if(!P||P.al<=.01)return;const k=P.sc||1;for(const f of[P.N,P.F]){const u=Math.max(0,(f.y-P.Y)*k-.056*k);if(u>.5)continue;const[X,Y]=S(P.X+(f.x-P.X+.05*P.dir)*k,P.Y-.005);g.fillStyle=`rgba(5,8,16,${.42*(1-u/.5)*(P.al??1)})`;g.beginPath();g.ellipse(X,Y+3,.21*z*k,.035*z*k,0,0,T2);g.fill()}};
+// a thread round somebody's neck, with a small bow
+const tie=(P,S,z)=>{if(!P||!P.tie||P.al<.02)return;const k=P.sc,n=neckOf(P),w=Math.min(1,P.wide||1)*P.dir,a=Math.min(1,P.tie)*P.al,pt=(x,y)=>S(n[0]+x*w*k,n[1]+y*k),lw=Math.max(2.4,.021*z*k);for(let i=0;i<Math.ceil(P.tie);i++)thread([pt(-.082,.012-.035*i),pt(-.025,-.030-.035*i),pt(.04,-.030-.035*i),pt(.088,.014-.035*i)],lw,a);thread([pt(.045,-.03),pt(.065,-.12),pt(.03,-.19)],lw*.85,a)};
+const sag=(a,b,s,n=8)=>[...Array(n+1)].map((_,i)=>{const u=i/n,x=mix(a[0],b[0],u);return[x,Math.max(gy(x)+.03,mix(a[1],b[1],u)-s*4*u*(1-u))]}),px=(q,S)=>q.map(p=>S(...p));
+const armOver=(P,w,c,from=1)=>{const z=c.z;g.setTransform(z,0,0,-z,W/2-c.x*z,GP);ST.armTop(P,w,{sc:P.sc||1,from});g.setTransform(1,0,0,1,0,0)};
+// ---- the black: his hand close to the lens, and the thread that runs through it
+function fist(t){const F=K.fist(t);if(F.a<=0)return;const x=470,y=960,s=11.5,o=F.open,tr=7*Math.sin(t*37)*o*bump(31.2,31.9,32.5,32.6,t)+12*F.jerk;g.save();g.globalAlpha=F.a;
+ const off=document.createElement('canvas');off.width=W;off.height=H;const G=off.getContext('2d'),keep=g;glow(x+40,y+30,600,'255,150,70',.26+.45*ss(32.7,33.3,t));const h=.35+.65*Math.max(0,Math.sin(t*4.2))**6;glow(170,1440,250,'255,177,78',(.20+.16*h)+.5*ss(32.8,33.4,t));
+ g.save();g.translate(170,1430);g.scale(4*(1+.08*h),4*(1+.08*h));g.fillStyle=ss(32.8,33.4,t)>.5?'#ffd98a':'#b8743a';g.fill(new Path2D('M0 13C-20 -1 -15 -15 -7 -14C-3 -14 0 -10 0 -8C0 -10 3 -14 7 -14C15 -15 20 -1 0 13Z'));g.restore();
+ thread([[170,1330],[240,1230],[340,1100],[x-30,y+74],[x+30,y+30]],9,1);
+ g.translate(x+tr,y);g.rotate(-.28);g.lineWidth=7;g.strokeStyle='#0b1126';g.lineJoin='round';const B=(c,p)=>{g.fillStyle=c;g.fill(p);g.stroke(p)},R=(a,b,w,q,r)=>{const p=new Path2D();p.roundRect(a*s,b*s,w*s,q*s,r*s);return p};
+ const arm=new Path2D();arm.moveTo(-520,-6);arm.quadraticCurveTo(-120,-34,10,-54);arm.lineTo(10,128);arm.quadraticCurveTo(-120,116,-520,128);arm.closePath();B('#44699f',arm);B('#5279bb',R(-3,-6,17,20,7));
+ const run=()=>{g.save();g.rotate(.28);const j=16*F.jerk;thread([[-10,46],[70,30],[176,-12+j],[340,-52-j],[660,-104]],9,1);if(o>.05&&t>31)for(let i=0;i<7;i++){const u=((i*140+F.run)%980)/980,X=60+u*640,Y=22-u*130;g.strokeStyle='#ffe2bd';g.globalAlpha=F.a*.8*o;g.lineWidth=4;g.beginPath();g.moveTo(X,Y);g.lineTo(X+34,Y-7);g.stroke();g.globalAlpha=F.a}g.restore()};
+ if(o>.5)run();for(let i=0;i<4;i++){const q=-6.6+i*5.1,sp=o*(i-1.5)*.10;g.save();g.translate(5*s,(q+2.8)*s);g.rotate(sp-.10*o);const f=new Path2D();f.roundRect(-.5*s,-2.8*s,mix(11.5,22+[0,2.2,1.6,-1.8][i],o)*s,5.6*s,2.8*s);B('#5c86cf',f);g.restore()}
+ if(o<=.5)run2();function run2(){g.save();g.rotate(.28);const j=16*F.jerk;thread([[172,-18],[230,-32+j],[380,-60-j],[660,-104]],9,1);g.restore()}
+ g.save();g.translate(-1*s,-5*s);g.rotate(mix(0,-.75,o));B('#5c86cf',R(-1,-3.4,14,6,3));g.restore();g.restore()}
+window.draw=async f=>{const t=K.story(f),c=K.cam(t),z=c.z,S=N.at(c),B=K.pose(t),hp=K.hope(t),nr=K.near(t),o={hope:hp,near:nr},st=K.storm(t),dk=K.dark(t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
+ const hs=S(B.x+B.dir*Math.sin(B.lean)*84*U+.06*B.dir,B.y+Math.cos(B.lean)*84*U),nk=neckOf(B),gl=B.glow;
+ if(dk<.995){N.world(t,c,o);
+ // his footprints
+ for(let i=Math.floor((B.X-6)/.62);i*.62+.2<B.X-.1;i++){const x=i*.62+.2,[X,Y]=S(x,gy(x));g.fillStyle=`rgba(20,28,48,${.34*(1-(B.X-x)/6)})`;g.beginPath();g.ellipse(X,Y+(i%2?.05:.095)*z,.085*z,.020*z,0,0,T2);g.fill()}
+ N.light(hs[0],hs[1],K.reachPx(t),c,o);N.snow(t,c,st);
+ // ---- the others
+ const G=K.girl(t),T=K.tall(t),PP=[0,1,2,3,4,5,6].map(i=>K.person(i,t)).filter(Boolean),WW=[0,1,2,3,4].map(i=>K.watcher(i,t)).filter(Boolean),FF=[1,0].map(i=>K.friend(i,t)).filter(Boolean),SG=K.stranger(t),vis=P=>P&&P.al>.01&&Math.abs(P.X-c.x)*z<760;
+ const grp=async L=>{L=L.filter(vis);if(!L.length)return;for(const P of L)shade(P,S,z);await paint(L.map(P=>svgOf(P,S,z)).join(''));for(const P of L)tie(P,S,z)};
+ const gBack=G&&G.lane===undefined&&(t<3||t>7.6)&&t<41;await grp([...WW,...PP.filter(P=>P.lane>0).sort((a,b)=>b.lane-a.lane),...FF,...(gBack?[G]:[])]);
+ const tallScarf=()=>{if(!vis(T))return;const n=neckOf(T),k=T.sc,d=T.dir,L=T.lean*d,pt=(x,y)=>S(n[0]+(x*Math.cos(L)+y*Math.sin(L))*d*k,n[1]+(y*Math.cos(L)-x*Math.sin(L))*k);g.save();g.globalAlpha=T.al;const sw=.05*Math.sin(t*3),wv=-.10*cl(st),X0=n[0]-d*.10*k,Y0=n[1]-.05*k,tail=[...Array(7)].map((_,i)=>{const u=i/6,x=X0-(d*.05+(.10+.55*u)*cl(st)*.55)*k*u-.03*k*Math.sin(t*4-u*4)*u;return[x,Math.max(gy(x)+.05,Y0-.62*k*u*(1-.12*cl(st)))]});knit(px(tail,S),.105*z*k,1);for(const i of[2,1,0])knit([pt(-.125-.01*i,.035-.062*i),pt(0,-.010-.062*i),pt(.125+.01*i,.035-.062*i)],.072*z*k);g.restore()};
+ const drawTall=async()=>{if(!vis(T))return;shade(T,S,z);await paint(svgOf(T,S,z));tallScarf()};await drawTall();
+ if(vis(SG))await grp([SG]);if(G&&!gBack)await grp([G]);
+ // ---- his scarf: a rope in the wind, or a spiral when he spins
+ const sk=K.spin(t),L=K.len(t),ph=K.phase(t);let rope=[],spB=[],spF=[];if(t<15.4&&L>.12)rope=rp(t);
+ if(t>14.85&&t<19&&L>.05){const k=ss(14.9,15.35,t),n=Math.max(4,Math.round(L/.07)),P=[...Array(n+1)].map((_,i)=>{const u=L*i/n,a=ph+PI-u*2.1,r=.09+.50*(1-Math.exp(-u*2.2)),q=[nk[0]+r*Math.cos(a),nk[1]-.05-.10*u+.30*r*Math.sin(-a)+.03*Math.sin(t*20-u*8)*u],R=rope.length?rope[Math.min(rope.length-1,Math.round(i/n*(rope.length-1)))]:q;return[mix(R[0],q[0],k),mix(R[1],q[1],k),Math.sin(a)]});let run=[],s=P[0][2]>0;for(const p of P){const q=p[2]>0;run.push(p);if(q!==s){(s?spB:spF).push(run);run=[p];s=q}}(s?spB:spF).push(run);rope=[]}
+ const sw=.150*z,front=false,wide=mix(1,.86,sk);for(const r of spB)if(r.length>1)knit(px(r,S),sw,0);
+ if(rope.length&&!front)knit(px(rope,S),sw,ss(.05,.3,L));
+ // ---- him
+ shade(B,S,z);glow(hs[0],hs[1],1.05*z*Math.sqrt(gl+.02),'255,177,78',Math.min(.9,.62*gl),'screen');await paint(svgOf(B,S,z));
+ // the band round his neck, its last thread, and later the new scarf
+ const nb=K.band(t),gw=ss(45.75,47.0,t),wd=B.dir*Math.min(1,B.wide),np=(x,y)=>S(nk[0]+(x*Math.cos(B.lean)+y*Math.sin(B.lean))*(Math.abs(wd)<.35?.35*Math.sign(wd||1):wd),nk[1]+y*Math.cos(B.lean)-x*Math.sin(B.lean)),lw=.021*z;
+ if(rope.length&&front){knit(px(rope,S),sw,ss(.05,.3,L));armOver(B,'n',c)}
+ if(nb>.04)knit([np(-.108,.030),np(-.03,.002),np(.05,.002),np(.108,.034)],.125*z*nb);else if(gw<.98)thread([np(-.092,.02),np(-.03,-.018),np(.04,-.018),np(.092,.022)],lw,1-ss(.7,.98,gw));
+ for(const r of spF)if(r.length>1)knit(px(r,S),sw,0);
+ if(sk>.02)for(let i=0;i<4;i++){const y=nk[1]-.16-.15*i,[X,Y]=S(nk[0],y),rx=(.42-.05*i)*z,ry=.075*z;g.strokeStyle='#ff9d4d';g.globalAlpha=sk*(.75-.14*i)*ss(15.2,16.2,t);g.lineWidth=(5-.7*i);g.setLineDash([rx*1.7,rx*.9]);g.lineDashOffset=ph*rx*.9+i*70;g.beginPath();g.ellipse(X,Y,rx,ry,0,0,T2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+ // ---- those nearer to the lens
+ await grp(PP.filter(P=>!(P.lane>0)).sort((a,b)=>b.lane-a.lane));
+ // ---- every thread that runs from one to another
+ const tip=rope.length?rope[rope.length-1]:[nk[0],nk[1]-.03],hf=handOf(B,'f'),hn=handOf(B,'n');
+ if(t>5.0&&t<6.95){const e=ss(6.5,6.9,t),gn=neckOf(G),b=hf,s0=[nk[0]+.09,nk[1]-.05];if(e<1){const u=ss(5.0,5.3,t),q=[s0,[mix(s0[0],hn[0],.5)+.03,mix(s0[1],hn[1],.5)],hn,[mix(hn[0],b[0],.5),Math.min(hn[1],b[1])-.05-.03*Math.sin(t*5)],b],n=e>0?q.map(p=>[mix(p[0],s0[0]+.02,e),mix(p[1],s0[1]-.03,e)]):q;thread(px(u<1?n.slice(0,3).concat([[mix(hn[0],b[0],u),mix(hn[1],b[1],u)]]):n,S),lw,1-ss(.8,1,e),.010*z*(1-.3*e));if(t>5.75&&e<=0){const w=(t-5.8)*T2/.62;thread(px(sag(b,[gn[0]+.05*Math.cos(w+2),gn[1]-.02],.03),S),lw,1,.006*z)}armOver(B,'f',c,0)}}
+ for(let i=0;i<7;i++){const k=TAKE[i],P=PP.length?K.person(i,t):null;if(!P||t<k-.62||t>19.9)continue;const h=handOf(P,'f'),off=E.stop+.02,le=ss(off,off+.55,t);let a=tip,b=h,s=.16*(1-ss(14.9,15.6,t))+.02;if(t<k){if(i>3)continue;b=hf;const q=ss(k-.6,k-.35,t);b=[mix(tip[0]+.05,hf[0],q),mix(tip[1],hf[1],q)];b=hf;thread(px([[nk[0]+.09,nk[1]-.05],[mix(nk[0]+.09,hn[0],.5)+.03,mix(nk[1],hn[1],.5)],hn,[mix(hn[0],b[0],.5),Math.min(hn[1],b[1])-.04],b,[b[0]+.05,b[1]-.05],[b[0]+.035,b[1]-.13]],S),lw,q,.010*z);armOver(B,'n',c,0);continue}else if(P.X<B.X)s+=.10*(1-ss(k+.4,k+1.4,t));
+  if(i>3&&t<14.95)a=[nk[0]+.06,nk[1]-.03];if(sk>.01){const an=ph*1.0+i*1.7,d=Math.sign(P.X-B.X);a=[mix(a[0],nk[0]+d*.15+.05*Math.cos(an),sk),mix(a[1],nk[1]-.07-.035*(i%4),sk)]}
+  if(le>0){a=[mix(nk[0],h[0]-.30*Math.sign(P.X-B.X),le),mix(nk[1]-.1,h[1]-.55,le)];s=.22}thread(px(sag(a,b,s,10),S),lw*(1-.12*Math.abs(P.lane||0)),(1-.0*le)*P.al,.016*z*(1-ss(14.8,15.5,t))+.012*z*le)}
+ // the last bit, the tall one, the tug
+ if(T&&t>27.75&&t<34.3){const h=handOf(T,t<28.25?'f':'n'),k=ss(34.18,34.3,t),lo=ss(27.9,28.4,t)*(1-k),A=[nk[0]+.05,nk[1]-.03],C1=[A[0]+.16,A[1]-.20*lo-.02];thread([S(...A),...px(sag(C1,h,mix(.10+.05*Math.sin(t*3),.0,k)),S)],lw*1.1,ss(27.75,27.85,t),.014*z*(1-ss(28.5,30,t))*(1-k))}
+ if(t>=34.3&&t<44.75){const k=ss(E.snap,E.snap+.42,t),K1=K.knotAt(t),near=ss(42.3,42.7,t),q=[[nk[0]+.05,nk[1]-.02],[nk[0]+.13,nk[1]-.16],hn,hf];thread(px(t<41.2||1?[q[0],[mix(q[0][0],hn[0],.55),mix(q[0][1],hn[1],.55)-.07],hn,hf]:q,S),lw*1.15);
+  if(t<E.snap+.02){const h=handOf(T,'n'),h2=handOf(T,'f'),vb=.012*Math.sin(t*95)*bump(35.1,35.4,37.3,37.42,t),A=sag(hf,h,0,8).map((p,i)=>[p[0],p[1]+vb*Math.sin(i*2.3)]);thread(px([...A,h2],S),lw*1.15);for(let i=0;i<3;i++){const u=((t-36.1)*1.5-i*.34);if(t<36.1||u<0||u>1)continue;const[X,Y]=S(mix(hf[0],h[0],u),mix(hf[1],h[1],u));glow(X,Y,.42*z,'255,200,120',.95,'screen');disc(X,Y,.035*z,'#fff0d0')}}
+  else{const w=t-E.snap,x=hf[0],e=[x+mix(2.0,.10,k)*(1-near)+near*(K1[0]+.09-x)+.05*Math.sin(t*5)*(1-near)*Math.exp(-w*.6),hf[1]-mix(-.35*Math.sin(PI*k)-.02,.40,k)*(1-near)-near*.12];if(e[1]<gy(e[0])+.04)e[1]=gy(e[0])+.04;thread(px([hf,[mix(hf[0],e[0],.5)+.05*(1-near),mix(hf[1],e[1],.5)+.10*Math.sin(PI*k)*(1-k)],e],S),lw*1.1,1,.012*z*k)}}
+ if(G&&t>42.5&&t<44.75){const a=handOf(G,'f'),b=handOf(G,'n'),n=neckOf(G),r=ss(43.95,44.2,t);thread(px([[n[0]+.02,n[1]-.02],[mix(n[0],b[0],.5)-.02,mix(n[1],b[1],.5)-.05],b,a,[a[0]-.05,a[1]-.10*(1-r)-.03]],S),lw,ss(42.5,42.6,t),.007*z)}
+ // the knot, and the scarf that grows out of it
+ if(t>43.9){const m=ss(44.6,46.6,t),n2=neckOf(G),d2=Math.max(.1,n2[0]-nk[0]),K1=K.knotAt(t),mid=[mix(K1[0],(nk[0]+n2[0])/2,m),mix(K1[1],Math.min(nk[1],n2[1])-mix(.20,.12,ss(.5,.8,d2)),m)],his=[[nk[0]-.10,nk[1]+.03],[nk[0]-.01,nk[1]-.005],[nk[0]+.10,nk[1]-.02]],hers=[[n2[0]-.075,n2[1]+.0],[n2[0],n2[1]-.02],[n2[0]+.07,n2[1]+.015]],Q=[...his,[mix(nk[0]+.1,mid[0],.55),mix(nk[1],mid[1],.72)],mid,[mix(mid[0],n2[0],.55),mix(mid[1],n2[1],.45)],...hers];
+  if(gw<1)thread(px(Q,S),lw*1.1,ss(44.4,44.75,t));if(gw>0){const M=[];for(let i=0;i<Q.length-1;i++)for(let j=0;j<8;j++)M.push([mix(Q[i][0],Q[i+1][0],j/8),mix(Q[i][1],Q[i+1][1],j/8)]);M.push(Q[Q.length-1]);const c0=34,A=Math.max(0,Math.round(c0*(1-gw))),Z=Math.min(M.length-1,Math.round(c0+(M.length-1-c0)*gw)),sm=M.slice(A,Z+1).filter((_,i,a)=>i%3===0||i===a.length-1);const tl=ss(46.5,47.6,t);if(tl>.05){const q=[...Array(6)].map((_,i)=>{const u=i/5;return[nk[0]-.09-.42*u*tl,nk[1]+.01-.16*u*tl+.045*Math.sin(t*6-u*5)*u]});knit(px(q,S),.10*z,1)}knit(px(sm,S),.10*z*mix(.55,1,gw));if(gw<1)for(const e of[M[A],M[Z]]){const[X,Y]=S(...e);glow(X,Y,.35*z,'255,200,120',.8*(1-gw),'screen')}}
+  for(const P of FF){const k=bump(45.55,45.75,46.6,46.95,t);if(k>0){const h=handOf(P,'f');thread(px(sag(h,[mix(h[0],n2[0],ss(45.55,45.9,t)),mix(h[1],n2[1]-.05,ss(45.55,45.9,t))],.08),S),lw*.95,k,.010*z)}}
+  const a=(t-E.knot)/1.5;if(a>0&&a<1){const[X,Y]=S(...K1);glow(X,Y,(.8+2.2*a)*z,'255,208,140',.85*(1-a)**2,'screen');g.strokeStyle=`rgba(255,226,170,${.6*(1-a)**2})`;g.lineWidth=.03*z*(1-a);g.beginPath();g.arc(X,Y,a*3.2*z,0,T2);g.stroke()}
+  if(t<45.6&&t>44){const[X,Y]=S(...K1);disc(X,Y,.028*z,'#ff8a4a');disc(X-.012*z,Y-.010*z,.013*z,'#ffd2a0')}}
+ // the next one who is cold
+ if(SG&&t>49.35&&t<50.75){const a=[nk[0]+.09,nk[1]-.03],b=K.giveAt(t),h=handOf(SG,'n'),q=ss(50.25,50.5,t),r=ss(49.9,50.05,t),e=[mix(b[0],h[0],Math.max(q,r)),mix(b[1],h[1],Math.max(q,r))],cut=ss(50.35,50.7,t);thread(px(sag([mix(a[0],e[0]-.1,cut),mix(a[1],e[1]-.2,cut)],e,.10),S),lw,1-ss(50.6,50.75,t),.010*z);if(q<1)armOver(B,'f',c,0)}
+ if(t>50.5){armOver(B,'n',c)}
+ // snow thrown up by heels and by the fall
+ for(const[q,x,k,n]of[[35.4,B.X+.35,1,12],[35.7,B.X+.45,.9,10],[E.fall,K.TX(E.fall)+.25,2.2,22],[24.9,K.X6+.1,.8,8],[3.95,K.X2,.5,6]]){const a=(t-q)/.75;if(a>0&&a<1)for(let i=0;i<n;i++){const s=i%2?1:-1,[p0,p1,p2,p3]=N.D[(i*7+n*3)%240],[X,Y]=S(x+s*(.05+a*(.15+.75*p0))*k,gy(x)+.04+(.08+.42*p1*p1)*k*4*a*(1-a)*.8);disc(X,Y,(.03+.09*p2)*z*k*.62*(1-a*.6),'#aab7d2',(.18+.22*p3)*(1-a))}}
+ {const a=(t-E.snap)/1.0;if(a>0&&a<1)glow(hf[0]*0+S(...hf)[0],S(...hf)[1],2.6*z,'255,205,130',.55*(1-a)**2,'screen')}
+ N.snow(t,c,st,1);N.vignette(mix(.5,.30,hp))}
+ if(dk>.001){g.fillStyle=`rgba(4,6,11,${dk})`;g.fillRect(0,0,W,H);fist(t)}
+ N.text('Keep one thread for yourself.',ss(E.text,E.text+.8,t),410,42)};
+document.title='ready';
+</script>

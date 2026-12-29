@@ -52,3 +52,5 @@
 
 **29 Dec 2026: Me vs Ego is closed, no new render** ("good", the concept good; big caption, missing name of the Ego and bright colours disliked: M21 to M23, for the next films). The five ideas: "pretty good".
 **Now: `videos/one-thread/`, Everyone Took One Thread.** Script and storyboard (ten pictures) are ready, **waiting for the user's OK.** Then a moving test of the thread, then the film. Only one film at a time (M24); the other four ideas wait: He Protected It From Every Storm, He Lit One Star Every Night, He Was First. Then He Looked Back, Look Up Before It's Gone.
+
+**29 Dec 2026: script and storyboard of Everyone Took One Thread approved ("perfect"), the world locked (M25).** The film is built: 54.6 s, picture and sound; one Inspector round follows, then the user.
