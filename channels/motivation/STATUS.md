@@ -47,3 +47,5 @@
 
 **29 Dec 2026: `videos/me-vs-ego/` is built (53.6 s, picture and sound) and was sent to the user. Waiting for the user's verdict.** One Inspector round on the finished film: sent back with 5 serious faults (crowd vanished, the Ego teleported, the saving hand did not hold his, the crown fell through the floor, the little one walked on air). All five are repaired and were checked by the maker on frames and with `grip.mjs`; there was no second Inspector round, to save usage, so `inspection/final.json` still says sent back. Known and left: `tools/qa.mjs` reports his head out of the picture at 14.1 to 14.4 s, which is the camera going down to the little one on purpose; during both pull-ups the two bodies overlap.
 **Lesson:** two people who hold on to each other need `grip.mjs` (distance between the hands) before anybody looks at the film.
+
+**29 Dec 2026, verdict on Me vs Ego:** "Everything is perfect in this", one question: does the crowd need the glowing heart? Removed from everybody but the hero (new rule in `RULES.md`), version 2 sent.

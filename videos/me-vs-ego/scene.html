@@ -59,13 +59,13 @@ window.draw=async f=>{const t=K.story(f),B=K.pose(t),c=K.cam(t),z=c.z,S=S0_(c),d
  // people who clap; the little one
  const ppl=[];if(t<19||t>42){for(let i=3;i>=0;i--)ppl.push(K.person(i,t))}const lit=t<31||t>41.5?K.little(t):null;
  const mn=t>32.9?K.mini(t):null;
- let back='';for(const P of ppl){if(Math.abs(P.X-c.x)*z<700){shade(P,S,z);back+=svgOf(P,S,z,null)}}const behindL=lit&&!(t>2.5&&t<4.2)&&!(t>42.5&&t<45.4);if(behindL){if(!(t>1.15&&t<1.8)&&!(t>10&&t<10.9))shade(lit,S,z);const h=[lit.X+(lit.x-lit.X)*lit.sc,lit.Y+(lit.y-lit.Y)*lit.sc+.24];glow(...S(...h),.9*z,'255,177,78',.42*lit.heart,'screen');back+=svgOf({...lit,glow:1},S,z,null)}await paint(back);
+ let back='';for(const P of ppl){if(Math.abs(P.X-c.x)*z<700){shade(P,S,z);back+=svgOf(P,S,z,null)}}const behindL=lit&&!(t>2.5&&t<4.2)&&!(t>42.5&&t<45.4);if(behindL){if(!(t>1.15&&t<1.8)&&!(t>10&&t<10.9))shade(lit,S,z);const h=[lit.X+(lit.x-lit.X)*lit.sc,lit.Y+(lit.y-lit.Y)*lit.sc+.24];glow(...S(...h),.9*z,'190,200,255',.26*ss(12.6,13.6,t)*(1-ss(18,19,t)),'screen');back+=svgOf({...lit,glow:1},S,z,null)}await paint(back);
  if(mn&&t>38.0){if(t>E.plop||t<38.8)shade(mn,S,z);await paint(svgOf({...mn,ego:1},S,z,null));const h=K.headOf(mn,38),[X,Y]=S(...h);const pr=K.para(t),wob=.10*Math.sin(t*9)*(t<E.plop?1.6*(1-pr):Math.exp(-(t-E.plop)*.8)*.8+.35*bump(48.85,49,50.4,50.7,t));crown(X,Y+pr*.02*z,U*z*(.92+.55*pr),h[2]*(1-pr)+wob)}
  // ---- him
  const nk=K.neck(B),loc=(r,k)=>{const o=[nk[0]-B.dir*B.wide*.075*Math.cos(B.lean)-r[0][0],nk[1]+.075*Math.sin(B.lean)-(k?.03:0)-r[0][1]];return r.map(p=>[B.x+(p[0]+o[0]-B.x)*B.dir/Math.max(.3,B.wide),p[1]+o[1]])},me=()=>svgOf(B,S,z,[loc(lerpR(rp[0],t*30),0),loc(lerpR(rp[1],t*30),1)]);
  if(dk<.99){if(!(t>1.45&&t<3.9)&&!(t>E.j1&&t<E.l1)&&!(t>E.j2&&t<E.l2)&&!(t>E.j3&&t<E.l3)&&!(t>11.7&&t<19.4)&&!(t>38.7&&t<45.2))shade(B,S,z);await paint(me())}
  const hc=()=>{const C=K.crownH(t);if(!C||t>39)return;const[X,Y]=S(C[0],C[1]);crown(X,Y,U*z*1.0*C[3],C[2])};if(dk<.99)hc();
- if(lit&&!behindL){glow(...S(lit.X+(lit.x-lit.X)*lit.sc,lit.Y+(lit.y-lit.Y)*lit.sc+.24),.9*z,'255,177,78',.4,'screen');await paint(svgOf({...lit,glow:1},S,z,null))}
+ if(lit&&!behindL){await paint(svgOf({...lit,glow:1},S,z,null))}
  mitts(t,S,z);
  // ---- what feeds it: gold from every clap, dark shards from every blow
  if(t>6&&t<12)for(let j=0;j<K.CLAPS.length;j++){const q=K.CLAPS[j],a=(t-q)/.75;if(a<0||a>1)continue;for(let i=0;i<16;i++){const[p,u,v,w]=DOT[(i+j*13)%120],far=q<8.6,sx=far?B.X+1.2+p*1.6:K.XS+1.4+p*2.2,sy=far?K.pos(t)[1]+1.6+u*1.4:TOP+1.0+u*.6,tx=(eg&&t>E.rise?eg.X:B.X-.6),ty=(eg&&t>E.rise?eg.Y+1.1*eg.sc:K.pos(t)[1]+.05),k=ss(0,1,cl(a*1.25-v*.25)),x=mix(sx,tx,k),y=mix(sy,ty,k)+(1.1+w*.8)*4*k*(1-k)*.45,[X,Y]=S(x,y),r=(.020+.028*w)*z*Math.sin(PI*cl(a*1.02));glow(X,Y,r*5,'255,205,90',.5,'screen');disc(X,Y,r,'#ffe08a')}}

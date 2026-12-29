@@ -22,6 +22,7 @@ Name of the channel: **One Spark Left** (user, 28 Dec 2026). This repository hol
 - **M17 (29 Dec 2026): beautiful scenery, a quest.** "Aesthetic scenery, the views, minimalistic but still fantastic, should look like a quest." Big quiet worlds, a small hero, one far goal that is always seen. First pictures: `brand/motivation/quest/quest.jpg`, **approved** (29 Dec 2026: "Great, looks like my style, looking great"). It replaces the dark city of `STYLE.md` as the look of the world; the hero, his light, the music style and the black moment stay.
 - **M18 (29 Dec 2026): abstract, minimal backgrounds that light up when his heart glows.** "Great bg, we can use abstract bgs, minimalistic, and light up when heart glows." Said about `videos/test-quest/`. First pictures: `brand/motivation/ego/ego.jpg`.
 - **M19 (29 Dec 2026, how to work):** story and pictures are shown first, the film is built after the user's yes.
+- **M20 (29 Dec 2026): only the hero has a glowing heart.** The user asked whether the crowd needs one; it does not. Crowd and friends are plain dark silhouettes with a face: no heart, no warm glow of their own. One spark in the picture, his.
 
 **How it stands today**
 - M8 won: films have **no voice**. A voice-over by the user (M5) only for an exceptional film; then short plain lines to "you", and the animation is timed to the user's take.
