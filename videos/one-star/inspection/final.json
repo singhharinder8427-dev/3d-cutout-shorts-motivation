@@ -1,0 +1,106 @@
+{
+ "gate": "final",
+ "round": 1,
+ "passed": false,
+ "time": "2026-12-29 18:13 UTC",
+ "subject": "out/final.mp4",
+ "subject_sha": "8719826461a414f218d4f5ddb9d4378ca62ef5f616e628d7d13ade1a0e815a9e",
+ "sources": "4800571afe400c041d48958a940d957642a9823c4fe17aca4b8789efd27551b5",
+ "items": {
+  "F1": [
+   "pass",
+   "No FAIL on this exact file (sha 8719826461a4). All 16 sheets opened. LOOK 36.0: his heart relighting when the star reaches it, wanted. LOOK loop: ends on dawn, starts at night, no loop intended."
+  ],
+  "F2": [
+   "fail",
+   "People fade in and out as see-through figures in the middle of the picture: 23.1-23.5 (woman right under his feet), 23.9-24.3 (small one), 28.4-28.7 (four fade away), 37.4-37.8 (two on the hill). Nothing else pops; 36.0 is a wanted flash."
+  ],
+  "F3": [
+   "pass",
+   "By numbers only, I cannot hear: first star +4.1 dB, climb +3.3, clouds open +4.1, heart +4.0, way home +4.2, many sparks +0.2; cloud shutting -5.4, weakest but above the -8 limit."
+  ],
+  "F4": [
+   "pass",
+   "By numbers: 30.04-30.99 at -88 dB, picture black at the same time; star back at 31.1 with its sound event at 31.09."
+  ],
+  "F5": [
+   "pass",
+   "By the event list against frames: throws 0.94, 9.23, 28.71 and star landings 2.26, 24.08, 45.84 fall on the contact frames; steps are listed through all his walks. Not heard."
+  ],
+  "F6": [
+   "fail",
+   "46.2-49.0: long enough (about 2.8 s) and it means something, but the sun behind the mountain shows as two flat tan horns, not a sunrise, and 'already working.' runs across horn, mountain edge and second horn, cream on tan."
+  ],
+  "F7": [
+   "pass",
+   "1080x1920, 30 fps, h264, 26 MB, 49.1 s."
+  ],
+  "F8": [
+   "pass",
+   "Title, short description, 5 hashtags, question for the comments, and 'Animation, music and sound are our own'."
+  ],
+  "P1": [
+   "pass",
+   "QA PASSED. SOLID is empty; by eye right, he meets no solid object in this film, only a hill he climbs."
+  ],
+  "P2": [
+   "fail",
+   "He breaks nothing. But at 42.0-42.8 the two friends walk past behind him and the child, and his glow is painted over them: bodies turn brown-grey, outlines go pale, they look see-through, like ghosts passing through him and the child."
+  ],
+  "P3": [
+   "pass",
+   "Judged from the frames, not a bare set: star, moon, hut on the mountain, trees, cloud, hill, people all clear in one second. The sun at 46-49 is not; counted under F6."
+  ],
+  "P4": [
+   "pass",
+   "Steps planted at 8.0-8.7, 12-15, 23-27, 38.3-41.7, lean and slip on the slope at 16.3 believable; QA finds no sliding. Turns squeeze him thin for 2-3 frames only (9.0, 11.3, 22.3)."
+  ],
+  "P6": [
+   "pass",
+   "Night world as locked: slate, moon, mountains, warm hut, snow; he is the brightest, others dark grey without hearts; brighter only from 36 on; thin quiet text."
+  ]
+ },
+ "faults": [
+  {
+   "id": "P2",
+   "at": 42.3,
+   "what": "The two friends passing behind the hero and child look see-through (42.0-42.8): his glow is drawn over their bodies. Draw them solid over the glow, or let them pass farther away or stop behind him.",
+   "weight": "serious"
+  },
+  {
+   "id": "F6",
+   "at": 47.0,
+   "what": "Last picture: the sun reads as two flat tan horns beside the mountain, and the last line runs across their edges, cream on tan, weak contrast at 'already working.'. Make it a soft glow or move the sun clear, and keep the line on plain sky.",
+   "weight": "serious"
+  },
+  {
+   "id": "F2",
+   "at": 23.1,
+   "what": "A see-through woman fades in on open snow right under his feet (23.1-23.5), a small one at 23.9-24.3. Others walk in from the side; these should too.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 37.5,
+   "what": "Two people fade in from nothing on the clear hill while the line 'It was there all along.' is read.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 28.5,
+   "what": "The four people below dissolve instead of leaving (28.4-28.7), partly covered by the storm.",
+   "weight": "small"
+  },
+  {
+   "at": 42.3,
+   "what": "42.3-43.7: the moon fades in on top of the star river, vanishes, then rushes through the top right corner; distracting while the friends pass (small).",
+   "weight": "small"
+  },
+  {
+   "at": 26.2,
+   "what": "26.2-26.7: two of the walkers overlap into one figure with four arms for about half a second (small).",
+   "weight": "small"
+  }
+ ],
+ "summary": "The story is clear without sound, the dark second and the opening clouds are strong, and the style is the locked night. Two things must be repaired: the friends look like ghosts at 42.0-42.8, and the last line sits on a sun that does not look like a sun."
+}

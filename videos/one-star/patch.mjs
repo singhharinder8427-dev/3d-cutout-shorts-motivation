@@ -1,0 +1,3 @@
+// draws only some frames again (film frame numbers from to) and joins the film anew: node patch.mjs 1255 1275
+import {shoot} from '../../kit/flat2d/film.mjs';import fs from 'fs';import {execFileSync} from 'child_process';const V=import.meta.dirname,[a,b]=process.argv.slice(2).map(Number);
+await shoot(V,[...Array(b-a+1)].map((_,i)=>a+i),(i,d)=>fs.writeFileSync(`${V}/out/f/${String(i).padStart(4,'0')}.jpg`,d));execFileSync('ffmpeg',['-y','-loglevel','error','-framerate','30','-i',V+'/out/f/%04d.jpg','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-movflags','+faststart',V+'/out/one-star.mp4']);

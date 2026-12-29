@@ -1,6 +1,6 @@
 # He Lit One Star Every Night
 
-**Script and storyboard, 29 Dec 2026, waiting for the user.** About 50 s, no voice: the lines tell what each scene must say, they are not spoken and not shown. Pictures: `board/board1.jpg`, `board/board2.jpg`.
+**Script and storyboard, 29 Dec 2026, approved by the user the same day (through the parent chat); film built, 49 s.**, no voice: the lines tell what each scene must say, they are not spoken and not shown. Pictures: `board/board1.jpg`, `board/board2.jpg`.
 
 **In one sentence:** every night he throws one small spark into an empty sky, clouds hide it all, and when his own light dies his hundreds of small nights are a road that leads him, and everybody, home.
 **Meaning:** the small thing you do every day counts long before anybody can see it, even you.
@@ -42,11 +42,11 @@
 4. *It was there all along.* (scene 8)
 
 **The last line, five options:**
-1. **It counts before it shows.** (my pick, on the storyboard)
+1. It counts before it shows. (on the storyboard)
 2. No small day is wasted.
 3. You just can't see it yet.
 4. Your small days are adding up.
-5. Keep going. It's already working.
+5. **Keep going. It's already working.** (chosen by the user)
 
 ## Musical idea
 One tune of about 24 notes. Every star plays exactly its next note, so up to scene 5 one hears it only in pieces, slowly, then faster. In the clouds the notes go on, dull and far away. When the clouds open the whole tune is heard for the first time, with full drums. The child's star plays the note after the last one.
@@ -56,3 +56,9 @@ No mountain race and no lamp (looked-back), no roots or stones (storm-tree), no 
 
 ## Built first
 The road of stars and the opening clouds (8), then the climb on hands and feet (4), then the moving nights (3).
+
+## How it was built
+- `motion.js` numbers, `scene.html` picture, on the locked `kit/flat2d/night.js` (nothing in `kit/` changed). The standing moon and the faint stars of the locked world are left out by the film; its moon crosses the sky once a night.
+- `patch.mjs` draws only some frames again: a small repair in seconds.
+- **Inspector, one round, sent back:** 2 serious (friends looked see-through under his glow; the sun looked like two horns behind the last line) and 5 small faults. All repaired and checked by the maker on frames; no second round, so `inspection/final.json` still says sent back.
+- **Lesson:** a glow drawn over dark figures makes them look like ghosts: first the glow, then the people.

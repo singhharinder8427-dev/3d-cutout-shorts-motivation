@@ -20,11 +20,11 @@ const dir=t=>{let d=1;for(const[a,q]of TURN){if(t>a+.26)d=q;else if(t>a){const c
 // ---- his light
 export const glow=t=>{const f=t>24&&t<31?.04*sin(t*7):0;return Math.max(0,f+T_([0,1.3],[1.2,1.15],[3,1.15],[9.7,1.1],[14,.98],[16.5,.82],[19,.70],[22,.60],[25,.55],[27.8,.46],[29.3,.30],[30.8,.22],[31.0,.13],[31.25,.09],[31.7,0],[37.15,0],[37.3,1.75],[38.4,1.25],[60,1.2])(t))};
 export const reachPx=T_([0,760],[3.4,740],[4.6,640],[7.6,640],[8.8,740],[14,700],[17,540],[20,470],[23,400],[28,360],[30.8,270],[31.7,60],[35.05,60],[36.2,430],[37.1,470],[37.4,1100],[39,1200],[44,1300],[60,1500]);
-export const hope=T_([0,0],[35.0,0],[36.4,.20],[37.3,.27],[41,.36],[44.6,.38],[45.4,.30],[46.6,.40],[49,.66],[60,.70]),storm=T_([0,.1],[12.5,.12],[15.2,.45],[17,.95],[19,.85],[22,.65],[26,.75],[29,.9],[31.5,.6],[33.5,.35],[35,.25],[36.5,.12],[60,.08]);
+export const hope=T_([0,0],[35.0,0],[36.4,.20],[37.3,.27],[41,.36],[43.9,.38],[45.2,.20],[46.6,.36],[49,.66],[60,.70]),storm=T_([0,.1],[12.5,.12],[15.2,.45],[17,.95],[19,.85],[22,.65],[26,.75],[29,.9],[31.5,.6],[33.5,.35],[35,.25],[36.5,.12],[60,.08]);
 // ---- the nights: the moon crosses the sky once for every star. np = nights gone by; its place, its phase
 const NT=[[0,.30],[.95,.5],[7.6,.62],...TH.slice(1).map((q,i)=>[q[0],1.5+i]),[19.6,NS+.05],[22,NS+.5],[30,NS+.5]],npA=track(NT);
 export const nights=t=>npA(t);
-export const moonAt=t=>{if(t>44.2){const k=ss(44.3,46.0,t);return{x:mix(1200,700,k),y:mix(420,-190,k**1.2),ph:-.35,a:bump(44.35,44.7,45.7,46.0,t)*.85}}const n=nights(t),f=n-Math.floor(n),k=Math.floor(n);return{x:mix(1240,-160,f),y:300+560*(2*f-1)**2,ph:[-.55,-.3,0,.3,.55,.8,-.8][k%7],a:bump(.06,.2,.8,.94,f)}};
+export const moonAt=t=>{if(t>22)return{x:0,y:0,ph:0,a:0};if(0){const k=ss(44.3,46.0,t);return{x:mix(1200,700,k),y:mix(420,-190,k**1.2),ph:-.35,a:bump(44.35,44.7,45.7,46.0,t)*.85}}const n=nights(t),f=n-Math.floor(n),k=Math.floor(n);return{x:mix(1240,-160,f),y:300+560*(2*f-1)**2,ph:[-.55,-.3,0,.3,.55,.8,-.8][k%7],a:bump(.06,.2,.8,.94,f)}};
 // ---- throws: hand to the heart, out with it, back, up, let go
 const all=[...TH,...CT.filter((_,i)=>i<3||i===CT.length-1)].map(q=>q[0]).sort((a,b)=>a-b);
 export const scale=t0=>{const i=all.indexOf(t0),g=Math.min(i?t0-all[i-1]:9,1.15);return t0===.95||t0===31.0?1.35:cl(g/1.1,.36,1)};
@@ -73,11 +73,11 @@ export function below(t){if(t<3.4||t>8.6)return[];const L=[],go=(x0,a,v)=>u=>x0+
  {const k=ss(4.6,5.1,t),p=set(S0,{hy:.742+.004*sin(t*3),lean:-5,head:mix(-8,-30,k)+3*sin(t*1.3),ns:14,ne:34,fs:18,fe:40});L.push(per(p,-.31,-.14,1,t,.65,{hat:'beanie',grin:ss(5,5.4,t),blink:blk(t,.4)}))}
  return L}
 // scene 6: the lost ones, in the dark on the slope in front of him
-const LOST=[[-13.2,.42,'bun',.72,-1.35],[-15.0,-.50,'cap',.76,-1.75],[-15.6,.45,'',.68,-1.10],[-17.4,-.42,'beanie',.46,-1.50],[-18.6,.5,'',.72,-1.3],[-18.0,-.45,'',.70,-1.95],[-13.9,-.4,'',.66,-2.0],[-21.0,.4,'bun',.70,-1.7]];
-export function lost(t){if(t<24.6||t>31.2)return[];return LOST.map(([x0,v,h,sc,y],i)=>{const F=u=>x0+v*(u-25)+.12*sin(u*1.7+i*2),m=mover(F,sc,t,{face:Math.sign(v),lean:9,head:6+9*sin(t*1.4+i*2),arms:.2}),p=m.p,k=.05*sin(t*2.6+i);reach(p,'f',.47,1.16+k);reach(p,'n',.40,1.04-k);return per(p,m.x,G(m.x)+y,m.d,t,sc,{hat:h,s:.8,gasp:i%2?.35:0,blink:blk(t,i),al:ss(24.7+.15*i,25.6+.15*i,t)*(1-ss(30.3,31.1,t))*.95,lane:-y})})}
+const LOST=[[-14.75,.12,'bun',.72,-1.35],[-15.3,-.40,'cap',.76,-1.85],[-16.4,.12,'',.68,-1.05],[-17.5,-.15,'beanie',.46,-1.55],[-19.3,.22,'',.72,-1.25],[-17.1,-.40,'',.70,-2.0],[-20.4,.10,'bun',.70,-1.8]];
+export function lost(t){if(t<24.2||t>32.3)return[];return LOST.map(([x0,v,h,sc,y],i)=>{const F=u=>x0+v*(u-25)+.12*sin(u*1.7+i*2),m=mover(F,sc,t,{face:Math.sign(v),lean:9,head:6+9*sin(t*1.4+i*2),arms:.2}),p=m.p,k=.05*sin(t*2.6+i);reach(p,'f',.47,1.16+k);reach(p,'n',.40,1.04-k);return per(p,m.x,G(m.x)+y,m.d,t,sc,{hat:h,s:.8,gasp:i%2?.35:0,blink:blk(t,i),al:1,lane:-y})})}
 // scenes 9, 10: they walk home under the stars. He stops, they go on
-const GO=[[1.0,'cap',1.02,1.62,.10,38.2],[.92,'bun',1.68,1.80,.13,38.5],[.62,'',.9,1.36,.62,0],[.58,'',1.6,1.34,.66,0],[.60,'',2.25,1.38,.64,0]];
-export function going(t){if(t<38.2||t>49)return[];const o=[];GO.forEach(([sc,h,dx,v,ly,t0],i)=>{const far=!t0,F=far?u=>X(39.3)+dx+(u-38.6)*v:u=>X(u)-mix(dx+4.2,dx,ss(t0,t0+3.6,u))+Math.max(0,u-43.2)*v*ss(43.2,43.8,u),m=mover(F,sc*.93,t,{lean:2,head:-19+4*sin(t*.9+i),gr:1});o.push(per(m.p,m.x,G(m.x)+ly,1,t,sc*.93,{hat:h,grin:1,blink:blk(t,i+3),al:(far?ss(38.5,39.8,t):1),lane:ly}))});return o}
+const GO=[[1.0,'cap',1.02,1.62,.10,38.2],[.92,'bun',1.68,1.80,.13,38.5],[.62,'',-2.3,1.72,.62,0],[.58,'',-3.05,1.70,.66,0],[.60,'',-3.9,1.74,.64,0]];
+export function going(t){if(t<38.2||t>49)return[];const o=[];GO.forEach(([sc,h,dx,v,ly,t0],i)=>{const far=!t0,F=far?u=>X(39.3)+dx+(u-38.6)*v:u=>X(u)-mix(dx+4.2,dx,ss(t0,t0+3.6,u))+Math.max(0,u-43.2)*v*ss(43.2,43.8,u),m=mover(F,sc*.93,t,{lean:2,head:-19+4*sin(t*.9+i),gr:1});o.push(per(m.p,m.x,G(m.x)+ly,1,t,sc*.93,{hat:h,grin:1,blink:blk(t,i+3),al:1,lane:ly}))});return o}
 export const KX=X0+.66,KSC=.63;
 // the child: catches the spark that falls, keeps it in its hands, throws it
 export function kid(t){if(t<38.4)return null;const x=KX,y=G(x),u=(t-E.kid);let p=set(S0,{hy:.742+.004*sin(t*2.8),lean:-3,head:-22+4*sin(t*1.1),ns:8,ne:18,fs:10,fe:20,nx:.09,fx:-.09});const s=[...p],up=ss(41.4,42.0,t)*(1-.0),lo=ss(42.5,43.1,t);
