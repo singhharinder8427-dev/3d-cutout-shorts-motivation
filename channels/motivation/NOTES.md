@@ -72,3 +72,5 @@ Read from public YouTube pages with `tools/yt_look.py`: about 16 channels and 35
 
 **Five films offered to the user (29 Dec 2026), waiting for the yes.** Never offer these again as new.
 1. Double down, roots: *He Protected It From Every Storm.* 2. *Everyone Took One Thread.* 3. *He Lit One Star Every Night.* 4. *He Was First. Then He Looked Back.* 5. *Look Up Before It's Gone.*
+
+- **29 Dec 2026, Me vs Ego, second verdict:** good film, good concept. Disliked: the big caption, that the Ego has no name when it appears, backgrounds too colourful and bright. Wanted: dark and muted, brighter only when there is hope. "Everyone Took One Thread" is "a really mind blowing idea".

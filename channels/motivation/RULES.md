@@ -23,6 +23,10 @@ Name of the channel: **One Spark Left** (user, 28 Dec 2026). This repository hol
 - **M18 (29 Dec 2026): abstract, minimal backgrounds that light up when his heart glows.** "Great bg, we can use abstract bgs, minimalistic, and light up when heart glows." Said about `videos/test-quest/`. First pictures: `brand/motivation/ego/ego.jpg`.
 - **M19 (29 Dec 2026, how to work):** story and pictures are shown first, the film is built after the user's yes.
 - **M20 (29 Dec 2026): only the hero has a glowing heart.** The user asked whether the crowd needs one; it does not. Crowd and friends are plain dark silhouettes with a face: no heart, no warm glow of their own. One spark in the picture, his.
+- **M21 (29 Dec 2026): no big captions.** "I don't like particularly the big caption style" (the end text of Me vs Ego). Text is thin, small and quiet (`fonts/montserrat-latin-500-normal.woff2`, about 40 px), at most one short line, it fades in softly and never covers a face.
+- **M22 (29 Dec 2026): somebody who stands for a word gets a name, in a natural way.** "When the ego appears, we need to title him in a way that looks natural and does not break the flow of the video." A small word that belongs to the scene (it comes up with him, moves with him, fades after about two seconds); the film does not stop for it.
+- **M23 (29 Dec 2026): dark and muted worlds, brighter only with hope.** "I don't like the colorful backgrounds, too bright everything. I need something dark, muted, and whenever there is a hope, that scene could be brightened up." Slate, blue-grey, few colours; light grows with his heart; morning colours only at the end, soft, never loud. Replaces the bright palettes of Me vs Ego; M17 and M18 (wide quiet places, abstract shapes, light from the heart) stay. Example: `brand/motivation/thread/`.
+- **M24 (29 Dec 2026): one film at a time until it is right,** then several at once.
 
 **How it stands today**
 - M8 won: films have **no voice**. A voice-over by the user (M5) only for an exceptional film; then short plain lines to "you", and the animation is timed to the user's take.

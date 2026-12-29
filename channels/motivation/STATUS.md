@@ -49,3 +49,6 @@
 **Lesson:** two people who hold on to each other need `grip.mjs` (distance between the hands) before anybody looks at the film.
 
 **29 Dec 2026, verdict on Me vs Ego:** "Everything is perfect in this", one question: does the crowd need the glowing heart? Removed from everybody but the hero (new rule in `RULES.md`), version 2 sent.
+
+**29 Dec 2026: Me vs Ego is closed, no new render** ("good", the concept good; big caption, missing name of the Ego and bright colours disliked: M21 to M23, for the next films). The five ideas: "pretty good".
+**Now: `videos/one-thread/`, Everyone Took One Thread.** Script and storyboard (ten pictures) are ready, **waiting for the user's OK.** Then a moving test of the thread, then the film. Only one film at a time (M24); the other four ideas wait: He Protected It From Every Storm, He Lit One Star Every Night, He Was First. Then He Looked Back, Look Up Before It's Gone.
