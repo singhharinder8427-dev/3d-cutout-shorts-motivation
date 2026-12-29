@@ -1,0 +1,87 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Quiet;src:url(/fonts/montserrat-latin-500-normal.woff2)}body{margin:0;background:#000}canvas{display:block}</style><canvas id=o width=1080 height=1920></canvas>
+<script type="module">
+import * as K from './motion.js';import {hero,defs} from '/kit/glow-heart/hero.js';import {faced} from '/kit/flat2d/people.js';import {night,W,H,GP,hx} from '/kit/flat2d/night.js';
+const {ss,mix,cl,U,E,G,bump,handOf,heartOf,TH,CT,NS}=K,g=document.getElementById('o').getContext('2d'),T2=Math.PI*2,PI=Math.PI,{sin,cos}=Math,rng=s=>()=>(s=s*16807%2147483647)/2147483647;await document.fonts.load('500 52px Quiet');
+// ---- the locked world, with three wishes of this film: the sky is empty (no faint stars, no moon that stands still), and it may stand lower when he is high up
+const mode={world:0,snow:0,dy:0},P0=CanvasRenderingContext2D.prototype;g.arc=function(x,y,r,...q){if(mode.world&&(r<2.4||(x===250&&y===400)))r=.001;if(mode.snow&&r<9&&y<980)r=.001;return P0.arc.call(this,x,y,r,...q)};
+g.fillRect=function(x,y,w,h){return x===0&&y===0&&h===H&&mode.dy?P0.fillRect.call(this,0,-mode.dy-4,w,H+mode.dy+8):P0.fillRect.call(this,x,y,w,h)};
+const N=night(g),{glow,disc}=N,rp=K.scarfR(),lift=(dy,f)=>{mode.dy=dy;g.save();g.translate(0,dy);f();g.restore();mode.dy=0};
+// ---- a star: warm white, four points, big enough for a phone
+const SP=(()=>{const c=document.createElement('canvas');c.width=c.height=160;const q=c.getContext('2d');q.translate(80,80);const l=q.createRadialGradient(0,0,0,0,0,78);l.addColorStop(0,'rgba(255,194,122,.62)');l.addColorStop(.25,'rgba(255,194,122,.28)');l.addColorStop(.6,'rgba(255,190,120,.07)');l.addColorStop(1,'rgba(255,190,120,0)');q.fillStyle=l;q.fillRect(-80,-80,160,160);const r=13,s=r*2.1,m=r*.22;q.fillStyle='#ffe9c4';q.beginPath();q.moveTo(0,-s);q.quadraticCurveTo(m,-m,s,0);q.quadraticCurveTo(m,m,0,s);q.quadraticCurveTo(-m,m,-s,0);q.quadraticCurveTo(-m,-m,0,-s);q.fill();q.fillStyle='#fff6e4';q.beginPath();q.arc(0,0,r*.62,0,T2);q.fill();return c})();
+const star=(x,y,r,a=1)=>{if(a<=.01||r<.3)return;const w=160*r/13;g.globalAlpha=Math.min(1,a);g.drawImage(SP,x-w/2,y-w/2,w,w);g.globalAlpha=1};
+// ---- the road over the sky, fixed to home: u = 0 above the roof, 1 = high over him
+const B=[[0,-75],[150,-300],[-560,-150],[-440,-830]],bez=(u,o)=>[0,1].map(i=>o[i]+(1-u)**3*B[0][i]+3*u*(1-u)**2*B[1][i]+3*u*u*(1-u)*B[2][i]+u**3*B[3][i]),road=(u,q,o)=>{const a=bez(u,o),b=bez(u+.01,o),l=Math.hypot(b[0]-a[0],b[1]-a[1]),w=22+155*u**1.25;return[a[0]-(b[1]-a[1])/l*q*w,a[1]+(b[0]-a[0])/l*q*w]};
+const R0=rng(4211),NI=[...Array(420)].map((_,i)=>({u:.02+.98*((i+.5)/420)**.72,q:(R0()+R0()-1)*1.05,k:R0(),f:R0()})),SU=i=>[.07+.56*(i/14)**.72,[0,.75,-.7,.35,-.9,.8,-.2,-.95,.5,.95,-.45,.3,-.95,.75,-.1][i%15]],SR=i=>i?8+3*((i*3)%4)/3+i*.14:14,U0=.60;           // U0 = where the one star of the black stands
+const starAt=(i,o)=>road(...SU(i),o),oneAt=o=>road(U0,0,o);
+// ---- clouds: three soft layers, the lightest in front and lowest. They close like a lid, and tear open from one star
+const CC=['#2c364e','#232c41','#1b2233','#141a28'],off=[0,1,2,3].map(()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c});
+const lidY=t=>{const a=ss(14.8,17.2,t),b=ss(20.7,22.0,t);return mix(mix(-420,300,a),800,b)},lidS=t=>mix(-.55,0,ss(20.7,22,t));
+function clouds(t,o){if(t<14.8||t>42.5)return;const op=Math.max(0,t-E.open),one=t>33.3;for(let L=0;L<4;L++){const q=off[L].getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);q.fillStyle=CC[L];const up=L*118,Ey=x=>lidY(t)+lidS(t)*(x-540)-up+34*sin(x/140+L*1.7+t*.12)-ss(1.2,4.5,op)*60*(L+1);
+  q.beginPath();q.moveTo(-60,-60);for(let x=-60;x<=W+60;x+=20)q.lineTo(x,Ey(x));q.lineTo(W+60,-60);q.fill();const dr=t*(9+5*L);for(let i=Math.floor((-160-dr)/74);i*74+dr<W+160;i++){const r=rng(i*37+L*771+9001);r();const x=i*74+dr+r()*26,z=70+r()*74;q.beginPath();q.ellipse(x,Ey(x)-z*.12,z*1.15,z*.70,0,0,T2);q.fill()}
+  if(one){q.globalCompositeOperation='destination-out';const p1=oneAt(o),h0=ss(33.35,33.6,t)*(24+L*8);for(let i=0;i<80;i++){const r=rng(i*91+L*17+3);r();const u=i/79,d=Math.abs(u-U0)/.62;let rr=Math.max(0,op-d*.95)*(150+110*L*.6+40*r())*(1+op*.42);if(rr<=0)continue;const p=bez(u,o),a=r()*T2;rr=rr**.62*7.2;q.beginPath();q.ellipse(p[0]+cos(a)*rr*.35,p[1]+sin(a)*rr*.3,rr*1.05,rr*.8,0,0,T2);q.fill()}
+   for(let i=0;i<7;i++){const a=i/7*T2+L,rr=h0*(op>0?1+op*5:1);q.beginPath();q.ellipse(p1[0]+cos(a)*rr*.6,p1[1]+sin(a)*rr*.5,rr,rr*.8,0,0,T2);q.fill()}}
+  g.globalAlpha=1-ss(39.8,42.4,t);g.drawImage(off[L],0,0);g.globalAlpha=1}}
+// what he threw into the cloud: it lands, one sees it shine through, then the cloud is dark again
+const cloudTo=(i,h)=>{const q=[(i*.618034+.13)%1,(i*.754878+.4)%1];return i===CT.length-1?[h[0]+120,h[1]-330]:i<3?[h[0]+[40,-60,50][i],h[1]-[250,290,240][i]]:[h[0]-250+q[0]*520,h[1]-150-q[1]*270]};
+// ---- the way of a spark: from the heart to the hand, with the hand, then up to its place
+const Q2=(a,b,u)=>{const m=[mix(a[0],b[0],.32),Math.min(a[1],b[1])-.10*Math.abs(a[0]-b[0])-40],k=u;return[(1-k)**2*a[0]+2*k*(1-k)*m[0]+k*k*b[0],(1-k)**2*a[1]+2*k*(1-k)*m[1]+k*k*b[1]]};
+const spark=(x,y,r,a=1)=>{glow(x,y,r*8.5,'255,177,78',.85*a,'screen');disc(x,y,r,'#ffcf7d',a);disc(x,y,r*.55,'#fff4d8',a)},dots=(f,a,b,w,al=1,n=24)=>{for(let i=0;i<=n;i++){const k=i/n,p=f(mix(a,b,k));disc(p[0],p[1],w*(.22+.78*k),'#ffca8a',(.05+.75*k)*al)}};
+function sparks(t,S,o,Bp){const hf=(q)=>S(...handOf(K.pose(q),'f')),L=[...TH.map((q,i)=>[...q,i]),...CT.map((q,i)=>[...q,100+i])];for(const[t0,fl,i]of L){const s=i>102&&i<100+CT.length-1?0:K.scale(t0),u=(t-t0);if(u<-.62*s||u>fl+1.4)continue;
+  if(u<0){const hr=S(...heartOf(Bp)),hd=S(...handOf(Bp,'f')),k=ss(-.60*s,-.40*s,u),p=[mix(hr[0],hd[0],k),mix(hr[1],hd[1],k)];dots(q=>[mix(hr[0],hd[0],q),mix(hr[1],hd[1],q)],0,k,5,.8*(1-ss(-.22*s,-.05*s,u)),12);spark(p[0],p[1],12*ss(-.62*s,-.5*s,u));continue}
+  const a=hf(t0),b=i<100?starAt(i,o):cloudTo(i-100,a),v=cl(u/fl),e=1-(1-v)**1.9;if(v<1){dots(q=>Q2(a,b,q),Math.max(0,e-.55),e,i<100?7:6.5);const p=Q2(a,b,e);spark(...p,mix(12,10,v))}
+  else{const w=u-fl;if(i<100)dots(q=>Q2(a,b,q),.45,1,7,.7*(1-ss(0,.35,w)));if(i<100&&w<.9){g.strokeStyle=`rgba(255,232,190,${.7*(1-w/.9)**2})`;g.lineWidth=4*(1-w/.9);g.beginPath();g.arc(...b,16+90*(1-(1-w/.9)**2),0,T2);g.stroke();glow(...b,190,'255,205,140',.7*(1-w/.9)**2,'screen')}}}}
+function cloudLights(t){const hf=q=>{const c=K.cam(q);return null};for(let i=0;i<CT.length;i++){const[t0,fl]=CT[i],w=t-t0-fl;if(w<-.12||w>1.5)continue;const a=SNOW(t0,t),b=cloudTo(i,a),big=i<3||i===CT.length-1,k=ss(-.12,.10,w)*(1-ss(big?.35:.2,big?1.45:.85,w));glow(b[0],b[1]-10,big?300:120,'255,180,105',(big?.70:.24)*k,'screen');glow(b[0],b[1]-10,big?130:60,'255,214,150',(big?.65:.40)*k,'screen');star(b[0],b[1]-14,(big?16:11)*(.9+.25*ss(0,.3,w)),(big?.85:.8)*k)}}
+let SNOW;                                                                      // the place on the picture now where his hand let go at t0
+const svgOf=(P,S,z,ropes=null)=>{if(!P||P.al<=.01)return'';const k=P.sc||1,[X,Y]=S(P.X+(P.x-P.X)*k,P.Y+(P.y-P.Y)*k),w=P.wide||1;let r=null;if(ropes)r=ropes.map(R=>R.map(p=>[P.x+(p[0]-P.x)*P.dir/Math.max(.25,w),p[1]]));const b=hero(faced(P),r);return`<g opacity="${(P.al??1).toFixed(3)}" transform="translate(${X.toFixed(2)} ${Y.toFixed(2)}) scale(${P.dir*w*U*z*k} ${U*z*k})">${b}</g>`};
+const paint=async b=>{if(!b)return;const im=new Image();im.src='data:image/svg+xml;charset=utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs}${b}</svg>`);await im.decode();g.setTransform(1,0,0,1,0,0);g.drawImage(im,0,0)};
+const shade=(P,S,z,Gr)=>{if(!P||(P.al??1)<=.01)return;const k=P.sc||1;for(const f of[P.N,P.F]){const u=Math.max(0,(f.y-P.Y)*k-.056*k-(Gr?(Gr(P.X+(f.x-P.X)*k)-Gr(P.X)):0));if(u>.5)continue;const x=P.X+(f.x-P.X+.05*P.dir)*k,[X,Y]=S(x,P.Y+(Gr?Gr(x)-Gr(P.X):0)-.005),a=Gr?-Math.atan(K.sl(x)):0;g.fillStyle=`rgba(5,8,16,${.42*(1-u/.5)*(P.al??1)})`;g.beginPath();g.ellipse(X,Y+3,.21*z*k,.035*z*k,a,0,T2);g.fill()}};
+const HT=[['#5f6f90','#232c42'],['#606c8b','#1e2638'],['#c9beb6','#434d69']],pal=(i,h)=>h<.5?hx(HT[0][i],HT[1][i],h*2):hx(HT[1][i],HT[2][i],h*2-1);
+const STEPS=(()=>{const L=[];let c0=null;for(let i=0;i<K.END*120;i++){const t=i/120,x=K.X(t),c=Math.floor(Math.abs(x)/.62);if(c0!==null&&c!==c0&&!(t>16&&t<19.3))L.push([t,x]);c0=c}return L})();
+window.draw=async f=>{const t=K.story(f),c=K.cam(t),z=c.z,S=(x,y)=>[W/2+(x-c.x)*z,GP-(y-c.h)*z],Bp=K.pose(t),hp=K.hope(t),dk=K.dark(t),n2=K.night2(t),st=K.storm(t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';mode.world=mode.snow=0;
+ const cw={x:c.x*.35,z:300},dy=cl(c.h,0,6)*24,o=[850-cw.x*9,650+dy],hr=S(...heartOf(Bp)),ground=()=>{g.beginPath();g.moveTo(-10,H+10);for(let x=-10;x<=W+10;x+=10){const w=c.x+(x-W/2)/z;g.lineTo(x,S(w,G(w))[1])}g.lineTo(W+10,H+10);g.closePath()};
+ SNOW=(t0,now)=>S(...handOf(K.pose(t0),'f'));
+ // a breath of day between two nights, less when they run faster
+ const nn=K.nights(t),dayK=t>8&&t<16.2?(.10*(1-ss(12,16,t))+.03)*Math.max(0,cos(nn*T2))**2*(1-bump(0,1,7,8,t)):0,hh=hp+dayK;
+ lift(dy,()=>{mode.world=1;N.world(t,cw,{hope:hh});mode.world=0});
+ // the moon of this night
+ {const m=K.moonAt(t),a=m.a*(t<44?1-ss(18.9,19.4,t):1);if(a>.01){const r=66;disc(m.x,m.y,r*2.75,'#4a5a7c',.33*a);disc(m.x,m.y,r*1.85,'#5b6c90',.38*a);g.save();g.beginPath();g.arc(m.x,m.y,r,0,T2);g.clip();disc(m.x,m.y,r+1,'#a9b6d0',.85*a);if(Math.abs(m.ph)<.99&&m.ph)disc(m.x+Math.sign(m.ph)*r*2*(1-Math.abs(m.ph)),m.y,r*1.05,'#46536f',.95*a);g.restore()}}
+ // his hill
+ const hg=g.createLinearGradient(0,1250,0,H+40);hg.addColorStop(0,pal(0,hh));hg.addColorStop(1,pal(1,hh));ground();g.fillStyle=hg;g.fill();g.save();g.clip();g.strokeStyle='#dfe7f7';g.globalAlpha=.24;g.lineWidth=7;ground();g.stroke();g.globalAlpha=1;
+ for(let i=Math.floor((c.x-6)/.8);i<(c.x+6)/.8;i++){const r=rng(i*17+99997);r();const x=i*.8+r()*.7,[X,Y]=S(x,G(x)-.25-1.5*r());g.fillStyle=`rgba(16,22,38,${.10+.08*r()})`;g.beginPath();g.ellipse(X,Y,(.12+.2*r())*z,.018*z,-Math.atan(K.sl(x))*.8,0,T2);g.fill()}
+ for(const[q,x]of STEPS){if(q>t-.05||t-q>9)continue;const[X,Y]=S(x,G(x));g.fillStyle=`rgba(16,23,42,${.40*(1-(t-q)/9)})`;g.beginPath();g.ellipse(X,Y+.055*z,.085*z,.020*z,-Math.atan(K.sl(x)),0,T2);g.fill()}g.restore();
+ g.save();lift(dy,()=>N.light(hr[0],hr[1]-dy,Math.max(3,K.reachPx(t)),cw,{hope:hp}));g.restore();
+ // ---- the sky above the hill: stars, road, clouds
+ g.save();g.beginPath();g.moveTo(-10,-10);for(let x=-10;x<=W+10;x+=10){const w=c.x+(x-W/2)/z;g.lineTo(x,S(w,G(w))[1])}g.lineTo(W+10,-10);g.closePath();g.clip();
+ const tw=i=>.86+.14*sin(t*2.6+i*2.1),op=t-E.open;TH.forEach(([t0,fl],i)=>{const w=t-t0-fl;if(w<0)return;const[x,y]=starAt(i,o);star(x,y,SR(i)*(1+.9*Math.exp(-w*5))*tw(i),1)});
+ if(t>33.3){const p=oneAt(o),k=ss(33.38,33.6,t);star(...p,(15+5*sin(PI*cl((t-33.4)/.5)))*tw(3),k);if(op>0){for(let i=0;i<=26;i++){const u=i/26,q=bez(u,o),a=ss(.1+Math.abs(u-U0)*1.7,.9+Math.abs(u-U0)*1.7,op);glow(q[0],q[1],60+330*u,'255,207,148',.10*a)}for(let i=0;i<NI.length;i++){const m=NI[i],w=op-.12-Math.abs(m.u-U0)*1.9-.25*m.f;if(w<0)continue;const[x,y]=road(m.u,m.q,o),r=(1.9+5.4*m.u)*(.45+m.k*.9),a=ss(0,.18,w),pop=1+1.3*Math.exp(-w*5);if(m.k>.70)star(x,y,r*1.3*pop*tw(i),a);else disc(x,y,r*.66*pop,m.k>.4?'#ffe3b8':'#dfe6f7',(.55+.45*m.k)*a*tw(i))}}
+  // the star of the child, beside the road
+  {const w=t-E.kidstar;if(w>0){const q=[o[0]-395,o[1]-20];star(...q,14*(1+.9*Math.exp(-w*4))*tw(1),1);if(w<1.1){glow(...q,240,'255,205,140',.8*(1-w/1.1)**2,'screen');g.strokeStyle=`rgba(255,232,190,${.7*(1-w/1.1)**2})`;g.lineWidth=4;g.beginPath();g.arc(...q,16+120*(1-(1-w/1.1)**2),0,T2);g.stroke()}}}}
+ clouds(t,o);cloudLights(t);g.restore();
+ const snow=fr=>{g.save();g.translate(W,0);g.scale(-1,1);mode.snow=st<.18?1:0;N.snow(t,{x:-c.x,z},st,fr);mode.snow=0;g.restore()};snow(0);
+ // ---- the others behind him
+ const vis=P=>P&&P.al>.01&&Math.abs(P.X-c.x)*z<800,LO=K.lost(t).filter(vis),GO=K.going(t).filter(vis).sort((a,b)=>b.lane-a.lane),KD=K.kid(t);
+ for(const P of GO)shade(P,S,z,G);await paint(GO.map(P=>svgOf(P,S,z)).join(''));
+ // ---- him
+ const fi=Math.min(rp[0].length-1.001,t*30),fa=fi|0,ropes=rp.map(r=>r[fa].map((p,k)=>[mix(p[0],r[fa+1][k][0],fi-fa),mix(p[1],r[fa+1][k][1],fi-fa)])).map(r=>r.map(p=>[p[0],Math.min(p[1],r[0][1]+.02+.30*Math.abs(p[0]-r[0][0]))]));
+ shade(Bp,S,z,G);glow(hr[0],hr[1],1.15*z*Math.sqrt(Bp.glow+.001),'255,177,78',Math.min(.9,.62*Bp.glow),'screen');await paint(svgOf(Bp,S,z,ropes));
+ if(vis(KD)){shade(KD,S,z,G);await paint(svgOf(KD,S,z))}
+ if(LO.length){LO.sort((a,b)=>a.lane-b.lane);for(const P of LO)shade(P,S,z);await paint(LO.map(P=>svgOf(P,S,z)).join(''))}
+ if(t<31.8)sparks(t,S,o,Bp);
+ // snow that slides away under him when he slips; snow under his knees
+ for(const[q,x,k,n]of[[17.32,K.X(17.32)-.1,.9,16],[31.95,K.X(31.9)+.1,.8,10]]){const a=(t-q)/.8;if(a>0&&a<1)for(let i=0;i<n;i++){const s=i%2?1:-1,[p0,p1,p2,p3]=N.D[(i*7+n*3)%240],x1=x+s*(.12*p3+(1-(1-a)**2)*(.1+.6*p0))*k,[X,Y]=S(x1,G(x1)+.04+(.08+.42*p1*p1)*k*4*a*(1-a)*.8);disc(X,Y,(.03+.09*p2)*z*.6*k*ss(0,.3,a)*(1-a*.5),'#aab7d2',(.18+.24*p3)*ss(0,.2,a)*(1-a))}}
+ // the star that comes down to him, and lights him again
+ {const a=bez(.50,o),v=cl((t-E.drop)/(E.relit-E.drop)),e=v*v*(1.6-.6*v),b=hr,m=[mix(a[0],b[0],.15)+110,mix(a[1],b[1],.62)],q=k=>[(1-k)**2*a[0]+2*k*(1-k)*m[0]+k*k*b[0],(1-k)**2*a[1]+2*k*(1-k)*m[1]+k*k*b[1]];if(t>E.drop&&v<1){dots(q,Math.max(0,e-.5),e,8);spark(...q(e),14)}const w=(t-E.relit)/1.1;if(w>0&&w<1){dots(q,.5,1,8,.8*(1-ss(0,.3,w)));glow(...hr,(1+3*w)*z,'255,205,130',.8*(1-w)**2,'screen');g.strokeStyle=`rgba(255,226,170,${.65*(1-w)**2})`;g.lineWidth=.035*z*(1-w);g.beginPath();g.arc(...hr,w*3.0*z,0,T2);g.stroke()}}
+ // the spark that falls into the child's hands, is kept there, and is thrown
+ if(KD&&t>E.fall){const hs=(P)=>{const a=handOf(P,'f'),b=handOf(P,'n');return S((a[0]*.6+b[0]*.4),Math.max(a[1],b[1])+.075)},v=cl((t-E.fall)/(E.catch-E.fall)),a=bez(.47,o),b=hs(KD),q=k=>[mix(a[0],b[0],k**1.6)+16*sin(k*9)*(1-k),mix(a[1],b[1],k)],e=v**1.25;if(v<1){dots(q,Math.max(0,e-.45),e,6);spark(...q(e),10)}
+  else if(t<E.kid){const th=ss(E.kid-.75,E.kid-.4,t),h=S(...handOf(KD,'f')),p=[mix(b[0],h[0],th),mix(b[1],h[1]-.03*z,th)],w=(t-E.catch)/.8;spark(...p,10+1.2*sin(t*7));if(w<1)glow(...p,190,'255,205,140',.8*(1-w)**2,'screen')}
+  else{const h0=S(...handOf(K.kid(E.kid),'f')),d=[o[0]-395,o[1]-20],v2=cl((t-E.kid)/(E.kidstar-E.kid)),e2=1-(1-v2)**1.9;if(v2<1){dots(k=>Q2(h0,d,k),Math.max(0,e2-.55),e2,7);spark(...Q2(h0,d,e2),11)}else dots(k=>Q2(h0,d,k),.45,1,7,.7*(1-ss(0,.35,t-E.kidstar)))}}
+ // ---- those below, near the lens (scene 2)
+ {const of=K.fgOff(t),L=K.below(t);if(of<.995&&L.length){const y0=1668+of*760,q=g.createLinearGradient(0,y0-20,0,y0+320);q.addColorStop(0,'#2a3350');q.addColorStop(1,'#10141f');g.fillStyle=q;g.beginPath();g.moveTo(-10,H+20);for(let x=-10;x<=W+10;x+=12)g.lineTo(x,y0+12*sin(x/150));g.lineTo(W+10,H+20);g.fill();const S2=(x,y)=>[540+x*330,y0+26-y*330];for(const P of L)shade(P,S2,330);await paint(L.map(P=>svgOf(P,S2,330)).join(''))}}
+ snow(1);N.vignette(mix(.5,.34,hp));
+ // ---- the black
+ if(dk>.001){g.fillStyle=`rgba(3,5,9,${dk})`;g.fillRect(0,0,W,H)}
+ if(n2>.001&&dk<1){g.fillStyle=`rgba(3,5,9,${.66*n2})`;g.fillRect(0,0,W,H);const k=1-ss(35.0,35.3,t);if(k>0&&t>33.38){const p=oneAt(o);glow(...p,260,'255,205,140',.25*k*n2,'screen');star(...p,(15+5*sin(PI*cl((t-33.4)/.5)))*tw(3),ss(33.38,33.6,t))}}
+ if(op>0&&op<1.3){const p=oneAt(o);glow(p[0],p[1],1000,'255,214,150',.5*(1-op/1.3)**2*ss(0,.06,op),'screen')}
+ for(const[w,a,b,y]of K.WORDS)N.text(w,bump(a,a+.55,b-.5,b,t),y,52)};
+document.title='ready';
+</script>
