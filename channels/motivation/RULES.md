@@ -19,6 +19,7 @@ Name of the channel: **One Spark Left** (user, 28 Dec 2026). This repository hol
 - **M14 (28 Dec 2026): every object is recognised in one second;** crowds are dark silhouettes. Both in `STYLE.md`.
 - **M15 (28 Dec 2026): he wins with something he gained earlier,** not only by force. "There should be something he threw at the wall, like some thought or something he gained earlier ... we need to do this for all the scenes where applicable." How: `STORY_GENERATOR.md`, 3.
 - **M16 (28 Dec 2026): only this repository is worked in;** the original `3d-cutout-shorts` is never touched. The Inspector, the QA rules and the important old instructions stay, changed to fit these films.
+- **M17 (29 Dec 2026): beautiful scenery, a quest.** "Aesthetic scenery, the views, minimalistic but still fantastic, should look like a quest." Big quiet worlds, a small hero, one far goal that is always seen. First pictures: `brand/motivation/quest/quest.jpg`, **not yet approved**; until then it is open how much of the dark style (`STYLE.md`) stays.
 
 **How it stands today**
 - M8 won: films have **no voice**. A voice-over by the user (M5) only for an exceptional film; then short plain lines to "you", and the animation is timed to the user's take.
