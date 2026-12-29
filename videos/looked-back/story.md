@@ -1,6 +1,6 @@
 # He Was First. Then He Looked Back.
 
-**Script and storyboard, 29 Dec 2026, waiting for the user.** About 50 s, no voice: the lines tell what each scene must say, they are not spoken and not shown. Pictures: `board/board1.jpg`, `board/board2.jpg`.
+**Approved 29 Dec 2026, built as a film of 45.7 s, waiting for the verdict of the user.** About 50 s, no voice: the lines tell what each scene must say, they are not spoken and not shown. Pictures: `board/board1.jpg`, `board/board2.jpg`.
 
 **In one sentence:** he gives up first place to carry a fallen child, and only the two together are high enough to light the lamp that saves everyone.
 **Meaning:** what slows you down for somebody else is not a loss. It is what lifts you.
@@ -35,7 +35,7 @@
 | 7, after the last failed jump | Nobody could reach it alone. |
 | 10, last line | one of the five below |
 
-**Last line, five options (the user picks):**
+**Last line, five options (picked: 1):**
 1. **You're not behind. You're carrying someone.** (our pick)
 2. Stopping for someone isn't falling behind.
 3. The ones you lift will lift you.

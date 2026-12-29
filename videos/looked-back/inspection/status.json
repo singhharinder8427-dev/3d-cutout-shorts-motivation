@@ -14,9 +14,19 @@
    "2026-12-29 18:13 UTC",
    "render",
    "film with sound, before the inspection"
+  ],
+  [
+   "2026-12-29 18:18 UTC",
+   "render",
+   "repaired after the Inspector"
+  ],
+  [
+   "2026-12-29 18:22 UTC",
+   "sound",
+   "film ready for the user; one inspection (sent back), all faults repaired and checked by the maker on frames, no second inspection"
   ]
  ],
- "stage": "render",
- "note": "film with sound, before the inspection",
- "time": "2026-12-29 18:13 UTC"
+ "stage": "sound",
+ "note": "film ready for the user; one inspection (sent back), all faults repaired and checked by the maker on frames, no second inspection",
+ "time": "2026-12-29 18:22 UTC"
 }

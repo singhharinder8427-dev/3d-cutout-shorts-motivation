@@ -1,0 +1,117 @@
+{
+ "gate": "final",
+ "round": 1,
+ "passed": false,
+ "time": "2026-12-29 18:17 UTC",
+ "subject": "out/final.mp4",
+ "subject_sha": "e08a396e01e0a07132abdc0408c2ecf3126bdb61f09c645679c5c855824d3427",
+ "sources": "e0afc35d74aabfb7241d358fd33a1e4cea46d6ebf18cc4ed4533ff60da26864e",
+ "items": {
+  "F1": [
+   "pass",
+   "Report has no FAIL; all 14 sheets opened. LOOK 35.13 = the lamp catching light, meant. LOOK 27.63 = the wave closing to black, meant. LOOK 35.0 s = wick burning and pull back, no lens tremble. Last against first frame: no loop intended, quiet end."
+  ],
+  "F2": [
+   "fail",
+   "15.90 (frames 476 to 477): the child's hand with the light is at the heart, one frame later it is at its hip about 230 px lower; no movement between. Also 31.47: the child's leg flips from in front of his chin to behind him in one frame; 17.37: a far runner pops in on top of the wave, two more at 17.9."
+  ],
+  "F3": [
+   "pass",
+   "By numbers only, I cannot hear: the three jumps start on the frame (7.0, 7.1, 7.7 dB rise at 0.00 s), touch 34.33 rises 9.9 dB on the frame, the lamp is +5.9 dB over the film and the loudest hit after the black; the light at 15.0 is as loud (-10 dB)."
+  ],
+  "F4": [
+   "pass",
+   "28.34 to 29.34 s measured at -80 dB or lower with a black picture; sound returns from 29.3 with the first glow in the picture, full at the lamp 35.1."
+  ],
+  "F5": [
+   "pass",
+   "By numbers: jumps, wave 17.29, push 23.48, touch and lamp on the frame; his lone steps 11.9 to 13.1 each within 0.00 to 0.02 s (10 to 14 dB rise except the first, under other sounds); the climb steps mostly within 0.01 s, some weak under the music."
+  ],
+  "F6": [
+   "pass",
+   "43.7 to 45.7: he stands with the child on his shoulders beside another who carries one, lamp and sun; both lines full from 42.3 to the end, 3.4 s, thin and readable; nothing covers a face."
+  ],
+  "F7": [
+   "pass",
+   "1080x1920, 30 fps, h264, 27 MB, 45.7 s."
+  ],
+  "F8": [
+   "pass",
+   "publish.md has title, short description, 5 hashtags, a question for the comments and says animation, music and sound are our own."
+  ],
+  "P1": [
+   "pass",
+   "QA PASSED on my own run, 11 lines. SOLID is empty; by eye right: he meets only people, a small rock and the wave, no solid thing stands in his way."
+  ],
+  "P2": [
+   "pass",
+   "Nothing is wrecked in this film. He leaps the rock at 2.85; runners at 12.1 and 12.4 are passed on the near side with a raised arm and a flinch; the wave at 17.3 reaches his legs and falls back; lamp wick is touched at 34.33 before it burns."
+  ],
+  "P3": [
+   "pass",
+   "Named without the story: street lantern on a bent post, mountain, black wave with claws, bare trees, child in a cap, runners, rising sun. The rock at 2.85 is tiny, see faults."
+  ],
+  "P4": [
+   "pass",
+   "Steps alternate and feet stay planted in the run, the run down 11.9 to 13.4 and the bent climb 17.5 to 23; jumps have take-off and landing; no gliding seen, QA slide test passes."
+  ],
+  "P6": [
+   "pass",
+   "Locked night world: slate mountains, moon, snow; only heart, scarf and palm light warm until the lamp at 35.1; morning only from 38.5, soft; everyone else dark grey without a heart; captions thin and small."
+  ]
+ },
+ "faults": [
+  {
+   "id": "P10",
+   "at": 37.3,
+   "weight": "serious",
+   "what": "The celebration reads as hiding or crying: from 37.3 to 38.7 all the cheering people hold the near forearm straight across their own face (full frame 37.67: only half an eye and mouth to be seen on four of them), and the child has its arm over its face from 36.2 to 39.3. This is the happiest moment of the film and no face can be read. The arms must go up beside or above the head."
+  },
+  {
+   "id": "F2",
+   "at": 15.9,
+   "weight": "serious",
+   "what": "The light the child has just taken jumps in one frame (476 to 477) from the heart down to its hip, about 230 px, with the arm; in a slow close-up, on the one thing he later wins with. The hand must move down over about 0.3 s, or stay up until he lifts the child."
+  },
+  {
+   "id": "F2",
+   "at": 31.47,
+   "weight": "small",
+   "what": "Close-up in the dark: the child's leg over his chin and scarf vanishes behind him in one frame (943 to 944) as it begins to stand up; the same flip back at 38.27."
+  },
+  {
+   "id": "F2",
+   "at": 17.37,
+   "weight": "small",
+   "what": "The far runners pop onto the mountain from one frame to the next: the first at 17.37 is drawn on top of the near black wave, two more at about 17.9."
+  },
+  {
+   "id": "P2",
+   "at": 13.6,
+   "weight": "small",
+   "what": "He arrives on top of the child: 13.5 to 13.9 his feet and knee cover the child's head and arms, for a moment its face looks out between his legs. Kneel a little further up the hill."
+  },
+  {
+   "id": "P3",
+   "at": 2.85,
+   "weight": "small",
+   "what": "The big leap goes over a pebble half hidden behind other runners; one does not see why he jumps."
+  },
+  {
+   "at": 4.8,
+   "weight": "small",
+   "what": "The child's fall happens half outside the left edge; one only understands it a second later when it lies there."
+  },
+  {
+   "at": 31.7,
+   "weight": "small",
+   "what": "His arms swing straight out behind him like a stiff plank, 31.6 to 31.8, before they hold the child's feet; the same at 37.9."
+  },
+  {
+   "at": 44.0,
+   "weight": "small",
+   "what": "In the last picture his heart is covered by the child's leg and his own arms and the scarf is almost gone; only an orange glow at the waist is left of the two signs of the hero."
+  }
+ ],
+ "summary": "The story is clear without explanation, the night world is right, and the black, the light rising to the wick and the last picture are strong. Two repairs are needed: people cover their own faces while cheering (37.3 to 38.7), and the child's light jumps to its hip in one frame (15.9)."
+}
