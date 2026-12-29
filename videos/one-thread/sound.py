@@ -78,7 +78,7 @@ for i in range(3): mu(bellp(86 + 3 * i, .9), E['light'] + .28 * i, -13 + i, -.1 
 fx(L.impact({'dur': 1.8}), sn, 1, 0, .5); fx(L.boom({}), sn, 0, 0, .4); fx(L.crash({}), sn, -7, .1, .4); fx(L.twang({}), sn, -4, .2, .4); mu(kick(), sn, 1)
 for m in (38, 50, 57, 62, 65, 69, 74): mu(piano(m, 3.4), sn, -9, (m % 5 - 2) * .2, .6); mu(strings(m, 2.4, .05, 1.2), sn, -13, (m % 3 - 1) * .3, .6)
 for m in (62, 65, 69): mu(choir(m, 2.0, .05, .9), sn, -12, (m % 3 - 1) * .4, .7)
-fx(L.thud({'pitch': 74}), E['fall'] - .02, -2, .4, .2); fx(L.snow_steps({'n': 1}), E['fall'], -6, .4)
+fx(L.thud({'pitch': 74}), E['fall'] - .02, 3, .35, .2); fx(L.impact({'dur': 1.0}), E['fall'] - .01, -3, .35, .3); fx(L.snow_steps({'n': 1}), E['fall'], -6, .4)
 # ---- one stays
 for i in range(12): fx(L.footsteps({'n': 1}), E['crowd1'] + .23 * i, -18 - .4 * i, .3, .3)
 fx(L.wind({'dur': 7}), E['fall'], -20, 0, .4); mu(strings(62, 3.2, 1., 1.), E['crowd1'], -17, 0, .6); mu(strings(57, 3.2, 1., 1.), E['crowd1'], -18, .3, .6); his(62, E['crowd2'], -12, .7)

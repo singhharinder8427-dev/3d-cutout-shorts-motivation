@@ -1,0 +1,134 @@
+{
+ "gate": "final",
+ "round": 1,
+ "passed": false,
+ "time": "2026-12-29 08:33 UTC",
+ "subject": "out/final.mp4",
+ "subject_sha": "8332aced9d3f5964140901b19411ddb367799c93d2479374c7a3ded6bf4a6ba8",
+ "sources": "4fcde0dd49cda1a7f8662b83b68f4189984a02f47159bd2c9f2e2b8c53ca29f6",
+ "items": {
+  "F1": [
+   "pass",
+   "Report belongs to this file (sha 8332aced...), no FAIL. All 16 sheets opened. LOOK judged: 30.80 hand appears at full brightness, 33.70 hand vanishes in one frame (a fault, see F2), 37.63 and 45.30 are the light of the hit and of the knot (fine), trembling at 31.5 to 32 is the running thread and the trembling hand (fine), last against first frame differs because it is morning against night (fine)."
+  ],
+  "F2": [
+   "fail",
+   "19.53 all hanging thread ends vanish in one frame; 33.70 the fist blinks off in one frame after its glow has faded; 10.17 and 14.63 threads jump to another starting point in one frame; 37.70 pose of the tall one jumps. The camera itself is calm."
+  ],
+  "F3": [
+   "pass",
+   "By numbers only, I cannot hear: hand closes 32.53 (-33 to -9 dB), thread goes tight 34.08 (-26 to -11), the no 37.62 (loudest, -7), knot 45.28 (-19 to -9), all at or within about 0.06 s of the picture. The fall at 39.02 does not stand out (small)."
+  ],
+  "F4": [
+   "pass",
+   "Measured: about -85 dB from 30.25 to 30.75 with a black picture; the sound comes back at 30.8 with the hand, at 32.53 with the fist."
+  ],
+  "F5": [
+   "pass",
+   "Hits lie on the contact frame. Step sounds start 2 to 3 frames before the foot is down (event 0.31, foot flat about 0.38; 49.28 against about 49.37), quiet and partly under the wind; there is one for every step of his that I compared."
+  ],
+  "F6": [
+   "pass",
+   "52.3 to 54.53: warm quiet morning, all walk to the lit house, he keeps his hand on his chest, the line is thin, small, alone in the sky and fully readable for about 2.2 s. It means something. Half a second more would not hurt."
+  ],
+  "F7": [
+   "pass",
+   "1080x1920, 30 fps, h264, 34 MB, 54.6 s."
+  ],
+  "F8": [
+   "pass",
+   "Title, short description, a question for the comments (Who stayed when you finally said no?), 4 hashtags, 'Animation, music and sound: our own'."
+  ]
+ },
+ "faults": [
+  {
+   "id": "P8",
+   "at": 5.0,
+   "what": "4.9 to 6.85 s, the first gift: the far forearm is drawn in front of everything as a separate bright-blue piece. The upper arm is washed out by the heart's glow or hidden, so it reads as a loose sausage floating between them (worst 5.0 to 5.4, upright, joined to nothing). It switches in front between 4.90 and 5.00 and back behind between 6.80 and 6.90. From 5.6 to 6.5 it also lies over the girl's chin, neck and hands, exactly where the thread is passed and tied, so the key moment of the film (he gives her one thread) cannot be seen; the thread looks as if it runs behind the arm. Same loose forearm at 51.0 to 52.05 when he gives the thread to the man with the cap.",
+   "weight": "serious"
+  },
+  {
+   "id": "F2",
+   "at": 33.67,
+   "what": "The close-up of the fist: from 33.5 the glow and the heart fade away and the night scene already fades in, but the hand, the arm and the thread stay at full brightness and then are gone in ONE frame (33.67 there, 33.70 not). The heart that has just lit up goes out first and the hand blinks off: a pop at the turning point, and it says the opposite of the story. The hand also comes in at full brightness in one frame (30.80) while glow and heart fade in.",
+   "weight": "serious"
+  },
+  {
+   "id": "P8",
+   "at": 46.8,
+   "what": "The knot comes off the thread: from about 46.5 to 47.2 s the orange ball floats above the thread (up to about 20 to 25 px in the full picture) and does not follow it, then vanishes before the scarf begins at 47.4. This is the payoff, in a calm, close picture.",
+   "weight": "serious"
+  },
+  {
+   "id": "F2",
+   "at": 19.53,
+   "what": "The loose thread ends that hang from the hands of everyone on both sides disappear in ONE frame (19.50 there, 19.53 gone). They are the brightest things in a calm, dark picture; nobody winds them up or lets them fall.",
+   "weight": "serious"
+  },
+  {
+   "id": "F2",
+   "at": 10.17,
+   "what": "In the queue the short thread he holds out (from his collar) is replaced in one frame by a long thread that comes from the far end of the scarf and runs across his legs (10.13 against 10.17; the same way at the following gifts up to about 13.6). What he offers is not what they take.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 14.63,
+   "what": "At the big yank all threads on the left jump in one frame from the tail of the scarf (at his knee) to his neck (14.60 against 14.63), and the girl changes place behind them.",
+   "weight": "small"
+  },
+  {
+   "id": "P8",
+   "at": 37.7,
+   "what": "The no: in one frame (37.67 to 37.70) the tall one changes its whole pose and the thread's end jumps from its hands to the middle of its body, where it hangs stiff until about 37.9 while the hands are up beside its head. It is not seen slipping out of the fingers.",
+   "weight": "small"
+  },
+  {
+   "id": "P9",
+   "at": 39.03,
+   "what": "The tall one sits in the snow, but its shadow stays under the feet, none under the body, and the snow puffs lie on the scarf end like balls. The fall gives no rise in the sound level (-14 dB before and at 39.02), so this landing is probably not heard as a hit.",
+   "weight": "small"
+  },
+  {
+   "id": "P8",
+   "at": 27.4,
+   "what": "When the tall one takes the last bit, the thread fades in out of nothing (27.37 to 27.5) and the taking hand is hidden behind its own scarf end; at about 28 the thread is suddenly in the other, near hand. The picture does not show it hooking into his collar.",
+   "weight": "small"
+  },
+  {
+   "id": "P8",
+   "at": 47.35,
+   "what": "The threads the two returning people bring: their ends hang in the air to the right of the girl (47.33 to 47.4) before they jump to her neck, and at 48.35 to 48.53 both threads simply fade away in the air between them. The gift is not seen going into the scarf.",
+   "weight": "small"
+  },
+  {
+   "id": "P8",
+   "at": 46.27,
+   "what": "For about 0.3 s (46.1 to 46.4) the old loose ends and the new tied thread are on screen together, one through the other: three threads instead of one.",
+   "weight": "small"
+  },
+  {
+   "id": "P10",
+   "at": 15.5,
+   "what": "15 to 18.6 s: the girl stands among the people who pull and the threads run across her face; whether she pulls or is unhappy about it cannot be read. She is the one who stays later, so this matters a little. At 52.0 to 52.15 the thread for the man also runs across her hat and face.",
+   "weight": "small"
+  },
+  {
+   "id": "P10",
+   "at": 20.7,
+   "what": "20 to 24 s: the woman's bun lies over the face of the man with the cap the whole way past the hero.",
+   "weight": "small"
+  },
+  {
+   "at": 0,
+   "what": "54.6 s long; the channel's rule says 35 to 45 s, the storyboard about 50. The slowest stretch is 19.5 to 26 s.",
+   "weight": "small"
+  },
+  {
+   "at": 22,
+   "what": "His own arms hide his heart from about 20.1 to 24.9 s, where it could be seen getting weaker.",
+   "weight": "small"
+  }
+ ],
+ "summary": "The film works and the locked look is right, but four things would be seen: the loose forearm that hides the first gift, the fist that blinks off, the knot that floats beside its thread, and the hanging threads that vanish in one frame. All four are small repairs in drawing order and fading; the story, the timing and the ending can stay."
+}
