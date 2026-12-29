@@ -1,0 +1,63 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Quiet;src:url(/fonts/montserrat-latin-500-normal.woff2)}body{margin:0;background:#000}canvas{display:block}</style><canvas id=o width=1080 height=1920></canvas>
+<script type="module">
+import {hero,defs} from '/kit/glow-heart/hero.js';import {faced,full,set,S0,gait,reach,hand,C,mix,ss,U} from '/kit/flat2d/people.js';import {night,W,H,GP,gy} from '/kit/flat2d/night.js';import {stage} from '/kit/flat2d/draw.js';import {trees,SX,TX,EDGE,STX,GRIP} from '../trees.js';
+const g=document.getElementById('o').getContext('2d'),N=night(g),T=trees(g,N),ST=stage(g),T2=Math.PI*2;await document.fonts.load('500 42px Quiet');
+const HH=[['#4a5876','#26304a'],['#4c5673','#222a42'],['#a9a3a8','#4d5672']],{hx}=await import('/kit/flat2d/night.js');
+const hill2=h=>{const a=h<.5?0:1,k=h<.5?h*2:h*2-1;return[0,1].map(i=>hx(HH[a][i],HH[a+1][i],k))};
+const strip=b=>b.replace(/<g stroke="#0b1126" stroke-width="7" stroke-linejoin="round" fill="#0b1126">(?:<path d="[^"]*"\/>)<\/g><g fill="#(?!7db0ff)[0-9a-f]{6}">(?:<path d="[^"]*"\/>)<\/g>(?=<g stroke="#0b1126" stroke-width="7" stroke-linejoin="round" fill="#0b1126">(?:<path d="[^"]*"\/>)*<\/g><g fill="#[0-9a-f]{6}">(?:<path d="[^"]*"\/>)*<\/g>$)/,'');
+const paint=async b=>{const im=new Image();im.src='data:image/svg+xml;charset=utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs}${b}</svg>`);await im.decode();g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(im,0,0);g.restore()};
+// him: x, pose, dir; y0 = height above the snow; dy = pixels the picture is moved up
+const him=(x,p,dir,o={})=>{const P={...full(p,x,(o.base??gy(x)),dir,0),col:'hero',heart:1,glow:1,s:0,set:0,blink:0,...o};return P};
+const pts=(P,S)=>{const f=(h,k)=>S(P.x+P.dir*(Math.sin(P.lean)*h+Math.cos(P.lean)*k)*U,P.y+(Math.cos(P.lean)*h-Math.sin(P.lean)*k)*U),h=w=>{const q=hand(P.raw,w);return S(P.X+P.dir*q[0],P.Y+q[1])};return{neck:f(126,0),heart:f(84,20),n:h('n'),f:h('f'),f0:f}};
+const drawHim=async(P,S,z,tail)=>{const k=pts(P,S);N.glow(...k.heart,1.05*z*Math.sqrt(P.glow+.02),'255,177,78',Math.min(.9,.62*P.glow),'screen');if(tail)N.knit([[k.neck[0],k.neck[1]],...tail.map(([a,b])=>[k.neck[0]+a*z,k.neck[1]+b*z])],.15*z,1);const[X,Y]=S(P.x,P.y);await paint(`<g transform="translate(${X} ${Y}) scale(${P.dir*U*z} ${U*z})">${strip(hero(faced(P),null).trim())}</g>`);N.knit([k.f0(134,-25),k.f0(127,-7),k.f0(127,12),k.f0(135,25)],.125*z);return k};
+const shade=(x,w,S,z,y=0)=>{const[X,Y]=S(x,gy(x)+y);g.fillStyle='rgba(5,8,16,.42)';g.beginPath();g.ellipse(X,Y+3,w*z,.035*z,0,0,T2);g.fill()};
+const splash=(X,Y,n,r,c='#c9d4ea')=>{for(let i=0;i<n;i++){const[a,b,q,u]=N.D[(i*7+n)%240],A=a*T2,R=r*(.3+.7*b);N.disc(X+Math.cos(A)*R,Y+Math.sin(A)*R*.7,2+6*q,c,.2+.5*u)}};
+// the place: world, edge, light. dn = pixels the camera has gone down
+const place=(c,o,t,{lx,ly,r,storm=1}={})=>{N.world(t,c,o);T.edge(N.at(c),c.z,hill2(o.hope||0),0)};
+const arm=(P,w,c,from=1)=>{const z=c.z;g.setTransform(z,0,0,-z,W/2-c.x*z,GP);ST.armTop(P,w,{from});g.setTransform(1,0,0,1,0,0)};
+// he hangs from the root at the edge, the wind holds his body out over the valley
+const HX=GRIP[0]-.45-.267,HY=GRIP[1]+gy(STX)-.16-.381-.30,HANG=()=>{const p=set(S0,{hx:0,hy:.30,lean:35,head:-30,nx:-.62,ny:-.02,na:-70,fx:-.46,fy:-.20,fa:-75}),y=gy(STX)-HY;reach(p,'n',GRIP[0]-HX,GRIP[1]+y-.03);reach(p,'f',GRIP[0]-HX+.02,GRIP[1]+y+.09);return p};
+const armUp=(P,c,dn)=>{g.setTransform(c.z,0,0,-c.z,W/2-c.x*c.z,GP-dn);ST.armTop(P,'f',{only:1});ST.armTop(P,'n',{from:1});g.setTransform(1,0,0,1,0,0)};
+const V={
+// 1: two small trees, one arm too short
+1:async()=>{const c={x:1.0,z:300},S=N.at(c),o={hope:0},t=2,x=1.60,tx=TX,p=set(S0,{hx:.02,hy:.62,lean:26,head:-14,nx:-.34,na:-10,fx:.40});reach(p,'n',-(tx-.0-x)+.02,.44);reach(p,'f',.98,.86);const P=him(x,p,-1,{glow:1.1,gasp:.9,s:.35}),k=pts(P,S);
+ place(c,o,t);N.light(...k.heart,860,c,o);N.snow(t,c,1.15);shade(SX,.16,S,c.z);shade(x,.36,S,c.z);shade(tx,.16,S,c.z);T.sapling(SX,.62,-.95,S,c.z);T.sapling(tx,.62,-.55,S,c.z);await drawHim(P,S,c.z,[[-.16,-.06],[-.32,.06],[-.50,-.04],[-.70,.08],[-.90,-.02]]);arm(P,'n',c);N.snow(t,c,1.15,1);N.vignette()},
+// 2: his back takes the storm
+2:async()=>{const c={x:1.42,z:400},S=N.at(c),o={hope:.0},t=5.1,x=TX+.30,p=set(S0,{hx:-.10,hy:.40,lean:52,head:-20,nx:.22,fx:-.34,fy:.1,fa:-58});reach(p,'f',.74,.16);reach(p,'n',.24,.08);const P=him(x-.15,p,-1,{glow:1.15,grit:.6,set:.4}),k=pts(P,S);c.x=1.85;const k2=pts(P,S);
+ place(c,o,t);N.light(...k2.heart,760,c,o);N.snow(t,c,1.3);shade(x,.5,S,c.z);T.sapling(TX-.36,.36,-.06,S,c.z);T.sapling(.72,.5,-1.1,S,c.z);await drawHim(P,S,c.z,[[-.18,-.10],[-.38,-.16],[-.58,-.06],[-.80,-.14],[-1.0,-.02]]);
+ for(let i=0;i<4;i++){const[X,Y]=S(P.x+.42,P.y+.10+.17*i),q=new Path2D();q.moveTo(X+150,Y-90);q.quadraticCurveTo(X+20,Y-40,X-20-40*i,Y-110-20*i);q.quadraticCurveTo(X-110-50*i,Y-190-16*i,X-330-40*i,Y-170-10*i);N.line(q,'#c9d4ea',4,.30)}N.snow(t,c,1.3,1);N.vignette()},
+// 3: a stone for the wall; a root holds it
+3:async()=>{const c={x:.42,z:238},S=N.at(c),o={hope:.08},t=9,x=-.80,p=set(S0,{hx:-.10,hy:.60,lean:-20,head:16,nx:.22,na:4,fx:-.20});reach(p,'n',x-STX-.20,.30);reach(p,'f',x-STX-.16,.16);const P=him(x,p,-1,{glow:1.05,grit:1,set:.5}),k=pts(P,S);
+ place(c,o,t);N.light(...k.heart,980,c,o);N.snow(t,c,.12);shade(TX,.15,S,c.z);shade(TX+.45,.45,S,c.z);T.wall(TX+.52,2.67,S,c.z,{r:.14});T.sapling(TX,.85,.0,S,c.z,{lv:3});shade(STX,.30,S,c.z);T.stone(STX,gy(STX)+.22,.27,S,c.z,{seed:4,col:'#6c7794',top:'#a0abc6'});T.rootHand(S,c.z,{thick:.8});T.strong(SX,.50,S,c.z,{});shade(x,.3,S,c.z);await drawHim(P,S,c.z,[[.10,.08],[.15,.24],[.16,.40]]);N.vignette()},
+// 4: storm after storm
+4:async()=>{const c={x:1.52,z:250},S=N.at(c),o={hope:0},t=14,x=TX+.42,p=set(S0,{hx:.02,hy:.62,lean:28,head:-6,nx:-.42,na:-14,fx:.12});reach(p,'n',.56,.72);reach(p,'f',.56,.98);const P=him(x,p,1,{glow:.95,grit:1,set:.6}),k=pts(P,S);
+ place(c,o,t);N.light(...k.heart,800,c,o);N.snow(t,c,1.2);shade(SX,.4,S,c.z);T.strong(SX,.68,S,c.z,{full:1});shade(TX+.95,.5,S,c.z);T.wall(x+.76,5.7,S,c.z);shade(TX,.15,S,c.z);T.weak([[TX,gy(TX)-.03],[TX-.02,.7],[TX-.12,1.4],[TX-.38,2.15]],S,c.z,{w:.07});shade(x,.36,S,c.z);await drawHim(P,S,c.z,[[-.16,-.02],[-.34,-.12],[-.52,-.02],[-.72,-.12]]);arm(P,'n',c);
+ {const[bx,by]=S(-.62,1.32);T.group([T.limbPath([[-.95,1.18],[-.72,1.28],[-.46,1.22]],.055,.03,S,c.z)],'#5a5160',3);T.group([T.leaf(-.95,1.18,2.7,.15,S,c.z),T.leaf(-.86,1.22,3.9,.13,S,c.z),T.leaf(-.78,1.26,2.1,.13,S,c.z)],'#54776f',2.6)}N.snow(t,c,1.2,1);N.vignette()},
+// 5: it leans on him, he looks home
+5:async()=>{const c={x:1.42,z:255},S=N.at(c),o={hope:.18},t=20,x=TX+.62,p=set(S0,{hy:.70,lean:13,head:-12,ns:-2,ne:14,nx:.20,fx:-.16});reach(p,'f',.50,1.12);const P=him(x,p,1,{glow:.8,s:.55}),k=pts(P,S);
+ place(c,o,t);N.light(...k.heart,860,c,o);N.snow(t,c,.1);shade(SX,.55,S,c.z);T.strong(SX,.86,S,c.z);shade(TX,.15,S,c.z);shade(x,.3,S,c.z);const L=[[TX,gy(TX)-.03],[TX+.03,.6],[TX+.28,1.25],[TX+.47,1.55],[TX+.42,2.2],[TX+.12,2.85],[TX-.40,3.35]];await drawHim(P,S,c.z,[[-.10,.12],[-.12,.30],[-.13,.48]]);T.weak(L,S,c.z,{w:.085});N.vignette()},
+// 6: the biggest storm; it breaks
+6:async()=>{const c={x:1.30,z:250},S=N.at(c),o={hope:0},t=27,x=TX+.33,p=set(S0,{hx:-.06,hy:.64,lean:-16,head:6,nx:.30,fx:-.30,na:6});reach(p,'n',.47,.98);reach(p,'f',.44,1.16);const P=him(x,p,-1,{glow:.75,gasp:1,s:.6}),k=pts(P,S);
+ place(c,o,t);N.light(...k.heart,560,c,o);N.snow(t,c,1.7);shade(SX,.55,S,c.z);T.strong(SX,.92,S,c.z);shade(TX,.15,S,c.z);const w=x+.95;shade(w,.45,S,c.z);T.wall(w,2.7,S,c.z);[[2.35,2.35,.16,3],[2.95,1.75,.17,5],[3.32,1.30,.15,6],[1.55,1.98,.14,7],[3.15,2.55,.13,8]].forEach(([a,b,r,s],i)=>{for(const d of[0,1]){const[X,Y]=S(a+.22,b+d*.12-.05);N.line(new Path2D(`M${X} ${Y}l${70+20*i} ${-22}`),'#c9d4ea',5,.35)}T.stone(a,b,r,S,c.z,{seed:s,turn:i})});
+ T.weak([[TX,gy(TX)-.03],[TX-.01,.5],[TX-.03,.92],[TX-.09,1.34]],S,c.z,{w:.085,leaves:0,seed:5,col:'#a39c93',bare:1});T.splinter(TX-.09,1.33,1.85,.09,S,c.z);T.weak([[TX-.42,1.62],[TX-.95,1.90],[TX-1.6,2.42],[TX-2.05,2.72],[TX-2.6,2.86]],S,c.z,{w:.085});T.splinter(TX-.40,1.61,-.45,.09,S,c.z);for(let i=0;i<11;i++){const[a,b,q,u]=N.D[i+60],X=S(TX-.25-.42*a+.3*b,1.48+.55*(q-.45));N.line(new Path2D(`M${X[0]} ${X[1]}l${-10-16*u} ${8-22*a}`),'#e4d9c2',4.5,.9)}
+ await drawHim(P,S,c.z,[[-.16,-.10],[-.34,-.04],[-.52,-.14],[-.72,-.06]]);arm(P,'n',c);N.snow(t,c,1.7,1);N.vignette()},
+// 7: black. his hand finds something that does not move
+7:async()=>{const c={x:-2.02,z:560},dn=430,S0_=N.at(c),S=(a,b)=>{const q=S0_(a,b);return[q[0],q[1]-dn]};g.fillStyle='#04060b';g.fillRect(0,0,W,H);const p=HANG(),P=him(HX,p,1,{glow:.34,s:.75,base:HY}),k=pts(P,S);
+ g.fillStyle='#3a4258';g.beginPath();g.moveTo(...S(EDGE-.02,gy(EDGE)));g.lineTo(...S(1,gy(1)));g.lineTo(...S(1,-3));g.lineTo(...S(EDGE+.35,-3));g.lineTo(...S(EDGE+.1,-1.1));g.lineTo(...S(EDGE+.17,-.6));g.lineTo(...S(EDGE+.02,-.2));g.fill();T.stone(STX,gy(STX)+.22,.27,S,c.z,{seed:4,col:'#6c7794',top:'#a0abc6'});T.rootHand(S,c.z);await drawHim(P,S,c.z,[[-.12,.12],[-.26,.10],[-.44,.18],[-.60,.14]]);armUp(P,c,dn);
+ const hd=S(GRIP[0],GRIP[1]+gy(STX)),m=[mix(hd[0],k.heart[0],.26),mix(hd[1],k.heart[1],.26)];g.save();g.globalCompositeOperation='multiply';let q=g.createRadialGradient(...m,40,...m,590);q.addColorStop(0,'#fff3e2');q.addColorStop(.40,'#c9ab98');q.addColorStop(.72,'#3f3743');q.addColorStop(1,'#04060b');g.fillStyle=q;g.fillRect(0,0,W,H);g.restore();N.glow(...hd,260,'255,177,78',.30,'screen')},
+// 8: roots as deep as the hill
+8:async()=>{const c={x:-.78,z:245},S=N.at(c),o={hope:.12},t=36,dn=560,P=him(HX,HANG(),1,{glow:1.35,gasp:.55,base:HY}),k=pts(P,S);
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;place(c,o,t);N.light(...k.heart,980,c,o);shade(SX,.6,S,c.z);cv.getContext('2d').drawImage(g.canvas,0,0);g.setTransform(1,0,0,1,0,0);g.fillStyle='#0b0f1a';g.fillRect(0,0,W,H);g.drawImage(cv,0,-dn);
+ const S2=(a,b)=>{const q=S(a,b);return[q[0],q[1]-dn]};{const q=g.createLinearGradient(0,GP-dn+40,0,1330);q.addColorStop(0,'rgba(11,15,26,0)');q.addColorStop(1,'rgba(11,15,26,1)');g.fillStyle=q;g.fillRect(0,GP-dn+40,W,H)}
+ N.snow(t,c,1.4);T.section(S2,c.z,1,1);T.stone(STX,gy(STX)+.22,.27,S2,c.z,{seed:4,col:'#6c7794',top:'#a0abc6'});T.rootHand(S2,c.z,{lit:.8});T.strong(SX,1.0,S2,c.z,{lit:.35});await drawHim(P,S2,c.z,[[-.14,.10],[-.32,.04],[-.50,.14],[-.72,.06],[-.90,.14]]);armUp(P,c,dn);N.glow(...S2(GRIP[0],GRIP[1]+gy(STX)),260,'255,190,100',.55,'screen');N.snow(t,c,1.4,1);N.vignette(.4)},
+// 9: the storm is over; one acorn
+9:async()=>{const c={x:.95,z:275},S=N.at(c),o={hope:.5},t=41,x=1.22,p=set(S0,{hx:-.05,hy:.42,lean:14,head:20,nx:.22,fx:-.30,fy:.1,fa:-58});reach(p,'f',.42,.80);reach(p,'n',.36,.74);const P=him(x,p,1,{glow:1,s:.25}),k=pts(P,S);
+ place(c,o,t);N.light(...k.heart,1000,c,o);N.snow(t,c,.05);shade(SX,.7,S,c.z);T.stone(STX,gy(STX)+.22,.27,S,c.z,{seed:4,col:'#6c7794',top:'#a0abc6'});T.rootHand(S,c.z);T.strong(SX,1.0,S,c.z);[[2.78,.12,.16,3],[1.02,.09,.13,5]].forEach(([a,b,r,s])=>{shade(a,.2,S,c.z);T.stone(a,gy(a)+b,r,S,c.z,{seed:s})});
+ shade(TX+.05,.2,S,c.z);T.weak([[TX,gy(TX)-.03],[TX-.0,.4],[TX-.02,.72],[TX-.06,1.02]],S,c.z,{w:.095,leaves:0,bare:1});T.splinter(TX-.06,1.02,1.7,.095,S,c.z);shade(x,.4,S,c.z);await drawHim(P,S,c.z,[[-.12,.10],[-.16,.28],[-.20,.46],[-.32,.60]]);
+ T.weak([[3.0,.17],[2.6,.13],[2.2,.10],[1.9,.12],[1.62,.20]],S,c.z,{w:.08,seed:8});const h=pts(P,S);T.acorn(h.f[0]+6,h.f[1]-22,34,.35);arm(P,'n',c,0);N.glow(h.f[0]+6,h.f[1]-20,110,'255,200,120',.35,'screen');N.vignette(.4)},
+// 10: he steps back
+10:async()=>{const c={x:.80,z:275},S=N.at(c),o={hope:1},t=48,x=1.98,sx=1.02,p=set(S0,{hx:-.05,hy:.715,lean:-7,head:12,nx:.10,fx:-.30,fa:-12});reach(p,'n',.34,.86);reach(p,'f',.44,1.02);const P=him(x,p,-1,{glow:1.2,grin:.55,s:.0}),k=pts(P,S);
+ place(c,o,t);N.light(...k.heart,1700,c,o);shade(SX,.7,S,c.z);T.stone(STX,gy(STX)+.22,.27,S,c.z,{seed:4,col:'#7b829b',top:'#b3b7c6'});T.rootHand(S,c.z);T.strong(SX,1.0,S,c.z,{lc:'#64887c',lc2:'#86a995',wood:'#6a5d68'});N.snow(t,c,.30);shade(sx,.16,S,c.z);T.sapling(sx,.50,-.42,S,c.z,{leaf:'#a9c79a',stem:'#9b8b78'});shade(x,.3,S,c.z);await drawHim(P,S,c.z,[[-.16,.05],[-.32,-.03],[-.50,.07],[-.68,-.01]]);[[2.62,.10,.15,3]].forEach(([a,b,r,s])=>{shade(a,.2,S,c.z);T.stone(a,gy(a)+b,r,S,c.z,{seed:s,col:'#6f7690',top:'#a6abbd'})});for(const d of[0,.24]){const q=[...Array(4)].map((_,i)=>S(x+.10+d,gy(x)));g.fillStyle='rgba(60,66,92,.35)';g.beginPath();}
+ N.vignette(.3);N.text('Stepping back is love, too.',1,410,52)}};
+window.shot=async n=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);await V[n]()};document.title='ready';
+</script>
