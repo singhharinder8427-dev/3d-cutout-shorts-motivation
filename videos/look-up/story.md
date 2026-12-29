@@ -1,6 +1,14 @@
 # Look Up Before It's Gone
 
-**Script and storyboard, 29 Dec 2026, waiting for the user.** About 50 s, no voice: the lines tell what each scene must say, they are not spoken and not shown. Pictures: `board/board1.jpg`, `board/board2.jpg`.
+**Approved by the user on 29 Dec 2026, with changes. Where the table below differs, this wins:**
+- The girl is the locked girl of the channel (M27): ponytail and pink scarf at every age. No whale hat. Her small toy whale stays.
+- Line at the sky (7): "He finally looked up." Last line: "They won't ask forever."
+- The finger is an upright index finger, the others folded, near the head: wait.
+- 7: his dead screen falls out of his hand while he looks up; he points at the sky, then turns to her.
+- 8: small and big footprints side by side lead him back; hers get smaller with every place. The lights and falling stars go with him.
+- 9 and 10: he steps round her, so that she sees her whale above her screen. Her screen falls into the snow. She stands on the hill where the film began.
+
+**Script and storyboard, 29 Dec 2026.** About 50 s, no voice: the lines tell what each scene must say, they are not spoken and not shown. Pictures: `board/board1.jpg`, `board/board2.jpg`.
 
 **In one sentence:** each time his little friend shows him a wonder he says "one moment", until she stops asking; when he looks up at last he is alone, and has to win her back from a screen of her own.
 **Meaning:** the people who want to show you something will not ask forever.
