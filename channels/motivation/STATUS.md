@@ -38,3 +38,5 @@
 **What stage 1 of the automation showed:** 8 inspections, about 1.5 million tokens for inspecting alone, so three films at once would be heavy. 11 serious picture, sound and story faults were found that the numbers and the maker had passed. Cheaper next time: measure every grip (`grip.mjs`), arms (`tools/qa.mjs`), drawing order and sound against the visible contact before calling the Inspector, and give the Inspector the drawn frames.
 
 **29 Dec 2026, new direction: a quest through beautiful places** (M17). Four pictures in `brand/motivation/quest/quest.jpg` (desert, forest of giants, sea of stars with a whale, last mountain), all from one story idea: the fire on the highest mountain went out, he carries the last spark there. **Waiting for the user's verdict on the pictures and the idea.** Nothing is built.
+
+**The quest look is approved (29 Dec 2026).** Story draft: `videos/the-fire-went-out/story.md`. **Waiting for the user's OK on the story.** Then: one scene as a moving test, the user's verdict, then the whole film.

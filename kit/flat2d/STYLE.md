@@ -1,4 +1,6 @@
 # The style of the channel: LOCKED
+
+> **29 Dec 2026: the world has a new look,** a quest through beautiful places (rule M17, `brand/motivation/quest/quest.jpg`). Where this page speaks of the dark city, the machine world and outlines, the quest look wins. Everything about the hero, objects, story and sound still holds.
 The user, 28 Dec 2026, about `videos/keep-it-lit/`: "The concept, the bg sound, the animation, everything is perfect. The scene where failure dropped and the lights out and then the heart light up was out of the box, mind blowing. We need to continue this same style. Lock this style." **Do not change any of this without the user asking.**
 
 **Look**
