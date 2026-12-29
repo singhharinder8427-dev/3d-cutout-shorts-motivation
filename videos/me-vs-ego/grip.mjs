@@ -1,0 +1,3 @@
+// how far the little one's hands are from his, second by second (run it before the Inspector)
+import * as M from './motion.js';const w=t=>{const P=M.pose(t),L=M.little(t),a=M.world(P,M.hand(P.raw,'n')),h=M.hand(L.raw,'f'),b=[L.X+L.dir*h[0]*L.sc,L.Y+h[1]*L.sc];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+for(const[n,a,b]of[['first rescue',2.95,3.72],['catch',M.E.catch,45.05],['walk home',46.3,47.7]]){let m=0,q=0;for(let t=a;t<b;t+=.02){let d=w(t);if(n==='walk home'){const P=M.pose(t),L=M.little(t),u=M.world(P,M.hand(P.raw,'f')),h=M.hand(L.raw,'n');d=Math.hypot(u[0]-L.X-h[0]*L.sc,u[1]-L.Y-h[1]*L.sc)}if(d>m){m=d;q=t}}console.log(n.padEnd(14),'largest gap',m.toFixed(3),'m at',q.toFixed(2))}

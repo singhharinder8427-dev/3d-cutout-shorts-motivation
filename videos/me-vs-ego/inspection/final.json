@@ -1,0 +1,130 @@
+{
+ "gate": "final",
+ "round": 1,
+ "passed": false,
+ "time": "2026-12-29 01:36 UTC",
+ "subject": "out/final.mp4",
+ "subject_sha": "6fab523340e62894f0dffff68e279c1755663845e8d2dfea5ccc634661acd58e",
+ "sources": "72a312cad0aad2cac72208fbc462f75b808d894abfe597d06f79f6da7e746835",
+ "items": {
+  "F1": [
+   "pass",
+   "Report belongs to this exact file (sha 6fab52...), no FAIL. All 16 sheets opened. LOOKs: 26.13, 27.27, 28.17, 28.73, 29.13, 29.60 and 44.77 are flashes at the hit, fine; 33.90 is his turn, where the crown leaves the head (small fault); trembling at 5.5, 8.0, 13.5, 28 and 44.5 is pan or impact, not the lens; last against first frame differs because the film ends elsewhere, fine. The report missed two pops, see F2."
+  ],
+  "F2": [
+   "fail",
+   "14.30 to 14.33: four clapping people vanish in one frame. 39.27 to 39.30: the Ego jumps from the platform into the air in one frame; 39.10 to 39.13 it goes from faint ghost to solid."
+  ],
+  "F3": [
+   "pass",
+   "By numbers only, I cannot hear: claps -1.5, Ego stands +0.5, giant step +4.7, punches +3.5 to +5.0, hands close +1.0, catch +5.0, crown -3.9 dB against the whole film; the peaks start on or just before their frames."
+  ],
+  "F4": [
+   "pass",
+   "Measured: below -68 dB from 32.0 to 32.6 with a black picture; sound comes back at 32.6 to 32.7, his heart is seen from 32.8 to 33.0."
+  ],
+  "F5": [
+   "fail",
+   "Landings 7.50 and 8.77: dust and thud start about 0.1 s (3 frames) before his foot is down. His last steps before the turn (after 48.98) have no step in the event list. Punches and giant steps are on the frame."
+  ],
+  "F6": [
+   "pass",
+   "50.7 to 53.6: he kneels and pats the tiny Ego with the too big crown, text readable for about 2.4 s, large and inside the picture. It means something and it is quiet."
+  ],
+  "F7": [
+   "pass",
+   "1080x1920, 30 fps, h264, 53.6 s, 21 MB."
+  ],
+  "F8": [
+   "pass",
+   "Title, short description, question for the comments, 4 hashtags, own animation, music and sound stated."
+  ]
+ },
+ "faults": [
+  {
+   "id": "F2",
+   "at": 14.33,
+   "what": "The four clapping people disappear in one single frame (14.30 there, 14.33 gone) while they stand in the middle of the picture, in front of the giant foot. They must be left behind out of the picture, or be hidden by the foot first.",
+   "weight": "serious"
+  },
+  {
+   "id": "F2",
+   "at": 39.3,
+   "what": "The Ego stands on the platform at 39.27 and hangs in the air above his head, in another pose, at 39.30: a teleport in one frame, before he has even jumped. It also turns from a faint outline ghost into a solid figure in one frame at 39.13. It needs a visible lift-off.",
+   "weight": "serious"
+  },
+  {
+   "id": "P8",
+   "at": 44.77,
+   "what": "The key moment of the film: flash, ring and biggest sound come at 44.77 but nobody catches him. The little one kneels with both hands on its own knees, his hands stay about 60 to 90 px away from them until 46.2, for 1.4 s, in the air beside the cliff edge. First real touch about 46.3. The same at the start: 3.1 to 3.5 the little hand is held above his and does not take it. The hand must be stretched out, close around his hand on the flash, and be readable on a phone.",
+   "weight": "serious"
+  },
+  {
+   "id": "P9",
+   "at": 38.07,
+   "what": "The crown he lets go falls straight through the floor he stands on (38.07 to 38.13, drawn in front of the line, in the middle between the two), on a black picture where nothing else moves. It must fall past the edge, or the floor must end in front of his feet.",
+   "weight": "serious"
+  },
+  {
+   "id": "P4",
+   "at": 11.4,
+   "what": "The little one walks in on thin air: from 11.4 to 12.2 it stands and steps left of the cliff edge, at the height of the cliff top, with sky and its own shadow under its feet. In a film about falling into gaps this shows. Let it climb up over the edge or give the cliff more ground on the left.",
+   "weight": "serious"
+  },
+  {
+   "id": "P8",
+   "at": 46.5,
+   "what": "Both pull-ups are a tangle: 3.70 to 4.05 and 46.35 to 46.75 the little one lies over his face, his head slides through behind it and comes out on the other side. The crowd reaches over them into empty air at 45 to 46.7 and touches nobody.",
+   "weight": "small"
+  },
+  {
+   "id": "P4",
+   "at": 43.6,
+   "what": "From 43.3 to 44.2 the little one and the four people kneel and stand on a thin line in the air, the cliff under them only fades in afterwards.",
+   "weight": "small"
+  },
+  {
+   "id": "P8",
+   "at": 33.9,
+   "what": "During his turn (33.87 to 33.93) he is a thin strip and the crown floats beside the head, then changes sides in one frame.",
+   "weight": "small"
+  },
+  {
+   "id": "P8",
+   "at": 47.0,
+   "what": "44.0 to 48.3 the Ego's crown floats clearly above its head with an air gap, and the Ego is so thin and stretched that one cannot see it is the Ego until it sits at 48.4.",
+   "weight": "small"
+  },
+  {
+   "id": "P9",
+   "at": 48.4,
+   "what": "The landing of the small Ego goes from hanging to sitting in a frame or two and its dust comes up in front of it, at the hero's heels.",
+   "weight": "small"
+  },
+  {
+   "id": "F5",
+   "at": 8.77,
+   "what": "Dust and landing sound start about 0.1 s before the foot is down at 7.50 and 8.77 (6.45 slightly). The last steps from 49.0 to the turn are silent.",
+   "weight": "small"
+  },
+  {
+   "id": "P9",
+   "at": 7.5,
+   "what": "The growing shadow is suddenly there at full length on the landing (absent 8.73, there 8.80) and sticks out past the cliff edge into the air at 7.5, 8.8 and 9.3; the jump shadows also float in the air over every gap.",
+   "weight": "small"
+  },
+  {
+   "id": "also",
+   "at": 12.7,
+   "what": "The crowd keeps clapping and looking left at nothing after he has been lifted over their heads (12.6 to 14.3), nobody looks up.",
+   "weight": "small"
+  },
+  {
+   "id": "also",
+   "at": 50.7,
+   "what": "Light dots drift over his eye and face at 50.5 to 51, and the little one and the Ego look washed out and brownish next to him in the last picture, because his light lies over them.",
+   "weight": "small"
+  }
+ ],
+ "summary": "The look is right: calm, abstract, colour follows the heart, the Ego behind the tower and the black moment work, and the last picture is good. It goes back for two one-frame pops, a catch at the climax in which no hands touch, a crown that falls through the floor and a child that walks on air."
+}
