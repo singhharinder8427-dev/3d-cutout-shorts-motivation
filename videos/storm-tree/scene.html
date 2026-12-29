@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Quiet;src:url(/fonts/montserrat-latin-500-normal.woff2)}body{margin:0;background:#000}canvas{display:block}</style><canvas id=o width=1080 height=1920></canvas>
+<script type="module">
+import * as K from './motion.js';import {hero,defs} from '/kit/glow-heart/hero.js';import {faced} from '/kit/flat2d/people.js';import {stage} from '/kit/flat2d/draw.js';import {night,W,H,GP,gy,hx} from '/kit/flat2d/night.js';import {trees,SX,TX,EDGE,STX,GRIP} from './trees.js';
+const {ss,mix,cl,U,E,bump,handOf}=K,g=document.getElementById('o').getContext('2d',{willReadFrequently:false}),N=night(g),TR=trees(g,N),ST=stage(g),T2=Math.PI*2,{glow,disc,knit,D}=N,rp=K.scarf(),cv=document.createElement('canvas');cv.width=W;cv.height=H;const cg=cv.getContext('2d');await document.fonts.load('500 42px Quiet');
+const HH=[['#4a5876','#26304a'],['#4c5673','#222a42'],['#a9a3a8','#4d5672']],hill2=h=>{const a=h<.5?0:1,k=h<.5?h*2:h*2-1;return[0,1].map(i=>hx(HH[a][i],HH[a+1][i],k))};
+const strip=b=>b.replace(/<g stroke="#0b1126" stroke-width="7" stroke-linejoin="round" fill="#0b1126">(?:<path d="[^"]*"\/>)<\/g><g fill="#(?!7db0ff)[0-9a-f]{6}">(?:<path d="[^"]*"\/>)<\/g>(?=<g stroke="#0b1126" stroke-width="7" stroke-linejoin="round" fill="#0b1126">(?:<path d="[^"]*"\/>)*<\/g><g fill="#[0-9a-f]{6}">(?:<path d="[^"]*"\/>)*<\/g>$)/,'');
+const paint=async b=>{const im=new Image();im.src='data:image/svg+xml;charset=utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs}${b}</svg>`);await im.decode();g.setTransform(1,0,0,1,0,0);g.drawImage(im,0,0)};
+const wrap=N.wrap,rnd=(n,k)=>{const v=Math.sin(n*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
+// the snow of night.js, moved by the way it has really flown, so that it does not leap when the storm changes
+const snow=(t,c,storm,front=0)=>{const[FX,FY]=K.drift(t),n=front?26:130;g.lineCap='round';for(let i=0;i<n;i++){const[p,q,u,v]=D[(i+(front?140:0))%240],k=front?1.8+u:.45+.9*u,X=wrap(p*1500-c.x*c.z*.25*k-FX*k*(.8+.4*v),1500)-200,Y=wrap(q*2100+FY*k,2100)-90,l=mix(0,48,cl(storm))*k*(front?1.6:1),dt=1-ss(.10,.22,storm),ln=ss(.12,.26,storm);if(dt>0)disc(X+12*Math.sin(t+v*9),Y,(1.4+2.4*v)*(front?1.7:1),'#dfe6f4',.5*(.3+.7*u)*(front?.5:1)*dt);if(ln>0){g.strokeStyle='#c9d4ea';g.globalAlpha=(front?.16:.42)*(.3+.7*v)*cl(.45+storm*.6)*ln;g.lineWidth=1.2+1.9*k;g.beginPath();g.moveTo(X,Y);g.lineTo(X-l,Y+l*.42);g.stroke()}}g.globalAlpha=1};
+window.draw=async f=>{const t=K.story(f),c=K.cam(t),z=c.z,dn=c.dn,S0=N.at(c),S=(x,y)=>{const q=S0(x,y);return[q[0],q[1]-dn]},B=K.pose(t),hp=K.hope(t),nr=K.near(t),o={hope:hp,near:nr},st=K.storm(t),dk=K.dark(t),mk=K.mask(t),sk=K.sect(t),day=ss(.5,1,hp);
+ g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0;g.setLineDash([]);
+ const up=(h,k)=>[B.x+B.dir*(Math.sin(B.lean)*h+Math.cos(B.lean)*k)*U*(B.wide<1?B.wide:1),B.y+(Math.cos(B.lean)*h-Math.sin(B.lean)*k)*U],hs=up(84,20),gl=B.glow;
+ const shade=(x,w,a=1)=>{if(a<=0||w<=0||x<EDGE+.08)return;const[X,Y]=S(x,gy(x));g.fillStyle=`rgba(5,8,16,${.42*a})`;g.beginPath();g.ellipse(X,Y+3,w*z,.035*z,0,0,T2);g.fill()};
+ // ---- the place. When the camera has gone down it is drawn once and moved up
+ N.world(t,c,o);TR.edge(S0,z,hill2(hp),0);N.light(...S0(...hs),K.reachPx(t),c,o);
+ if(dn!==0){cg.clearRect(0,0,W,H);cg.drawImage(g.canvas,0,0);g.fillStyle='#0b0f1a';g.fillRect(0,0,W,H);g.drawImage(cv,0,-dn);if(dn>0){const a=ss(0,300,dn),y0=GP-dn+40,q=g.createLinearGradient(0,y0,0,Math.max(y0+80,H-dn-20));q.addColorStop(0,'rgba(11,15,26,0)');q.addColorStop(1,'rgba(11,15,26,1)');g.globalAlpha=a;g.fillStyle=q;g.fillRect(0,y0,W,H);g.globalAlpha=1;
+   if(H-dn<H)g.fillStyle='#0b0f1a',g.fillRect(0,H-dn-1,W,dn+2)}}
+ snow(t,c,st);
+ if(sk>0){const rd=K.rootDim(t);TR.section(S,z,sk,K.run(t)*1);if(rd<1&&K.run(t)>0){g.globalAlpha=1}}
+ // ---- the tree he gave up on, with its root over the stone
+ const k=K.SK(t),young=1-ss(5.5,5.6,t),stc=[hx('#6c7794','#7b829b',day),hx('#a0abc6','#b3b7c6',day)];
+ if(t>5){shade(STX,.30);TR.stone(STX,gy(STX)+.22,.27,S,z,{seed:4,col:stc[0],top:stc[1]});TR.rootHand(S,z,{thick:mix(.8,1,ss(16,21,t))});const rr=K.rootRun(t)*K.rootDim(t);if(rr>0){const e=TR.rootRun(S,z,K.rootRun(t)<1?K.rootRun(t):1);if(e&&K.rootRun(t)<1)glow(...S(...e),.5*z,'255,200,120',.9,'screen')}
+  shade(SX,.62*k+.02);if(!(t>30.4&&t<32.7))TR.strong(SX,k,S,z,{sway:K.swayS(t),limb:t<K.TWIG?1:0,lit:.35*K.rootDim(t)*ss(33.9,34.4,t),lc:hx('#54776f','#64887c',day),lc2:hx('#6d9486','#86a995',day),wood:hx('#5a5160','#6a5d68',day)});
+  // the branch the storm takes
+  const a=t-K.TWIG;if(a>=0&&a<1.2){const s=.72,x=.36*s-4.6*a-1.5*a*a,y=gy(0)+.98*s+1.9*a-1.7*a*a,r=6*a,R=(u,v)=>[x+(u*Math.cos(r)-v*Math.sin(r))*s,y+(u*Math.sin(r)+v*Math.cos(r))*s];TR.group([TR.limbPath([R(-.10,-.22),R(0,-.05),R(.08,.08)],.10,.04,S,z)],'#5a5160',3);TR.group([0,1.3,2.6,3.9,5.2].map(q=>TR.leaf(...R(.12+.09*Math.cos(q),.14+.07*Math.sin(q)),r+q,.17,S,z)),'#6d9486',2.7)}}
+ else{shade(SX,.16);const s=K.storm(t),bd=-.95*cl(s,.1,1.15)-.10*Math.sin(t*12)*s-.04*Math.sin(t*2);TR.sapling(SX,.62,bd,S,z)}
+ // ---- the wall, behind him
+ const STN=K.PL.map((_,i)=>K.stoneAt(i,t)).filter(Boolean),stn=q=>{g.globalAlpha=q.al??1;TR.stone(q.x,q.y,q.r,S,z,{seed:q.s*3+2,turn:-q.turn,col:hx('#5c6783','#6f7690',day),top:hx('#8792ad','#a6abbd',day)});g.globalAlpha=1};
+ if(t>15)shade(3.40,.50,ss(15.1,16,t));for(const q of STN.filter(q=>!q.held&&!q.fly))stn(q);if(t<E.pick)shade(K.LOOSE[0],.22);
+ // ---- the tree he guards
+ if(t<E.snap){shade(TX,.16);TR.young(K.stemOf(t),K.TH(t),S,z,{fl:st*Math.sin(t*3)*.4+st*.6*Math.sin(t*23)})}
+ else{shade(TX,.18);TR.young(K.stump(t),3.35,S,z,{top:K.CUT/3.35});const L=K.stump(t),i=Math.round(24*K.CUT/3.35),p=L[i],q=L[i-1];TR.splinter(p[0],p[1]-.01,Math.atan2(p[1]-q[1],p[0]-q[0]),.082,S,z);
+  if(t<30.5){const L=K.crown(t),p=L[i],q=L[i+1];TR.young(L,3.35,S,z,{from:K.CUT/3.35,fl:Math.sin(t*23)});TR.splinter(p[0],p[1],Math.atan2(p[1]-q[1],p[0]-q[0]),.082,S,z);
+   const a=t-E.snap;for(let n=0;n<26;n++){const p0=rnd(n,1),p1=rnd(n,2),p2=rnd(n,3),p3=rnd(n,4),X=L[0][0],x=SNX-.1-(1+5*p0)*a*1.4+.5*(p1-.5)*a*6,y=SNY+(3.4*p1-.6)*a-3.2*a*a;if(y<gy(x))continue;const[A,Bb]=S(x,y),r=n+a*14*(p2-.3),l=(.03+.06*p3)*z;N.line(new Path2D(`M${A-Math.cos(r)*l} ${Bb-Math.sin(r)*l}L${A+Math.cos(r)*l} ${Bb+Math.sin(r)*l}`),'#e4d9c2',4.5*z/260,.95)}}
+  else if(t>38){shade(3.0,.75);const L=[];const F=K.fallen;for(let i=0;i<=24;i++){const u=i/24*(F.length-1),j=Math.min(F.length-2,u|0),v=u-j;L.push([mix(F[j][0],F[j+1][0],v),mix(F[j][1],F[j+1][1],v)+gy(2.4)])}TR.young(L,3.0,S,z,{from:.12,fl:.2*Math.sin(t)});const e=L[3];TR.splinter(e[0],e[1],Math.atan2(L[3][1]-L[4][1],L[3][0]-L[4][0]),.082,S,z)}}
+ for(const q of STN.filter(q=>q.fly)){for(const d of[0,1]){const[X,Y]=S(q.x+.24,q.y+d*.12-.06);N.line(new Path2D(`M${X} ${Y}l${.28*z} ${-.07*z}`),'#c9d4ea',4.5,.35*ss(0,.12,q.fly))}stn(q)}
+ // ---- the little one, at the end
+ const ac=K.acorn(t);if(t>45.6){const s=K.spr(t);if(s.g>.02){shade(K.AX,.16*s.g);TR.sapling(K.AX,s.h,s.bend,S,z,{leaf:hx('#8fae98','#a9c79a',day),stem:'#9b8b78',lv:2})}else if(t>45.9){}const m=ss(45.85,46.1,t)*(1-ss(47.2,48.2,t)*.4),[X,Y]=S(K.AX,gy(K.AX));if(m>0){g.fillStyle=hx('#6a7694','#d8cec6',day);g.globalAlpha=m;g.beginPath();g.ellipse(X,Y+2,.13*z,.05*z,0,Math.PI,T2);g.fill();g.globalAlpha=1}}
+ if(ac&&!ac.k)TR.acorn(...S(ac.x,ac.y),.095*z,.5);
+ // ---- him
+ const dA=1-ss(.05,.8,Math.max(0,B.y-gy(B.x)-.75));if(B.x>EDGE)shade(B.x,.32+.2*ss(.2,.8,Math.abs(B.lean)),dA);
+ const rope=rp(t).map(q=>S(...q));if(rope.length>1&&!(t>30.4&&t<31.2))knit(rope,.145*z,1);
+ const hp0=S(...hs);glow(...hp0,1.05*z*Math.sqrt(gl+.02),'255,177,78',Math.min(.9,.62*gl),'screen');const[X,Y]=S(B.x,B.y);await paint(`<g transform="translate(${X.toFixed(2)} ${Y.toFixed(2)}) scale(${B.dir*B.wide*U*z} ${U*z})">${strip(hero(faced(B),null).trim())}</g>`);
+ {const n=(h,q)=>S(...up(h,q));knit([n(134,-25),n(127,-7),n(127,12),n(135,25)],.125*z)}
+ const arms=(w,o={})=>{g.setTransform(z,0,0,-z,W/2-c.x*z,GP-dn);ST.armTop(B,w,o);g.setTransform(1,0,0,1,0,0)};
+ if(t>30.4&&t<40.7){arms('f',{only:1});arms('n',{from:1})}else if(B.wide===1&&Math.abs(B.lean)>.02)arms('n',{from:1});
+ for(const q of STN.filter(q=>q.held)){stn(q)}if(STN.some(q=>q.held)&&B.wide===1){arms('n',{only:1})}
+ if(ac&&ac.k){const q=S(ac.x,ac.y);glow(...q,.4*z,'255,200,120',.35*ac.k,'screen');TR.acorn(...q,.10*z,mix(.5,.2,ac.k));arms('n',{only:1})}
+ // ---- snow that flies up: feet, the wind on his back, stones dug out, the fall
+ const puff=(q,x,y,k,n,dx=0,du=.75)=>{const a=(t-q)/du;if(a<=0||a>=1)return;for(let i=0;i<n;i++){const s=i%2?1:-1,m=i*3.7+n+q*11,p0=rnd(m,1),p1=rnd(m,2),p2=rnd(m,3)**2,p3=rnd(m,4),air=y>.5,[X,Y]=S(x+(air?.12*s*p3:0)+s*(.10*p3+(1-(1-a)**2)*(.10+.55*p0))*k*(air?.45:1)+dx*a*(.4+1.1*p0),y+.03+(air?(p1-.5)*.30+(p2*.9-.1)*a*k*.5-.35*a*a:(.08+.42*p1*p1)*k*4*a*(1-a)*.8));disc(X,Y,(.025+.07*p2)*z*Math.min(k,1.5)*.62*ss(0,.25,a)*(1-a*.5),hx('#aab7d2','#e9e2dc',day),(.20+.25*p3)*ss(0,.15,a)*(1-a))}};
+ for(const[q,x,y,kk,n,dx]of[[1.2,1.45,gy(1.5),.8,12,-.5],[3.3,2.7,gy(2.7),.8,12,0],[E.hit,2.98,.86,1.6,30,-1.6],[E.hit+.35,2.95,.92,1.2,20,-1.6],[4.95,2.95,.9,1.0,16,-1.5],[9.75,-.95,gy(-.9),.6,8,.2],[10.5,-.95,gy(-.9),.6,8,.2],[E.slip+.32,-.42,gy(-.4),1.3,22,.2],[E.pick,.52,gy(.52),.7,10,0],[26.5,2.5,gy(2.5),.8,10,-.8],[27.6,2.4,gy(2.4),.8,10,-.8],[E.snap+.1,2.3,gy(2.3),1.5,20,-1.5],[40.5,-1.3,gy(-1.3),.8,12,0],[45.72,1.0,gy(1),.5,8,0],...K.PL.slice(1).map(p=>[p-.23,3.06,gy(3),.6,8,0]),...K.PL.map((p,i)=>{const q=K.slot(K.ORD[i]);return[p,q[0],q[1]+.05,.45,6,-.1]})])puff(q,x,y,kk,n,dx);
+ // the gust breaks on his back
+ const gb=bump(4.28,4.4,5.3,5.9,t);if(gb>0)for(let i=0;i<4;i++){const[X,Y]=S(3.02,.88+.15*i+.02*Math.sin(t*19+i)),q=new Path2D(),j=8*Math.sin(t*23+i*2);q.moveTo(X+150,Y-90+j);q.quadraticCurveTo(X+20,Y-40,X-20-40*i,Y-110-20*i-j);q.quadraticCurveTo(X-110-50*i,Y-190-16*i,X-330-40*i,Y-170-10*i+j);g.setLineDash([260,160]);g.lineDashOffset=-0+t*1500+i*130;N.line(q,'#dfe7f7',4,.38*gb);g.setLineDash([])}
+ if(sk>0){const d=t-E.drop;if(d>0&&d<1)glow(...S(GRIP[0],GRIP[1]+gy(STX)),(1+3*d)*z,'255,205,130',.6*(1-d)**2,'screen')}
+ if(t>32.15&&t<41){const a=.55*ss(33.1,33.6,t)*(1-ss(39.4,40.2,t))+.8*bump(32.15,32.24,32.3,32.8,t);glow(...S(GRIP[0],GRIP[1]+gy(STX)),1.1*z,'255,190,100',a,'screen')}
+ snow(t,c,st,1);N.vignette(mix(.5,.30,hp));
+ // ---- the dark: only what his heart can reach
+ if(mk>.001){const h0=S(...hs),nk=S(...up(175,0)),qh=ss(31.9,32.3,t)*.8+.2,h=[mix(nk[0],h0[0],qh),mix(nk[1],h0[1],qh)],gr=S(GRIP[0],GRIP[1]+gy(STX)),q=ss(32.0,32.5,t),m=[mix(h[0],mix(gr[0],h[0],.26),q),mix(h[1],mix(gr[1],h[1],.26),q)],R=mix(330,590,q)*(1+3*(1-mk)),w=(r,G,b)=>`rgb(${[r,G,b].map(v=>Math.round(mix(255,v,mk))).join()})`;g.save();g.globalCompositeOperation='multiply';const r=g.createRadialGradient(...m,40,...m,R);r.addColorStop(0,w(255,243,226));r.addColorStop(.40,w(201,171,152));r.addColorStop(.72,w(63,55,67));r.addColorStop(1,w(4,6,11));g.fillStyle=r;g.fillRect(0,0,W,H);g.restore()}
+ if(dk>.001){g.fillStyle=`rgba(4,6,11,${dk})`;g.fillRect(0,0,W,H)}
+ for(const[w,a,b,y]of K.WORDS)N.text(w,bump(a,a+.55,b-.5,b,t),y,52)};
+const[SNX,SNY]=(()=>{const L=K.stemOf(E.snap),i=Math.round(24*K.CUT/3.35);return L[i]})();
+document.title='ready';
+</script>
