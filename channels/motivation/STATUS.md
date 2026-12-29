@@ -66,3 +66,5 @@
 **The other four films are being made at the same time, "the same way":** batch `inspector/batches/four/` (storm-tree, one-star, looked-back, look-up), one chat each. Every maker stops after script and storyboard; the user sees all four here in the parent chat first.
 
 **29 Dec 2026: storyboards of the four films shown to the user, waiting for the OK and the last lines.** First answer, about `look-up`: the girl gets hair and a **pink scarf**, "this will be standard for a girl or love if we make any future video based on love, betrayal and others". Three hairstyles drawn (`brand/motivation/girl/girl.jpg`, code: `girl: 'long' | 'pony' | 'bob'` and `sway` in `kit/glow-heart/hero.js`), **waiting for the pick**.
+
+**29 Dec 2026: "Hair 2, build all four."** The girl is locked (M27). All four storyboards approved with these last lines: one-star "Keep going. It's already working.", storm-tree "Stepping back is love, too.", looked-back "You're not behind. You're carrying someone.", look-up "They won't ask forever." The makers are building.
