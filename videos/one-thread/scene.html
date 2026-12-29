@@ -77,6 +77,6 @@ window.draw=async f=>{const t=K.story(f),c=K.cam(t),z=c.z,S=N.at(c),B=K.pose(t),
  {const a=(t-E.snap)/1.0;if(a>0&&a<1)glow(hf[0]*0+S(...hf)[0],S(...hf)[1],2.6*z,'255,205,130',.55*(1-a)**2,'screen')}
  N.snow(t,c,st,1);N.vignette(mix(.5,.30,hp))}
  if(dk>.001){g.fillStyle=`rgba(4,6,11,${dk})`;g.fillRect(0,0,W,H)}fist(t);
- N.text('Keep one thread for yourself.',ss(E.text,E.text+.8,t),410,42)};
+ for(const[w,a,b,y]of K.WORDS)N.text(w,bump(a,a+(y===500?.22:.55),b-.5,b,t),y,52)};
 document.title='ready';
 </script>

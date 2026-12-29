@@ -74,3 +74,5 @@ Read from public YouTube pages with `tools/yt_look.py`: about 16 channels and 35
 1. Double down, roots: *He Protected It From Every Storm.* 2. *Everyone Took One Thread.* 3. *He Lit One Star Every Night.* 4. *He Was First. Then He Looked Back.* 5. *Look Up Before It's Gone.*
 
 - **29 Dec 2026, Me vs Ego, second verdict:** good film, good concept. Disliked: the big caption, that the Ego has no name when it appears, backgrounds too colourful and bright. Wanted: dark and muted, brighter only when there is hope. "Everyone Took One Thread" is "a really mind blowing idea".
+
+- **29 Dec 2026, Everyone Took One Thread:** "Awesome, mind blowing." Loved: the background, the game-like music ("every beat drop is perfect"), the scene where he has no thread left, a meaning that needs no words. Keep for every film: `videos/one-thread/sound.py` as the model of the music (one note for each thing given away, faster and faster, a sudden stop). Added on request: a few quiet lines at the turning points.
