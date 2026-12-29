@@ -40,3 +40,5 @@
 **29 Dec 2026, new direction: a quest through beautiful places** (M17). Four pictures in `brand/motivation/quest/quest.jpg` (desert, forest of giants, sea of stars with a whale, last mountain), all from one story idea: the fire on the highest mountain went out, he carries the last spark there. **Waiting for the user's verdict on the pictures and the idea.** Nothing is built.
 
 **The quest look is approved (29 Dec 2026).** Story draft: `videos/the-fire-went-out/story.md`. **Waiting for the user's OK on the story.** Then: one scene as a moving test, the user's verdict, then the whole film.
+
+**Story approved with "Yes, build the test" (29 Dec 2026). Moving test `videos/test-quest/` is built:** 9.7 s, run, sandstorm, leap, slide, quiet, with sound (290 frames in 25 s). **Waiting for the user's verdict,** then the whole film in this way.
