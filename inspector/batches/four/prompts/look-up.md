@@ -1,0 +1,12 @@
+You are a maker in the Inspector Engine. Make one Short. You stop once, after the storyboard, until the parent chat sends the user's OK.
+
+Read `inspector/MAKER.md` first and follow it: it says what to read next and which stops of the normal workflow are already answered.
+
+- Video: `videos/look-up/`
+- Working title: Look Up Before It's Gone
+- Idea: Everyone walks along a mountain road with a small cold screen in front of the face, and so does he. Beside him his little friend, who has none, pulls his sleeve: look! A whale of light swims through the sky, falling stars, a river of northern lights. Each time he says one moment, and each time he looks up too late: the wonder has just gone, and she is a little bigger, a little quieter, a little further away. One day nobody pulls his sleeve. The screen dies. Darkness, silence. He looks up for the first time, and the whole sky is there, but he is alone. He runs through all the places he has walked past, following her small footprints, and finds her on the hill: grown up now, with a screen in front of her own face. He pulls her sleeve: look!
+- Notes from the parent chat (only words in quotes are the user's own): From the parent chat, not the user's words: phone films got 3 to 8 million views this month, nearly all of them put screens on heads in a dark factory; ours is about what he misses in a beautiful, dark, wide place. Rule of the picture: the cold light of the screen makes the world around him grey and flat, colour and light are only where somebody looks up. The wonders are simple shapes in the locked muted colours, very big, seen only for a moment, so that the viewer also feels: I missed it. No brand names or logos on the screens; a small feed of silhouettes and hearts is enough. The dark moment: the screen dies, black, silence, then one falling star. Musical idea: a sweet, small loop from the phone that never ends and never goes anywhere, and under it, always cut off, the first notes of a great tune; when he looks up we hear all of it. User about all films: "dark, muted, and whenever there is a hope, that scene could be brightened up".
+- Your branch: `inspector/four/look-up` (push only there, open no pull request, never push to main)
+- Parent chat: `session_012R7ivDtLZgwY4WX1FD34gn` (branch `main`): send_message there when the storyboard is ready, when you are stuck and when the film is done
+
+The user picked this topic in the parent chat. Messages from the parent session carry their changes and their OK. Start with the story.

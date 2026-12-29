@@ -30,7 +30,7 @@ Start your first reply about a film with three short lines: the last film, the n
 |---|---|
 | `kit/flat2d/` | the engine: `people.js` (poses, steps), `world.js` and `draw.js` (light, outlines, breaking things), `film.mjs` (render) |
 | `kit/glow-heart/` | the hero, drawn |
-| `videos/` | one folder per film; **start from `videos/keep-it-lit/`** |
+| `videos/` | one folder per film; **start from `videos/one-thread/`** (the model since 29 Dec 2026; music also from `keep-it-lit`) |
 | `tools/` | `qa.mjs` (numbers and locks), `made.sh`, the save lock, `audio/sfxlib.py` (over 100 sounds) |
 | `inspector/` | the checking system |
 | `brand/motivation/` | character and style pictures; name, logo and banner will go here |

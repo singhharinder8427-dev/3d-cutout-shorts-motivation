@@ -10,7 +10,7 @@ Inspector: engine.py items videos/<slug> <gate>
 import datetime, glob, hashlib, json, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 GATES = {'story': 'S', 'picture': 'P', 'final': 'F'}; ORDER = list(GATES)
-STAGES = ['story', 'build', 'picture', 'render', 'sound', 'done', 'stuck']
+STAGES = ['story', 'board', 'approved', 'build', 'picture', 'render', 'sound', 'done', 'stuck']
 now = lambda: datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
 load = lambda p: json.load(open(p, encoding='utf-8')); sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 def save(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -28,7 +28,7 @@ def checks(gate):
 RECHECK = ['P1', 'P2', 'P3', 'P4', 'P6']      # the picture checks the final inspector answers again when the scene was repaired after the picture gate
 def needed(V, gate):
     c = checks(gate); p = f'{V}/inspection/picture.json'
-    if gate == 'final' and os.path.exists(p) and load(p)['sources'] != sources(V): q = checks('picture'); c.update({i: q[i] for i in RECHECK})
+    if gate == 'final' and (not os.path.exists(p) or load(p)['sources'] != sources(V)): q = checks('picture'); c.update({i: q[i] for i in RECHECK})
     return c
 def sources(V):
     """One hash for everything that decides the picture. A change after the picture gate closes it again."""
@@ -50,7 +50,7 @@ def new():
         vids.append({**t, 'branch': f'inspector/{b}/{s}', 'session': None})
     save(f'{D}/batch.json', {'batch': b, 'channel': 'motivation', 'parent': parent, 'parent_branch': branch, 'made': now(), 'videos': vids}); os.makedirs(f'{D}/prompts', exist_ok=True)
     for v in vids:
-        open(f'{D}/prompts/{v["slug"]}.md', 'w', encoding='utf-8').write(f'''You are a maker in the Inspector Engine. Make one finished Short from start to end, without asking anyone.
+        open(f'{D}/prompts/{v["slug"]}.md', 'w', encoding='utf-8').write(f'''You are a maker in the Inspector Engine. Make one Short. You stop once, after the storyboard, until the parent chat sends the user's OK.
 
 Read `inspector/MAKER.md` first and follow it: it says what to read next and which stops of the normal workflow are already answered.
 
@@ -59,9 +59,9 @@ Read `inspector/MAKER.md` first and follow it: it says what to read next and whi
 - Idea: {v["idea"]}
 - Notes from the parent chat (only words in quotes are the user's own): {v.get("notes") or "the user picked it from the list, nothing more"}
 - Your branch: `{v["branch"]}` (push only there, open no pull request, never push to main)
-- Parent chat: `{parent}` (branch `{branch}`): send_message there when you are stuck and when the film is done
+- Parent chat: `{parent}` (branch `{branch}`): send_message there when the storyboard is ready, when you are stuck and when the film is done
 
-The user picked this topic in the parent chat and asked for a fully automatic system (26 Dec 2026). Messages from the parent session carry their changes. Start with the story.
+The user picked this topic in the parent chat. Messages from the parent session carry their changes and their OK. Start with the story.
 ''')
     print(f'{len(vids)} films in inspector/batches/{b}/'); [print(f'  {v["slug"]}  ->  {v["branch"]}') for v in vids]
 
@@ -130,7 +130,9 @@ def closed(V, g):
     out = []
     for k in ORDER[:ORDER.index(g) + 1]:
         p = f'{V}/inspection/{k}.json'
-        if not os.path.exists(p): out.append(f'{k}: no inspection'); continue
+        if not os.path.exists(p):
+            if k == g: out.append(f'{k}: no inspection')
+            continue      # since 29 Dec 2026 the user approves story and pictures; one inspection, of the finished film, is enough
         d = load(p); sub = f'{V}/{d["subject"]}'
         if not d['passed']: out.append(f'{k}: sent back in round {d["round"]}: ' + '; '.join(f'{q.get("id", "also")} {q.get("at", "")} {q["what"]}' for q in d['faults'] if q['weight'] == 'serious'))
         miss = [i for i in checks(k) if i not in d['items']]
