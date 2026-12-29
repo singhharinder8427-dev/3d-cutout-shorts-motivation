@@ -4,9 +4,14 @@
    "2026-12-29 17:37 UTC",
    "board",
    "storyboard ready"
+  ],
+  [
+   "2026-12-29 18:23 UTC",
+   "sound",
+   "film finished, 51 s; the serious fault repaired and checked by the maker, no second inspection"
   ]
  ],
- "stage": "board",
- "note": "storyboard ready",
- "time": "2026-12-29 17:37 UTC"
+ "stage": "sound",
+ "note": "film finished, 51 s; the serious fault repaired and checked by the maker, no second inspection",
+ "time": "2026-12-29 18:23 UTC"
 }

@@ -1,0 +1,100 @@
+{
+ "gate": "final",
+ "round": 1,
+ "passed": false,
+ "time": "2026-12-29 18:16 UTC",
+ "subject": "out/final.mp4",
+ "subject_sha": "588daa2c5a1dbc6caaa9d04150291e6f1fe02c70eb47de3e2fbfd0b7533f341b",
+ "sources": "46578eeb85bc34f63a6f2d80ff6598776e4b3c08661621c261e1cd1137e41c04",
+ "items": {
+  "F1": [
+   "pass",
+   "No FAIL in the report; all 15 sheets opened. LOOK P7: 31.0 is the camera following his fall in the dark, 36.0 is the camera lifting as the storm returns; frames 1078-1090 move evenly, no trembling lens. LOOK P10: dawn to night, a clear story cut, not a loop."
+  ],
+  "F2": [
+   "fail",
+   "39.5 to 39.85: as the underground view fades back, the ground stops in a hard straight line and a dark strip lies across the full width at the bottom, sliding down (frames 1186-1195). Nothing else pops or flickers."
+  ],
+  "F3": [
+   "pass",
+   "By numbers only: hit 4.2 jumps from -23 to -12 dB, break 28.0 from -16 to -11, hand 31.2 from -31 to -14, storm back 36.4 +3.5 against the film, stands 48.2 from -28 to -14."
+  ],
+  "F4": [
+   "pass",
+   "29.4 to 30.1 at -77 dB or lower; sound is back at 30.1 as his dim face appears (frame 904)."
+  ],
+  "F5": [
+   "pass",
+   "By numbers: level rises on the frame at 4.2, 15.3, 28.0, 31.2, 48.2; 24 steps listed at the walks at 7.9-9.2, 12.3-14.3, 20.1-21.5, 41.5-41.9, 47.7-50.6. Cannot hear single steps."
+  ],
+  "F6": [
+   "pass",
+   "Sunrise, sprout standing, he walks off smiling; 'Stepping back is love, too.' is full from 48.3 to 50.8, 2.5 s for five words. He is still mid-step on the last frame."
+  ],
+  "F7": [
+   "pass",
+   "1080x1920, 30 fps, h264, 36 MB."
+  ],
+  "F8": [
+   "pass",
+   "Title, short description, five hashtags, question 'Which tree are you?', and 'Animation, music and sound are our own'."
+  ],
+  "P1": [
+   "fail",
+   "qa.mjs: QA PASSED, but SOLID is empty while the wall stones fly through the spot where he stands (see P2)."
+  ],
+  "P2": [
+   "fail",
+   "25.47, 26.2 to 26.33 and 26.6: stones as big as his head reach his head and back, vanish behind him and come out at his chest. No contact, no jolt, no reaction. The tree break at 28.0 is good: splinters, stump and torn top."
+  ],
+  "P3": [
+   "pass",
+   "Sapling, stone, gnarled tree with root over a rock, cliff, stone wall, stump, broken crown, acorn, sprout, house on the mountain: each clear at once."
+  ],
+  "P4": [
+   "pass",
+   "Feet planted in the walks at 8, 13.5, 21, 41.5 and 50 s; calm pace; the lift at 28.7 has a push from the wind."
+  ],
+  "P6": [
+   "pass",
+   "Locked night world, he is the brightest, scarf and heart the warm things; the roots glow from his heart; dawn comes only from 42 s, soft (M23). Text thin and small (M21, M26)."
+  ]
+ },
+ "faults": [
+  {
+   "id": "P2",
+   "at": 26.2,
+   "what": "The stones of his own wall fly through him: at 25.47 through his head, 26.2-26.33 and 26.6 in at his back and out at his chest, without contact or reaction. Let them hit his back and drop or bounce, with a jolt, or send them clearly over him.",
+   "weight": "serious"
+  },
+  {
+   "id": "F2",
+   "at": 39.6,
+   "what": "Hard straight edge and dark strip across the bottom of the ground for about 0.35 s while the underground view fades out.",
+   "weight": "small"
+  },
+  {
+   "id": "P2",
+   "at": 41.7,
+   "what": "The broken top flew away to the left with the wind, past the old tree (28.9), but later lies to the right of the stump, on the side the wind came from.",
+   "weight": "small"
+  },
+  {
+   "id": "P1",
+   "at": 25.5,
+   "what": "SOLID is empty, so the numbers never tested the flying stones against his body. Same cause as the stones fault.",
+   "weight": "small"
+  },
+  {
+   "at": 7.4,
+   "what": "The abandoned sapling of 0-3 s is a gnarled little tree at 7.4 s, while his own sapling has not grown: a stranger may not see that it is the same plant, and 'This one faced them all' needs that. Small; the stone beside it helps.",
+   "weight": "small"
+  },
+  {
+   "at": 50.7,
+   "what": "The film ends in mid-step without a rest; a slightly longer hold would be calmer.",
+   "weight": "small"
+  }
+ ],
+ "summary": "A clear, moving film with a very strong roots scene, and the style is right. One serious fault: the wall stones pass through him like a ghost at 25.5 to 26.6 s; two small continuity and picture faults beside it."
+}

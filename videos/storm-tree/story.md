@@ -1,6 +1,6 @@
 # He Protected It From Every Storm
 
-**Script and storyboard, 29 Dec 2026, waiting for the user.** About 50 s, no voice: the lines tell what each scene must say, they are not spoken and not shown. Pictures: `board/board1.jpg`, `board/board2.jpg`.
+**Script and storyboard, 29 Dec 2026, approved by the user (29 Dec 2026), last line: "Stepping back is love, too."** About 50 s, no voice: the lines tell what each scene must say, they are not spoken and not shown. Pictures: `board/board1.jpg`, `board/board2.jpg`.
 
 **In one sentence:** he shields one small tree from every storm until it cannot stand alone; when it breaks, the tree he gave up on is the one that saves him.
 **Meaning:** protecting somebody from everything keeps them weak. For parents, for couples, for ourselves and our comfort.
@@ -59,3 +59,8 @@ No other person, no crowd, no star, no hand that catches him: a root, and he tak
 
 ## Before the whole film
 New for our engine: the growing trees, the wall, the cut through the hill and the camera that goes down. The drawing is in `trees.js`. First as stills in a row: the snap, the slide to the edge, the grip, the camera down.
+
+## How the film differs from the storyboard
+- In 3 he pulls at the root itself, and on the way back he takes a loose stone: the first one of the wall.
+- In 6 two stones of his own wall hit his back, the wind lifts the others over his head.
+- In 10 the fallen crown and the stump stay in the picture; he walks past them towards the window.

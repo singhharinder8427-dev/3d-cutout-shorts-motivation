@@ -1,5 +1,5 @@
 // film seconds of everything that sounds -> out/events.json
-import * as M from './motion.js';import fs from 'fs';const F=M.film,e={dur:M.DUR,stones:M.PL.map(F),fly:M.BL.map((_,i)=>F(M.E.wall+.30*i)),steps:[]};
+import * as M from './motion.js';import fs from 'fs';const F=M.film,e={dur:M.DUR,stones:M.PL.map(F),fly:M.BL.map((_,i)=>F(M.E.wall+.30*i)),steps:[],hits:M.hitAt.map(F)};
 for(const[k,t]of Object.entries({...M.E,q1:M.QUIET[0][0],q2:M.QUIET[0][1],heave1:9.85,heave2:10.6,sat:11.62,twig:M.TWIG,scrape:31.75,seen:33.35,deep1:34.6,deep2:35.6,Aend:16.8,Bend:18.4,Cend:20.4,walk5:20.95,wait:24.4,gust6:29.42,firstlight:40.8,down9:43.45,pressed:45.72,peek:46.75,smile:49.9}))e[k]=F(t);
 let last={};for(let i=1;i<M.END*120;i++){const t=i/120;if((t>29.5&&t<40.85))continue;const P=M.pose(t),v=Math.abs(M.X(t+.03)-M.X(t-.03))/.06;for(const f of['N','F']){const h=P[f].y-.056-M.gy(P[f].x);if(last[f]>.012&&h<=.012&&v>.3)e.steps.push(F(t));last[f]=h}}
 e.steps=e.steps.filter((t,i,a)=>!i||t-a[i-1]>.12);fs.mkdirSync(import.meta.dirname+'/out',{recursive:true});fs.writeFileSync(import.meta.dirname+'/out/events.json',JSON.stringify(e));console.log(JSON.stringify(e,(k,v)=>typeof v==='number'?+v.toFixed(2):v));

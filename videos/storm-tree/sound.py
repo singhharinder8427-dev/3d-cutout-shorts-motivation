@@ -57,6 +57,7 @@ q = (E['fly'][-1] - E['fly'][0]) / 6 / 2; t = w; i = 0
 while t < br - .1:
     u = (t - w) / (br - w); m = STORM[(i // 2) % 5]; i % 2 == 0 and (mu(kick(), t, -2), M.duck(t), mu(lead(m, q * 1.8), t, -10 + 2 * u, .1, .3), mu(strings(m, q * 2.4, .03, .2), t, -5 + 2 * u, -.2, .3), mu(strings(m + 12, q * 2.2, .03, .2), t, -8 + 2 * u, .3, .3), mu(choir(m + 12, q * 2.4, .04, .2), t, -9 + 2 * u, .3, .4), mu(bass(38, q * 1.8), t, -5)); i % 4 == 2 and mu(snare(), t, -6 + 2 * u, 0, .3); mu(tom(58 + 8 * (i % 4)), t, -10 + 3 * u, .3 * (-1) ** i, .3); mu(hat(), t, -14, .3); t += q; i += 1
 for i, a in enumerate(E['fly']): fx(L.thud({'pitch': 100 - 4 * i}), a, -3, .4, .2); fx(L.whoosh({'dur': .5, 'lo': 200, 'hi': 2200}), a + .02, -7, .4 - .13 * i, .2); fx(L.rocks({'dur': .35}) if 'rocks' in dir(L) else L.knock({}), a, -14, .4)
+for a in E['hits']: fx(L.thud({'pitch': 84}), a, 1, .1, .25); fx(L.slam({'dur': .35}), a, -7, .1, .2); fx(L.thud({'pitch': 110, 'dur': .2}), a + .32, -8, .2, .2)
 fx(L.creak({'dur': 1.6}), br - 1.7, -8, -.1, .2); tree(br + .25, -9); mu(strings(74, g - br + .1, .3, .1), br + .05, -17, 0, .6); fx(L.breath({}), br + .12, -9, 0, .3)
 fx(L.whoosh({'dur': .6, 'lo': 90, 'hi': 1500}), g - .1, 0, .4, .2); fx(L.creak({'dur': sn - g}), g, -4, 0, .2)
 fx(crack(), sn, 3, 0, .3); fx(L.impact({'dur': 1.6}), sn, 0, 0, .4); fx(L.boom({}), sn, -1, 0, .4); fx(L.crash({}), sn + .02, -8, -.2, .4); mu(kick(), sn, 1)
