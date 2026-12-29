@@ -53,3 +53,22 @@ Watched by Claude in Chrome on the user's computer (one frame a second, sound me
 - **29 Dec 2026, Every Door Said No: rejected.** "I don't like this concept, the board of NO and opening door concept is illogical, we don't want this. I want aesthetic scenery, the views, minimalistic but still fantastic, should look like a quest." **Lesson:** the Inspector checks how well a film is made, not whether the user likes the idea or the look. Show the look as pictures before a story is built. No word tricks, no rules that need explaining: a stranger must see at once where he goes and why.
 
 - **29 Dec 2026, Me vs Ego:** "Everything is perfect in this." Only change: no glowing heart for the crowd, only in the hero's chest. Keep: abstract places, the giant Ego, the fall into colour, the tune shared by two.
+
+## 29 Dec 2026: what is going viral now (five new films)
+Read from public YouTube pages with `tools/yt_look.py`: about 16 channels and 350 Shorts of this month, plus four still pictures from inside each of 24 hits. The films were not watched and the sound was not heard; failed channels are missing; where the viewers live is not known.
+
+| Topic | Hits | Reading |
+|---|---|---|
+| Comfort makes weak, storms make strong (roots) | 68M (Never Draw Back), then the same title on other channels: 3.6M, 3.2M, 2.0M, 1.0M, 1.0M, 898K, 468K, 304K; "Struggle Builds Strong Roots" 389K | the only topic that worked again and again for different channels; its pictures are sky, hills and seasons, close to our look; many copies already, so our story must be our own |
+| Never saying no | 72M (Quiet Grind Mind), 258K in its first days (Rise to Joy), copies 21K to 42K | one giant hit; a new picture is needed: doormat, bridge, donkey, heart pieces and light pieces are all taken |
+| Saving somebody, being saved | 11M (True Frames), 10M (Lucid), 8.6M and 4.2M (Grit Club) | closest to the end of Me vs Ego |
+| A small thing every day | 9.5M, 3.0M, 1.5M, 639K (Mr. Sticky), 14M "Great Things Always Start Small" | |
+| The phone | 8.5M (Quiet Grind Mind), 5.1M, 3.8M, 3.0M, 1.4M | most put screens on heads in a dark factory |
+| Everyone waits for 2027 | 5.7M, 2.1M | over in days |
+| Ego | 626K, 45K, 44K, 36K, 29K, 1.8K | a small topic: Me vs Ego needs a title that tells a story |
+
+- **Titles that work now are a tiny story with a question in it:** "He Dropped His Umbrella. It Was Never Raining." (4.9M in 2 days), "Nobody Checked If The Door Was Locked" (9.2M in 5 days). Often a short question stands on the first picture ("WHY IS HE BREAKING HIS OWN TOWER?", 6.8M in a day with a channel that has one film).
+- **One hit carries a channel:** SmartMind Studio has one film at 9.2M, the middle one of its 16 is at 23K. So several different proven topics are better than one bet.
+
+**Five films offered to the user (29 Dec 2026), waiting for the yes.** Never offer these again as new.
+1. Double down, roots: *He Protected It From Every Storm.* 2. *Everyone Took One Thread.* 3. *He Lit One Star Every Night.* 4. *He Was First. Then He Looked Back.* 5. *Look Up Before It's Gone.*
