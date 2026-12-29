@@ -1,0 +1,75 @@
+{
+ "loud": [
+  {
+   "name": "the race",
+   "from": 0.24,
+   "to": 1.79
+  },
+  {
+   "name": "the first jump over the child",
+   "from": 6.65,
+   "to": 7.4
+  },
+  {
+   "name": "the second",
+   "from": 7.48,
+   "to": 8.23
+  },
+  {
+   "name": "the third",
+   "from": 8.34,
+   "to": 9.09
+  },
+  {
+   "name": "his steps alone",
+   "from": 12.13,
+   "to": 13.18
+  },
+  {
+   "name": "the wave comes down",
+   "from": 17.24,
+   "to": 17.99
+  },
+  {
+   "name": "the dark closes",
+   "from": 27.43,
+   "to": 27.98
+  },
+  {
+   "name": "the lamp burns",
+   "from": 35.08,
+   "to": 35.83
+  },
+  {
+   "name": "morning",
+   "from": 38.87,
+   "to": 39.92
+  }
+ ],
+ "quiet": [
+  [
+   28.34,
+   29.34
+  ]
+ ],
+ "black": [
+  [
+   27.77,
+   35.29
+  ]
+ ],
+ "moments": [
+  2.85,
+  5.21,
+  6.7,
+  7.53,
+  8.39,
+  12.07,
+  14.82,
+  17.29,
+  23.48,
+  24.48,
+  34.33,
+  35.13
+ ]
+}

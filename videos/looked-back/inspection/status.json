@@ -4,9 +4,19 @@
    "2026-12-29 17:37 UTC",
    "board",
    "storyboard ready"
+  ],
+  [
+   "2026-12-29 17:55 UTC",
+   "approved",
+   "user OK through the parent chat"
+  ],
+  [
+   "2026-12-29 18:13 UTC",
+   "render",
+   "film with sound, before the inspection"
   ]
  ],
- "stage": "board",
- "note": "storyboard ready",
- "time": "2026-12-29 17:37 UTC"
+ "stage": "render",
+ "note": "film with sound, before the inspection",
+ "time": "2026-12-29 18:13 UTC"
 }

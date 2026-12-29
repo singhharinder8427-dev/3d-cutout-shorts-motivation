@@ -1,0 +1,6 @@
+// film seconds of everything that sounds -> out/events.json
+import * as M from './motion.js';import fs from 'fs';const F=M.film,e={dur:M.DUR,steps:[],walk:[]};for(const[k,t]of Object.entries({...M.E,q1:M.QUIET[0][0],q2:M.QUIET[0][1],stop:5.55,land:M.E.rock+.36,l1:M.E.j1+.4,l2:M.E.j2+.4,l3:M.E.j3+.4,rim:23.6,t1:M.E.try1+.31,t2:M.E.try2+.31,t3:M.E.try3+.31,d1:M.E.try1+.62,d2:M.E.try2+.62,d3:M.E.try3+.62,pulse0:32.45,pulse1:33.4,short:33.35,wave:13.7,text2:M.E.text+1.1,slideend:M.E.slide+.6,go2:26.4}))e[k]=F(t);
+// a foot lands each time the step counter passes a whole number (the same numbers as in motion.js)
+const U=t=>t<5.6?M.X(t)/.90+.2:t<11?M.X(t)/.62+.1:t<14?-M.X(t)/.82+.35:M.X(t)/.50+.1;let c0=null;for(let i=1;i<28.3*240;i++){const t=i/240,c=Math.floor(U(t)),j=Math.abs(t-5.6)<.01||Math.abs(t-11)<.01||Math.abs(t-14)<.01,air=t>M.E.rock-.36&&t<M.E.rock+.34;if(c0!==null&&c!==c0&&!j&&!air&&Math.abs(M.V(t))>.35)e.steps.push([F(t),t<5.6?0:t<11?1:t<14?2:3]);c0=c}
+let b0=null;for(let t=37.6;t<44;t+=1/240){const p=M.top(0,t),c=Math.floor(p.X/.5);if(b0!==null&&c!==b0)e.walk.push(F(t));b0=c}
+fs.mkdirSync(import.meta.dirname+'/out',{recursive:true});fs.writeFileSync(import.meta.dirname+'/out/events.json',JSON.stringify(e));console.log(JSON.stringify(e,(k,v)=>typeof v==='number'?+v.toFixed(2):v));
