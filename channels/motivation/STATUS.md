@@ -42,3 +42,5 @@
 **The quest look is approved (29 Dec 2026).** Story draft: `videos/the-fire-went-out/story.md`. **Waiting for the user's OK on the story.** Then: one scene as a moving test, the user's verdict, then the whole film.
 
 **Story approved with "Yes, build the test" (29 Dec 2026). Moving test `videos/test-quest/` is built:** 9.7 s, run, sandstorm, leap, slide, quiet, with sound (290 frames in 25 s). **Waiting for the user's verdict,** then the whole film in this way.
+
+**29 Dec 2026: the user likes the quest test's background and asks for another story first: `videos/me-vs-ego/` (about 50 s).** Story and four pictures are ready, **waiting for the user's OK.** `the-fire-went-out` (story approved, test built) waits behind it.
