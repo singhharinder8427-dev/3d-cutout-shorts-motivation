@@ -59,3 +59,5 @@
 **Lessons:** drawing functions that reset the transparency make a layer blink: fade a close-up as one layer; an arm drawn again on top looks loose, let the figure keep its own arm; every thread needs a start and an end that something holds in every frame.
 
 **29 Dec 2026, verdict on Everyone Took One Thread:** "awesome, mind blowing", the background, "the game like music, every beat drop is perfect", the scene where he is left with no thread; "the video carries the meaning itself". Asked for: a few words when the realization hits (M26). Version 2 sent with four more quiet lines; picture and music otherwise the same. This film is the model for the next ones.
+
+**29 Dec 2026: One Thread, version 3 sent:** last line changed to the user's choice, "Saying no isn't selfish." Offered and not answered: line 4 as "Only one stayed." Waiting for "final".

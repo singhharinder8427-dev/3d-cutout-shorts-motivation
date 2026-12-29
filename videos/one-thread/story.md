@@ -37,4 +37,4 @@ The user picked it: "that is really mind blowing idea. We can show how he is giv
 The thread and the scarf are new for our engine. First a moving test of scenes 2 to 4 (thread pulled out, rows running, the spin), then the rest.
 
 ## Words on the picture (user, 29 Dec 2026)
-He never said no. / Then he needed one. / This one is mine. / Say no. See who stays. / Keep one thread for yourself.
+He never said no. / Then he needed one. / This one is mine. / Say no. See who stays. / Saying no isn't selfish. (the last line chosen by the user, instead of "Keep one thread for yourself.")
