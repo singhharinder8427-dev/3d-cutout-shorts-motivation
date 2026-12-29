@@ -59,3 +59,7 @@
 
 ## Before the whole film
 New for our engine: the light on the faces, a wonder that vanishes behind the mountain in time, the finger. These are tried first as stills in a row, then the scarf pulled by her hand and the whale handed over (`grip.mjs`). The drawings (whale, stars, lights, phone, hat, places) are in `things.js` and will be used by the film as they are.
+
+## State, 29 Dec 2026
+Finished, 50.6 s. One inspection of the finished film: passed, 0 serious, 7 small faults. Six repaired and checked by the maker on frames (his face when he starts to run and in the fade-in, the height of one line, the far people's phones, the bench, one step sound). Left on purpose: about 1.3 s of black after the screen dies, the dark moment of the film.
+Repairs of single scenes: `node part.mjs 590-770` draws only those frames again.

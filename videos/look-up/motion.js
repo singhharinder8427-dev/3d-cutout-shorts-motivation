@@ -54,12 +54,12 @@ export const giveAt=t=>{const u=ss(44.0,44.4,t),g=ss(45.15,45.5,t);return[mix(mi
 const CL=[[0,Z.walk],[29.3,Z.up,.01],[31.95,Z.alone,.3],[34.05,Z.run,.35],[39.55,Z.there,.4],[43.75,Z.show,.3]];
 export function pose(t){const x=X(t),p=act(CL,t);finger(p,fing(t),t);const b=(...a)=>bump(...a,t),B=slope(full(p,x,G(x),facing(t),t));B.glow=glow(t)*(t>25.6&&t<29.8?.85+.15*sin(t*7):1);B.col='hero';B.heart=1;B.sc=1;
  B.gasp=Math.max(b(6.95,7.15,7.5,7.8)*.45,b(29.7,30.0,30.7,30.95)*.8,b(35,35.3,36,36.4)*.35,b(45.9,46.2,46.5,46.8)*.5);B.grin=Math.max(b(1.2,1.4,2.4,2.8)*.5,b(17,17.2,18.6,19)*.8,b(30.85,31.05,32.4,32.75),b(39.6,39.9,41.55,41.9)*.9,ss(46.6,46.95,t));
- B.s=Math.max(b(7.5,7.65,7.9,8.1)*.4,b(24.85,25.1,29.3,29.6)*.6,b(32.6,33.1,34.0,34.4)*.95,b(41.8,42.15,42.7,43.1)*.75);
+ B.s=Math.max(b(7.5,7.65,7.9,8.1)*.4,b(24.85,25.1,29.72,29.9)*.6,b(32.6,33.1,34.0,34.7)*.95,b(34.0,34.4,39.0,39.6)*.62,b(41.8,42.15,42.7,43.1)*.75);
  B.blink=Math.max(...[2.2,5.4,9.1,12.2,15.1,18.2,23.3,33.05,33.25,37.4,40.3,43.2,46.0,49.1].map(q=>1-ss(0,.07,Math.abs(t-q))));return B}
 // ---- the girl
 export const HX2=-.75;const GX=T_([-1,-3.0],[0,-1.70],[2.5,1.36],[3.45,2.06],[7.7,2.06],[8.35,2.10],[8.9,2.42],[10.0,4.40],[10.7,5.12],[14.05,5.12],[14.8,5.55],[15.9,7.75],[16.6,8.85],[17.45,8.85],[18.0,9.27],[19.35,9.27]);
 // she goes: back, and away from the road. k = how small the distance makes her
-export const leave=t=>{const u=cl((t-19.35)/5.2);return{x:9.27-1.0*u-.25*ss(0,.3,u),k:mix(1,.36,1-(1-u)**2.1),d:(t-19.35)*1.0}};
+export const leave=t=>{const u=cl((t-19.35)/5.2);return{x:9.27-1.25*ss(.06,1.05,u),k:mix(1,.36,1-(1-u)**2.1),d:(t-19.35)*1.0}};
 export const project=(x,k,c)=>[540+(x-c.x)*c.z*k,1500-G(x)*c.z*k-(1-k)*205];
 export const sleeve=t=>{const P=grown(t,1);return at(P,[-.075+P.raw[0],.985])};
 const grown=(t,only)=>{const x=HX2,sc=.94,f=fing4(t),j=bump(40.75,40.85,41.3,41.45,t)*sin((t-40.7)*13),see=ss(44.2,44.5,t),tk=ss(45.2,45.5,t),up=ss(45.95,46.45,t),p=set(S0,{hx:.012*j,hy:.742+.003*sin(t*2.2),lean:3-1.5*j-3*up,head:mix(mix(15,-6,see),-26,up)+2*sin(t*1.2)*up,nx:.12,fx:-.12});
@@ -108,7 +108,7 @@ const cr=(t,x,v,sc,hat,q,ly)=>{const[p]=stride(x,v,sc,{run:.6});p[2]=5;p[3]=13+2
 export function crowd(t){const L=[];if(t<5){L.push(cr(t,-2.68+.62*t,.62,.98,'cap',.2,.02),cr(t,.30+1.36*t,1.36,.97,'beanie',.7,.03),cr(t,.98+1.36*t,1.36,1,'bun',1.4,.03))}
  if(t>19.5&&t<25.7){const u=t-20.5;L.push(cr(t,11.15+.60*u,.60,.90,'cap',.3,.08),cr(t,11.68+.60*u,.60,.88,'',1.1,.10))}return L}
 // two far down the road: they stop, let their screens sink and look up too
-export function late(t){if(t<43.6)return[];return[0,1].map(i=>{const F=u=>1.85+.36*i-1.52*ss(43.6-.3,46.3+.25*i,u),x=F(t),v=(F(t+.03)-F(t-.03))/.06,sc=.50,[p]=stride(x,v,sc,{run:.6}),u=ss(46.9+.35*i,47.5+.35*i,t);p[3]=mix(13,-26,u);p[2]=mix(4,-4,u);go(p,'f',.40,1.20,1-u);const P=per(p,x,0,-1,t,sc,{hat:i?'':'cap',blink:blk(t,i+3),scr:1-ss(.5,.9,u),scroll:t*.5+i,gasp:u*.5});P.Yfix=1418+8*i;P.al=1;return P})}
+export function late(t){if(t<43.6)return[];return[0,1].map(i=>{const F=u=>1.85+.36*i-1.52*ss(43.6-.3,46.3+.25*i,u),x=F(t),v=(F(t+.03)-F(t-.03))/.06,sc=.50,[p]=stride(x,v,sc,{run:.6}),u=ss(46.9+.35*i,47.5+.35*i,t);p[3]=mix(13,-26,u);p[2]=mix(4,-4,u);go(p,'f',.40,1.20,1-u);const P=per(p,x,0,-1,t,sc,{hat:i?'':'cap',blink:blk(t,i+3),scr:1,on:1-ss(.35,.7,u),scroll:t*.5+i,gasp:u*.5});P.Yfix=1418+8*i;P.al=1;return P})}
 // ---- footprints: his and hers, side by side, from the hill to the bench; then only his
 export const prints=t=>{const L=[],m=t<34.2?X(t):XB,h=t<19.35?GX(t):9.27;for(let i=-3;i*.62<m-.12;i++)L.push([i*.62,.10+.045*(i%2?1:0),1,.55]);let x=-1.9,i=0;while(x<h-.05){const s=scOf(x);L.push([x,.235+.03*(i%2),s*.9,.62]);x+=.60*s;i++}return L};
 export const trail=t=>{const L=[];for(let u=19.55;u<Math.min(t,24.6);u+=.42){const q=leave(u);L.push([q.x,q.k])}return L};
@@ -118,4 +118,4 @@ export const FLY=[],HELD=[],SOLID=[],ground=x=>G(x),QUIET=[[25.85,26.65]],FASTAR
 // ---- camera: he stands on the same line; the lens opens when the sky does
 const CZ=T_([0,250],[2.4,254],[3.9,330],[7.6,330],[9.2,288],[10.8,315],[13.8,315],[15.2,288],[16.8,316],[19.2,318],[21.5,300],[25.4,302],[29.3,300],[30.3,222],[32,222],[33.4,262],[34.6,286],[38.4,288],[40.2,330],[43,330],[45.6,325],[47.6,266],[52,258]),CO=T_([0,-.35],[3.4,-.33],[8,-.33],[11,-.36],[14,-.36],[16.8,-.50],[19.3,-.50],[21.2,-.34],[25.4,-.33],[29.3,-.33],[30.3,-.42],[32.6,-.55],[34.4,-.42],[36,-.28],[60,-.28]),CA=T_([39,-.40],[40,-.52],[42.6,-.60],[44.1,-1.14],[60,-1.16]);
 export const cam=t=>{const z=CZ(t),k=ss(38.6,40.0,t);return{x:mix(X(t)+CO(t),CA(t),k),y:348/z,z}};
-export const WORDS=[['One moment.',4.25,6.5,330],['She stopped asking.',22.15,24.75,330],['He finally looked up.',30.45,32.9,190],['One moment.',41.65,43.75,330],["They won't ask forever.",47.2,60,225]];
+export const WORDS=[['One moment.',4.25,6.5,330],['She stopped asking.',22.15,24.75,330],['He finally looked up.',30.45,32.9,330],['One moment.',41.65,43.75,330],["They won't ask forever.",47.2,60,225]];
