@@ -1,7 +1,7 @@
 // What this film adds to the locked night: the wonders in the sky, the cold screen, her whale hat, the small whale, three places on the road.
 // Everything is drawn in pixels on canvas g. Nothing here changes kit/.
-import {mix,cl,ss} from '../../kit/flat2d/people.js';import {W,H} from '../../kit/flat2d/night.js';
-const T2=Math.PI*2;
+import {mix,cl,ss} from '../../kit/flat2d/people.js';import {W,H,night} from '../../kit/flat2d/night.js';
+const T2=Math.PI*2,U0=1/230;
 const rnd=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};export {rnd};
 export const WHALE='M480 -10C470 -95 330 -140 180 -135C20 -130 -140 -90 -290 -60C-350 -48 -400 -50 -430 -72C-462 -112 -520 -152 -590 -150C-572 -108 -540 -74 -506 -52C-548 -36 -590 -8 -612 36C-545 34 -472 8 -425 -20C-330 4 -230 64 -60 115C130 172 330 165 430 100C475 70 486 30 480 -10Z';
 const FIN='M150 96C110 150 40 220 -70 262C-60 200 0 130 40 92Z',DORS='M-150 -92C-175 -120 -205 -128 -236 -126C-222 -106 -218 -92 -222 -74Z';
@@ -28,7 +28,7 @@ const behind=(layer,c,near=0)=>{const x=layer.getContext('2d'),[mx,my]=N.homeAt(
 // the light a wonder throws on the snow
 const sheen=(y,a,c='176,200,240')=>glow(W/2,y,760,c,a,'screen');
 // a phone, held in front of a face. (x,y) its middle, s = pixels a metre, dir = where its owner looks. on 0..1. scroll = pictures
-const phone=(x,y,s,dir=1,{on=1,scroll=0,rot=-.16}={})=>{const h=.36*s,w=.20*s;g.save();g.translate(x,y);g.scale(dir,1);g.rotate(rot);g.transform(1,-.22,0,1,0,0);
+const phone=(x,y,s,dir=1,{on=1,scroll=0,rot=-.16,flat=1}={})=>{const h=.36*s,w=.20*s;g.save();g.translate(x,y);g.scale(dir,flat);g.rotate(rot);g.transform(1,-.22,0,1,0,0);
  g.fillStyle='#0b1126';g.beginPath();g.roundRect(-w/2-.012*s,-h/2-.02*s,w+.055*s,h+.04*s,.035*s);g.fill();g.fillStyle='#39435c';g.beginPath();g.roundRect(-w/2,-h/2-.008*s,w+.032*s,h+.016*s,.03*s);g.fill();
  g.beginPath();g.roundRect(-w/2+.008*s,-h/2+.006*s,w-.004*s,h-.012*s,.022*s);g.fillStyle=on>.02?'#cfe0fb':'#05070d';g.fill();g.clip();
  if(on>.02){const ch=.20*s,o=((scroll%1)+1)%1*ch;for(let i=-1;i<3;i++){const yy=-h/2+i*ch-o+.03*s;g.fillStyle=['#8fa6cf','#a7b7d8','#7f93bd'][((i+Math.floor(scroll))%3+3)%3];g.beginPath();g.roundRect(-w/2+.022*s,yy,w-.036*s,ch*.74,.012*s);g.fill();g.fillStyle='#33405e';g.beginPath();g.arc(-.005*s,yy+.058*s,.027*s,0,T2);g.fill();g.beginPath();g.ellipse(-.005*s,yy+.142*s,.048*s,.055*s,0,Math.PI,0);g.fill();heart(-w/2+.042*s,yy+ch*.86,.00095*s,'#4c5f8a')}if(on<1){g.fillStyle=`rgba(5,7,13,${1-on})`;g.fillRect(-w,-h,2*w,2*h)}}g.restore()};
@@ -41,6 +41,9 @@ const planks=(x,y,s,w=3.6)=>{for(let i=0;i<18;i++){const a=x+(i/18-.5)*w*s;g.fil
 // a hill of the same snow, for the end of the road
 const mound=(Y,c0,c1)=>{const q=g.createLinearGradient(0,1180,0,H);q.addColorStop(0,c0);q.addColorStop(1,c1);g.fillStyle=q;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+12;x+=12)g.lineTo(x,Y(x));g.lineTo(W+12,H);g.fill();g.strokeStyle='#dfe7f7';g.globalAlpha=.22;g.lineWidth=5;g.beginPath();for(let x=0;x<=W+12;x+=12)g.lineTo(x,Y(x)+3);g.stroke();g.globalAlpha=1};
 const foot=(x,y,k,a=.5)=>{g.fillStyle=`rgba(13,19,36,${a})`;g.beginPath();g.ellipse(x-4*k,y,15*k,6.5*k,0,0,T2);g.fill();g.beginPath();g.ellipse(x+15*k,y,8*k,5*k,0,0,T2);g.fill();g.strokeStyle=`rgba(200,214,240,${a*.45})`;g.lineWidth=2*k;g.beginPath();g.ellipse(x,y+3*k,22*k,6.5*k,0,.15,2.9);g.stroke()};
-return{whale,fall,river,stars,cv,behind,sheen,phone,heart,tree,bench,bridge,planks,mound,foot,line}}
-// her knitted hat with the tail of a whale on top: she keeps it all her life, so we know her when she is grown. In the units of the hero drawing, at the middle of the head
-export const HAT='<g stroke="#0b1126" stroke-width="4" stroke-linejoin="round"><path d="M-15 -52C-15 -72 -12 -80 -7 -90C-24 -92 -46 -98 -60 -122C-34 -128 -12 -120 0 -104C12 -120 34 -128 60 -122C46 -98 24 -92 7 -90C12 -80 15 -72 15 -52Z" fill="#8296bd"/><path d="M-44 -16C-46 -76 46 -76 44 -16Z" fill="#6379a3"/><rect x="-48" y="-29" width="96" height="17" rx="8" fill="#a3b4d4"/></g>';
+// the whale swims: its picture is cut in upright strips, and the tail goes slowly up and down
+let WC=null,WK=null;const swim=(x,y,k,t,{a=1,rot=0}={})=>{if(a<=0||x-640*k>W+80||x+560*k<-80)return;if(!WC){WC=Object.assign(document.createElement('canvas'),{width:1500,height:760});const q=WC.getContext('2d');things(q,night(q)).whale(790,330,1)}if(!WK)WK=Object.assign(document.createElement('canvas'),{width:1500,height:860});const q=WK.getContext('2d');q.clearRect(0,0,1500,860);for(let sx=0;sx<1500;sx+=4){const u=1-sx/1500;q.drawImage(WC,sx,0,4,760,sx,50+46*u*u*Math.sin(t*1.7-u*2.2)+7*Math.sin(t*1.7+1),4,760)}g.save();g.globalAlpha=a;g.imageSmoothingQuality='high';g.translate(x,y);g.rotate(rot+.018*Math.sin(t*.9));g.drawImage(WK,-790*k,-380*k,1500*k,860*k);g.restore()};
+// wait: an upright index finger, the others folded, the thumb across them. (x,y) = his hand, s = pixels a metre of him, d = the way he looks, k = how far it is out
+const wait=(x,y,s,d,k,near,far='#0b1126',tilt=0)=>{if(k<.5)return;const e=ss(.5,.95,k);g.save();g.translate(x,y);g.scale(d*s*U0,s*U0);g.rotate(tilt);g.lineJoin='round';g.strokeStyle='#0b1126';const R=(a,b,w,h,r)=>{g.beginPath();g.roundRect(a,b,w,h,r);g.lineWidth=5;g.stroke();g.fillStyle=near;g.fill()},L=46*e;R(6,-10-L,13.5,L+20,6.7);R(-23,-12,42,33,12);for(let i=0;i<3;i++)R(-24+i*10.4,-19+[5,2,0][i],10.4,23,5.2);g.save();g.translate(17,9);g.rotate(-1.35);R(-5,-27,10.5,29,5.2);g.restore();g.restore()};
+const ice=(x,y,s)=>{const q=g.createLinearGradient(0,y,0,y+.6*s);q.addColorStop(0,'#1a2540');q.addColorStop(1,'#2b3a5c');g.fillStyle=q;g.beginPath();g.ellipse(x,y+.30*s,1.45*s,.20*s,0,0,T2);g.fill();g.strokeStyle='rgba(200,214,240,.35)';g.lineWidth=.012*s;g.stroke();for(let i=0;i<5;i++)line([[x+(-.9+i*.42)*s,y+(.25+.04*(i%3))*s],[x+(-.72+i*.42)*s,y+(.25+.04*(i%3))*s]],'#aabbdc',.012*s,.35)};
+return{swim,wait,ice,whale,fall,river,stars,cv,behind,sheen,phone,heart,tree,bench,bridge,planks,mound,foot,line}}
