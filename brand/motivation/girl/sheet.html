@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Quiet;src:url(/fonts/montserrat-latin-500-normal.woff2)}body{margin:0;background:#0b0e16}canvas{display:block}</style><canvas id=o width=1080 height=1920></canvas>
+<script type="module">
+import {hero,defs} from '/kit/glow-heart/hero.js';import {faced,full,set,S0,gait,U,reach,neck} from '/kit/flat2d/people.js';import {night,W,H,GP,gy} from '/kit/flat2d/night.js';
+const g=document.getElementById('o').getContext('2d'),N=night(g);await document.fonts.load('500 42px Quiet');
+const paint=async b=>{const im=new Image();im.src='data:image/svg+xml;charset=utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs}${b}</svg>`);await im.decode();g.drawImage(im,0,0)};
+const tail=(P,wind)=>{const n=neck(P),a=[n[0]-P.dir*.075*Math.cos(P.lean),n[1]+.075*Math.sin(P.lean)*0],k=(l,m,y)=>[...Array(m)].map((_,i)=>wind?[a[0]-P.dir*l*i,a[1]-.02*i-y+.028*Math.sin(i*1.5+y*40)]:[a[0]-P.dir*(.02*i),a[1]-l*i-y]);const f=r=>P.dir>0?r:r.map(p=>[2*P.x-p[0],p[1]]);return[f(k(.095,6,0)),f(k(.075,6,.03))]};
+const man=(S,z,p,x,d,sc,o={})=>{const P={...full(p,x,gy(x),d,0),col:'shade',glow:1.15,heart:0,s:0,set:0,blink:0,...o},[X,Y]=S(P.X+(P.x-P.X)*sc,P.Y+(P.y-P.Y)*sc);for(const f of[P.N,P.F]){const[a,b]=S(P.X+(f.x-P.X+.05*d)*sc,P.Y);g.fillStyle='rgba(5,8,16,.42)';g.beginPath();g.ellipse(a,b+3,.21*z*sc,.035*z*sc,0,0,7);g.fill()}if(P.col==='hero'){const h=S(P.x+d*.07,P.y+.36);N.glow(h[0],h[1],1.0*z,'255,177,78',.6,'screen')}return`<g transform="translate(${X} ${Y}) scale(${d*U*z*sc} ${U*z*sc})">${hero(faced(P),P.col==='hero'||P.girl?tail(P,o.wind):null)}</g>`};
+const st=(o={})=>set(S0,{hy:.742,ns:4,ne:14,fs:10,fe:16,...o}),ST=['long','pony','bob'];
+window.draw=async f=>{g.setTransform(1,0,0,1,0,0);const z=430,c={x:0,z},S=N.at(c);
+ if(f<3){N.world(1,c,{hope:0});N.light(540,1200,900,c);N.snow(1,c,.1);const h=ST[f];await paint(man(S,z,st({lean:-2,head:-10,fs:60,fe:40}),-.52,1,.62,{girl:h,grin:1,sway:6})+man(S,z,gait(.1,.5,.62,0,.8),.36,1,.93,{girl:h,wind:1,sway:26,grin:.4}));N.vignette();N.text(String(f+1),1,330,120)}
+ else if(f===3){N.world(1,c,{hope:0});N.light(500,1150,900,c);N.snow(1,c,.1);const p=st({lean:2,head:2}),q=st({lean:0,head:-4});reach(p,'f',.30,.80);reach(q,'f',.30/.93,.80/.93);await paint(man(S,z,p,-.36,1,1,{col:'hero',grin:.6})+man(S,z,q,.36,-1,.93,{girl:'pony',grin:.6,sway:-4}));N.vignette()}
+ else{const c2={x:4,z:400},S2=N.at(c2);N.world(2,c2,{hope:1,near:1});N.light(540,1100,1900,c2,{hope:1,near:1});const p=gait(4,.62,.62,0,.7),q=gait(4.3,.62,.62,0,.7);p[3]=q[3]=-6;await paint(man(S2,400,p,3.72,1,1,{col:'hero',grin:1,wind:1})+man(S2,400,q,4.42,1,.93,{girl:'pony',grin:1,wind:1,sway:24}));N.vignette(.3)}};
+document.title='ready';
+</script>
