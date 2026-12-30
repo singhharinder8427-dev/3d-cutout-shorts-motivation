@@ -72,3 +72,5 @@
 **29 Dec 2026: all four films of batch `four` are built and were sent to the user from the parent chat, waiting for the verdicts:** one-star (49 s), look-up (50.6 s, passed the Inspector at once), looked-back (45.7 s), storm-tree (51 s). Code on the branches `inspector/four/<slug>`; it goes to `main` when the user calls a film finished. One Inspector round each; what was found and left stands in the makers' last messages and `inspection/final.json` on the branches. Seen by the parent: his scarf is drawn differently from film to film (flat tails, a tube, knitted); one look for all would be better.
 
 **30 Dec 2026: looked-back and storm-tree are rejected (see `NOTES.md`), one-star and look-up wait for a verdict.** Everyday stories are offered to the user in the parent chat. Nothing is built before the user has picked a story and seen pictures of its new place.
+
+**30 Dec 2026: `im-fine` storyboard version 2 approved ("Approve, build it"), last line "Ask twice."** Being built in the parent chat. In the other chats, waiting for the user: `dad-bike`, `already-ate`, `look-up` (new story), `one-star` (brief).

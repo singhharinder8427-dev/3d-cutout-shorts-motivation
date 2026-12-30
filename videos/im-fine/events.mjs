@@ -1,0 +1,5 @@
+// film seconds of everything that sounds -> out/events.json
+import * as M from './motion.js';import fs from 'fs';const F=M.film,e={dur:M.DUR,steps:[],fsteps:[],k1:[],k2:[],k3:[],k4:[],days:[16.25,17.65].map(F),jump:[9.75,14.35,49.95].map(F),crunch:M.crunch.map(F)};for(const[k,t]of Object.entries({...M.E,wave:.1,catdown:3.4,eatcat:5.0,cat2:12.0,tip0:28.35,tip1:30.05,frise:39.45,pour1:5.3,bag:45.9,sofa0:50.3,mopen:41.7}))e[k]=F(t);
+const st=(f,run,o,out,lo=0,hi=M.END)=>{let c0=null,s=0,x0=f(lo);for(let i=Math.round(lo*200);i<hi*200;i++){const x=f(i/200),d=Math.abs(x-x0);x0=x;if(d<.1)s+=d;const c=Math.floor(s/run+o);if(c0!==null&&c>c0)out.push(F(i/200));c0=c}};st(M.X,.62,.3,e.steps);st(t=>t<49.94?M.friend(t).X:-.46,.62,.3,e.fsteps,42.4,46.1);
+const S=(a,b)=>M.field(a)&&M.field(b)?[M.field(a).s.length,M.field(b).s.length]:[0,0];for(let t=20.4;t<53.2;t+=.01){const[a,b]=S(t,t+.01);if(b>a)(t<30?e.k1:e.k3).push(F(t));if(b<a)(t<30?e.k2:e.k4).push(F(t))}
+fs.mkdirSync(import.meta.dirname+'/out',{recursive:true});fs.writeFileSync(import.meta.dirname+'/out/events.json',JSON.stringify(e));console.log(JSON.stringify(e,(k,v)=>typeof v==='number'?+v.toFixed(2):v));
