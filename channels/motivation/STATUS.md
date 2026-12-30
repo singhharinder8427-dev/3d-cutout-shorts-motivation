@@ -80,3 +80,5 @@
 **30 Dec 2026: `videos/look-up/` "Look Up Before It's Gone" is FINAL** (50.8 s; the user in its chat: "Film is final"). Second story, from real life: birthday candles, sled, suitcase, her drawing in his scarf, bus stop, hug. The whale version is rejected, never use it. Upload texts: `videos/look-up/publish.md`; the film file is in its own chat. **With the user, waiting for a verdict:** `im-fine` (parent chat), `already-ate` (branch `inspector/four/looked-back`), `dad-bike` (branch `inspector/four/storm-tree`).
 
 **30 Dec 2026: `videos/already-ate/` "Dad Always Said He Already Ate" is FINAL** (50.6 s; the user in its chat: "Dad film is final"), last line "That was never about food." Code in main, picture locked (`qa-lock.json`), upload texts in its `publish.md`; the film file is in its own chat. `looked-back` stays rejected. **Still with the user:** `im-fine` (parent chat), `dad-bike` (branch `inspector/four/storm-tree`).
+
+**30 Dec 2026: the plan and the four content pillars are saved (`PLAN.md`).** Next: the wrecking ball film, storyboard shown, waiting for the user's yes to build. The user wants that experiment itself not saved here.

@@ -1,5 +1,7 @@
 # START HERE
 
+**First of all read `channels/motivation/PLAN.md`: the fixed direction and the content pillars (user, 30 Dec 2026).** No film idea outside it.
+
 **One channel: US motivation Shorts.** Flat 2D films without a voice, about a blue hero with an orange scarf and a glowing heart. The channel is **One Spark Left**.
 Before you plan, write, build, render or answer anything about a film, read these, in this order:
 
