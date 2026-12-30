@@ -24,9 +24,14 @@
    "2026-12-29 18:22 UTC",
    "sound",
    "film ready for the user; one inspection (sent back), all faults repaired and checked by the maker on frames, no second inspection"
+  ],
+  [
+   "2026-12-30 01:04 UTC",
+   "stuck",
+   "REJECTED by the user 30 Dec 2026: no meaning, background same old, wants something relatable"
   ]
  ],
- "stage": "sound",
- "note": "film ready for the user; one inspection (sent back), all faults repaired and checked by the maker on frames, no second inspection",
- "time": "2026-12-29 18:22 UTC"
+ "stage": "stuck",
+ "note": "REJECTED by the user 30 Dec 2026: no meaning, background same old, wants something relatable",
+ "time": "2026-12-30 01:04 UTC"
 }
