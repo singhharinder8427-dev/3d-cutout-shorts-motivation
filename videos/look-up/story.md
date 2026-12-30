@@ -1,9 +1,9 @@
 # Look Up Before It's Gone
 
-**Second story, 30 Dec 2026, waiting for the user.** The first film (a whale of light, a toy whale, magic in the sky) was **REJECTED** by the user: "This whale concept and the fish concept is just a crap. It doesn't make any sense. Make it sensible, logical, and relatable. Don't throw randomly and make fantasy worlds which have no relation with our videos ... don't repeat this thing again." It stays in the history of this branch (commit `ea50d68`); do not upload or repeat it.
+**Second story, approved by the user on 30 Dec 2026 ("Build the new story").** The first film (a whale of light, a toy whale, magic in the sky) was **REJECTED** by the user: "This whale concept and the fish concept is just a crap. It doesn't make any sense. Make it sensible, logical, and relatable. Don't throw randomly and make fantasy worlds which have no relation with our videos ... don't repeat this thing again." It stays in the history of this branch (commit `ea50d68`); do not upload or repeat it.
 **Rule from it:** nothing magic and nothing random. Every thing and every scene comes from real life and is in the story for a reason that a stranger can name in one second.
 
-About 50 s, no voice. Pictures: `board/board1.jpg`, `board/board2.jpg`. **Nothing of this version is built yet.**
+About 50 s, no voice. Pictures: `board/board1.jpg`, `board/board2.jpg`.
 
 **In one sentence:** he misses the small moments of a girl who grows up beside him, because he looks at his phone; when he looks up at last, she is leaving.
 **Meaning:** the people who want to show you something will not ask forever.
@@ -26,6 +26,8 @@ About 50 s, no voice. Pictures: `board/board1.jpg`, `board/board2.jpg`. **Nothin
 **Seen clearly twice:** the finger (his 2, 3, 5; hers 9), the pull at the scarf (1, 9), the drawing.
 
 **Words:** One moment. (2) / She stopped asking. (5) / He finally looked up. (7) / One moment. (9, hers) / They won't ask forever. (10, chosen by the user)
+
+**As built, a little different from the table:** he turns round to look and so sees the smoke and the still sled; her packed suitcase stands at a sign with a bus, she takes it on the way; she walks back along the road to the bus stop; at the stop he steps round her and stands in front of her with the drawing.
 
 ## Things that are touched
 | Thing | Known by | Whose hand | What becomes of it |
