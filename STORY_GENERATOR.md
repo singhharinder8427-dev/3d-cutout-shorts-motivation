@@ -1,12 +1,21 @@
 # Story generator: films without a voice
 
+**0. The brief, before any shot** (the user, 30 Dec 2026: "First, before writing the shots, you need to write why we are making this particular video, what is special in it, how will people relate with it, and what are the captions that we are going to use in it. Is it relatable or not?"). One page, `videos/<slug>/brief.md`:
+1. **Why** we make it: who needs to see it, and what should they do or feel afterwards?
+2. **What is special:** the one picture or idea nobody has seen, in this channel or elsewhere (`tools/yt_look.py`). It may not be the special thing of an earlier film.
+3. **How people relate:** three moments from their own week that are in the film.
+4. **The place:** where does this really happen? The things that make it lived in. A new place for every film.
+5. **The captions,** all of them, with options for the last one.
+6. **Relatable, yes or no?** Have I lived this? Do I know it in the first three seconds? Whom would I send it to? Does it work without explaining? One no: another idea. Write the weak point too.
+The user approves the brief; only then come shots, pictures, film.
+
 **1. The idea.** Sources: our own list, the user, or the topics that work in the niche (`channels/motivation/NOTES.md`). A topic may be taken; title, scenes, order, objects and ending are our own (M3). Run `bash tools/made.sh` first: never offer an idea twice.
 Keep an idea only if every answer is yes:
 - Can one sentence say it, and does a person in the US feel it at once?
 - Is the problem a **thing** he can touch, fight and break?
 - Is there a moment when it goes completely wrong?
 - Does the ending show something about him, not only a win?
-Score 1 to 5: felt at once, eye-catching first second, the big hit, the dark moment, the ending. Offer five, best first.
+Score 1 to 5: felt at once, eye-catching first second, the big hit, the turning point, the ending. Offer five, best first.
 
 **2. The story** (35 to 45 s, `story.md`: time, picture, sound)
 
@@ -16,7 +25,7 @@ Score 1 to 5: felt at once, eye-catching first second, the big hit, the dark mom
 | 1 to 6 | first obstacle, first big break, the music drops |
 | 6 to 24 | a new obstacle every 3 to 5 s, each a different kind of fight (force, temptation, people, comfort) |
 | about 24 | everything goes wrong |
-| 1 to 2 s | black and real silence, then the smallest possible beginning |
+| the turn | the film's own turning point, invented for this story. **Not the black with the glowing heart:** that belongs to Keep It Lit (user, 30 Dec 2026, M29) |
 | 28 to 34 | he comes back stronger, the world wakes up with him, the last and biggest break |
 | last 5 s | a quiet picture that gives it meaning, three to five words |
 

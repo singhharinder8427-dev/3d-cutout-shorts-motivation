@@ -7,9 +7,10 @@ You were opened by the parent chat. The user talks to the parent, not to you. Yo
 Work only in `videos/<slug>/`, push only to your own branch, no pull request.
 
 ## 2. Script and storyboard, then stop
+0. `brief.md` by `STORY_GENERATOR.md`, 0. Without a brief the user has approved, write no shots.
 1. `story.md` in the form of `videos/one-thread/story.md`: one sentence, the meaning, the world, the table (time, line, scene, he, sound), what he wins with (M15), what is seen twice, the things that are touched. 40 to 50 s. The first second must make people stop. One big payoff. A stranger understands every scene without words. `title.txt` (a tiny story, like the working title), `channel.txt`.
 2. **Words on the picture** (M26): four lines at the turning points, and for the **last line five options** with your pick first. The last line speaks about the viewer's own life, deep and simple, not about a thing in the film.
-3. The storyboard: ten pictures drawn with our own figures and the locked world, in `videos/<slug>/board/make.mjs` (start from `brand/motivation/thread/make.mjs`), two sheets `board1.jpg` and `board2.jpg` with time and line under each picture. Look at them full size and repair until every scene is clear at a glance: hands on what they hold, nothing floating, nobody covering him, the far goal visible.
+3. The storyboard: ten pictures drawn with our own figures and the locked world, in `videos/<slug>/board/make.mjs` (the way of `brand/motivation/thread/make.mjs`, but the real place of this story, new and lived in, not that night again), two sheets `board1.jpg` and `board2.jpg` with time and line under each picture. Look at them full size and repair until every scene is clear at a glance: hands on what they hold, nothing floating, nobody covering him, the far goal visible.
 4. `engine.py stage videos/<slug> board "storyboard ready"`, commit, push, send the two sheets with `SendUserFile`, then `send_message` to the parent: the branch, the story in five lines, the words, the five last lines. **Then end your turn and wait.** Do not build before the parent writes that the user approved.
 
 ## 3. The film, after the OK
