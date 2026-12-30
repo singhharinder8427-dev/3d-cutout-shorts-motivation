@@ -1,0 +1,106 @@
+{
+ "gate": "final",
+ "round": 1,
+ "passed": true,
+ "time": "2026-12-29 18:17 UTC",
+ "subject": "out/final.mp4",
+ "subject_sha": "cf890bc36736c721e244bbbffcd13cc21edee8f580d2ede8a303b157582d4040",
+ "sources": "cfe9a3e58823ab4ebc3c1080779d8bb3c025af47337b50452b9e19df0e79cc89",
+ "items": {
+  "F1": [
+   "pass",
+   "Report belongs to this file, no FAIL. All 17 sheets opened. LOOK 25.53 = the screen dying and the light going out over about 4 frames, meant. LOOK 29.03-29.4 = the fade from the phone glass to black, meant. LOOK loop 28 = morning against night, but the whale stands in the same place, so the cut back is gentle."
+  ],
+  "F2": [
+   "pass",
+   "No pop, flicker or shake in the strips around 1.7-3.7, 7, 10.7, 16-22, 29.5-36 and 40-48.3 s; tremble 0.16 px. Only slip: the two far phones melt away at 47.6-47.8 (small)."
+  ],
+  "F3": [
+   "pass",
+   "By numbers only, I cannot hear: all seven named sounds are +2.3 to +5.2 dB over the film as a phone plays them; the sky opening starts at 29.9 with the picture."
+  ],
+  "F4": [
+   "pass",
+   "25.85-26.65 measures -81 dB on a black picture; sound rises again from 26.75 as the phone glass appears at 26.9."
+  ],
+  "F5": [
+   "pass",
+   "By numbers only: a step sound is placed at each of his contacts (40) and hers, phone landings 31.17 and 45.19 sit on the landing frames 31.2 and 45.2. In the mix the steps do not stand out measurably from the music. His backward step at about 45.1-45.4 has none (small)."
+  ],
+  "F6": [
+   "pass",
+   "47.2-50.6: both look up under the whale, her hand holding the toy, the dead phone at their feet, soft sunrise. The line is readable for about 3 s and speaks to the viewer."
+  ],
+  "F7": [
+   "pass",
+   "1080x1920, 30 fps, 50.6 s, 28 MB."
+  ],
+  "F8": [
+   "pass",
+   "Title, short description, 5 hashtags, the question 'Who would you put your phone down for today?', and 'music and sound are our own' are all there."
+  ],
+  "P1": [
+   "pass",
+   "qa.mjs run by me: QA PASSED. SOLID is empty, checked by eye: he passes in front of trees 1.5 and 38.4, bench 15.5 and 36, along the bridge 9.7 and 37, and behind the girl 43.1-43.5. Nothing solid is crossed."
+  ],
+  "P2": [
+   "pass",
+   "Nothing is smashed in this film. Contacts are real: she grips the scarf at 3.5 and 10.8 and it goes tight, hangs the toy on it at 18.5, takes the stick from his hand at 45.5; both phones fall and stay on the snow."
+  ],
+  "P3": [
+   "pass",
+   "Named at sight: whale, toy whale on a stick, phone with a feed, tree, rope bridge over a pond, park bench, shooting stars, northern lights, little house on the peak, sunrise."
+  ],
+  "P4": [
+   "pass",
+   "Planted feet, prints left in the snow, stops with a settling step at 3.2, 10.6 and 16.7; the run 34.5-39.3 crosses bench, bridge and tree, so the speed fits the ground."
+  ],
+  "P6": [
+   "pass",
+   "The locked night world: slate and blue-grey, he is the brightest, only scarf and heart warm, girl with plum ponytail and pink scarf, crowd dark. Northern lights are muted. It turns grey when she leaves (21-25) and warm only at the end."
+  ]
+ },
+ "faults": [
+  {
+   "id": "P10",
+   "at": 34.4,
+   "what": "From 34.3 to 35.0 his sad face switches to a small contented smile as he starts to run after her, then to a worried mouth from 35.1. The smile weakens the moment he understands she is gone. It should go from sad straight to worried.",
+   "weight": "small"
+  },
+  {
+   "id": "P10",
+   "at": 29.6,
+   "what": "In the fade-in 29.5-29.7 he smiles at the dead phone, although the glass just showed him worried, then amazed. Very dark, about 0.25 s.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 47.7,
+   "what": "The two far people do not lower or drop their phones: these go dark and melt away at 47.6-47.8.",
+   "weight": "small"
+  },
+  {
+   "id": "P9",
+   "at": 20.7,
+   "what": "She walks away into the distance but is drawn in front of the right end of the bench (20.0-21.2) while already smaller than it; she should pass behind it.",
+   "weight": "small"
+  },
+  {
+   "id": "F5",
+   "at": 45.2,
+   "what": "His backward step at 45.1-45.4 has no step sound (events list has none between 43.8 and 46.8).",
+   "weight": "small"
+  },
+  {
+   "at": 30.5,
+   "what": "'He finally looked up.' (30.5-32.9) stands highest of all lines, about 170 px from the top: on some phones it may sit under the Shorts icons or the clock. It also says what we see anyway (M26).",
+   "weight": "small"
+  },
+  {
+   "at": 25.6,
+   "what": "The black stretch is long: 25.6 to 26.9 fully black, then black again 29.05-29.45. It works as the turn, but it is the likeliest place to swipe.",
+   "weight": "small"
+  }
+ ],
+ "summary": "No serious fault: the story is clear without words, the turn at 25.5-30 and the reversal at 41.5 land, and the last picture is strong. Five small slips, the smile at 34.4 s is the one most worth repairing."
+}

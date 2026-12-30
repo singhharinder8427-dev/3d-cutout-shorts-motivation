@@ -9,9 +9,19 @@
    "2026-12-29 18:12 UTC",
    "sound",
    "film built, picture and sound; inspection next"
+  ],
+  [
+   "2026-12-30 01:27 UTC",
+   "board",
+   "whale film rejected by the user 30 Dec; new story from real life, storyboard waiting for the OK"
+  ],
+  [
+   "2026-12-30 01:49 UTC",
+   "sound",
+   "second story built; inspection next"
   ]
  ],
  "stage": "sound",
- "note": "film built, picture and sound; inspection next",
- "time": "2026-12-29 18:12 UTC"
+ "note": "second story built; inspection next",
+ "time": "2026-12-30 01:49 UTC"
 }

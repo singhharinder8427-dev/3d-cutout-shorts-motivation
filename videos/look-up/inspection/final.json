@@ -1,106 +1,96 @@
 {
  "gate": "final",
- "round": 1,
+ "round": 2,
  "passed": true,
- "time": "2026-12-29 18:17 UTC",
+ "time": "2026-12-30 02:00 UTC",
  "subject": "out/final.mp4",
- "subject_sha": "cf890bc36736c721e244bbbffcd13cc21edee8f580d2ede8a303b157582d4040",
- "sources": "cfe9a3e58823ab4ebc3c1080779d8bb3c025af47337b50452b9e19df0e79cc89",
+ "subject_sha": "2f4b8cc3ca6f99929bd963d2a9ec4c046756a571c45f9678cbefe6e6a20090fd",
+ "sources": "45bd59afb270d34f0cebc08b479ee284b7910f9d3fc1e93df96c099ef2806063",
  "items": {
   "F1": [
    "pass",
-   "Report belongs to this file, no FAIL. All 17 sheets opened. LOOK 25.53 = the screen dying and the light going out over about 4 frames, meant. LOOK 29.03-29.4 = the fade from the phone glass to black, meant. LOOK loop 28 = morning against night, but the whale stands in the same place, so the cut back is gentle."
+   "0 FAIL on this exact file (2f4b8cc3); all 16 sheets opened. LOOKs: 24.33 screen dies (wanted), 27.67-28.0 out of black (wanted), 31.27-31.83 the paper unfolds in about 0.4 s (wanted), last against first frame differs because it ends on the hug."
   ],
   "F2": [
    "pass",
-   "No pop, flicker or shake in the strips around 1.7-3.7, 7, 10.7, 16-22, 29.5-36 and 40-48.3 s; tremble 0.16 px. Only slip: the two far phones melt away at 47.6-47.8 (small)."
+   "Sheets, single frames and numbers: trembling 0.13 px, nothing for one frame only. The sun comes up in under a second (46.3-47.2), quick but not a pop."
   ],
   "F3": [
    "pass",
-   "By numbers only, I cannot hear: all seven named sounds are +2.3 to +5.2 dB over the film as a phone plays them; the sky opening starts at 29.9 with the picture."
+   "By numbers only, I cannot hear: pull +2.5, ride +3.8, drawing opens +5.2, hill +3.8, together +5.8, hug +3.7 dB against the whole film."
   ],
   "F4": [
    "pass",
-   "25.85-26.65 measures -81 dB on a black picture; sound rises again from 26.75 as the phone glass appears at 26.9."
+   "By numbers: 24.65-25.4 at -79 dB with a black picture; the glass and the sound return at 25.45."
   ],
   "F5": [
-   "pass",
-   "By numbers only: a step sound is placed at each of his contacts (40) and hers, phone landings 31.17 and 45.19 sit on the landing frames 31.2 and 45.2. In the mix the steps do not stand out measurably from the music. His backward step at about 45.1-45.4 has none (small)."
+   "fail",
+   "By numbers and event times: pull, phone landing and drawing sit on their moments, but four of her footstep sounds (12.15, 12.51, 12.73, 13.10) fall while she sits on the sled."
   ],
   "F6": [
    "pass",
-   "47.2-50.6: both look up under the whale, her hand holding the toy, the dead phone at their feet, soft sunrise. The line is readable for about 3 s and speaks to the viewer."
+   "47.2-50.8: a full round sun stands behind the mountain with the little house in its middle, clearly a sunrise. Hug, drawing, quiet line readable for 3.4 s. Horn is gone."
   ],
   "F7": [
    "pass",
-   "1080x1920, 30 fps, 50.6 s, 28 MB."
+   "1080x1920, 30 fps, h264, 26 MB."
   ],
   "F8": [
    "pass",
-   "Title, short description, 5 hashtags, the question 'Who would you put your phone down for today?', and 'music and sound are our own' are all there."
+   "Title, short description, 5 hashtags, a question for the comments, own music and sound are there."
   ],
   "P1": [
    "pass",
-   "qa.mjs run by me: QA PASSED. SOLID is empty, checked by eye: he passes in front of trees 1.5 and 38.4, bench 15.5 and 36, along the bridge 9.7 and 37, and behind the girl 43.1-43.5. Nothing solid is crossed."
+   "qa.mjs run again: QA PASSED. SOLID is empty; by eye the bench and sled stand behind his path."
   ],
   "P2": [
    "pass",
-   "Nothing is smashed in this film. Contacts are real: she grips the scarf at 3.5 and 10.8 and it goes tight, hangs the toy on it at 18.5, takes the stick from his hand at 45.5; both phones fall and stay on the snow."
+   "9.8-10.2 and 36.3-36.6: the sled now lies on the far side of the path and he passes in front of it. Nothing is walked through."
   ],
   "P3": [
    "pass",
-   "Named at sight: whale, toy whale on a stick, phone with a feed, tree, rope bridge over a pond, park bench, shooting stars, northern lights, little house on the peak, sunrise."
+   "Named at once: cake, bench, phone, sled, suitcase, one bus stop sign, bus (from 38.9 door, windscreen, mirror, headlight; wheel from 39.3, lit window with passenger later), drawing, sun."
   ],
   "P4": [
-   "pass",
-   "Planted feet, prints left in the snow, stops with a settling step at 3.2, 10.6 and 16.7; the run 34.5-39.3 crosses bench, bridge and tree, so the speed fits the ground."
+   "fail",
+   "Steps and planted feet are right, QA finds no slide. But the sled hangs a little above the hill top from 9.0 to 11.9, see fault."
   ],
   "P6": [
    "pass",
-   "The locked night world: slate and blue-grey, he is the brightest, only scarf and heart warm, girl with plum ponytail and pink scarf, crowd dark. Northern lights are muted. It turns grey when she leaves (21-25) and warm only at the end."
+   "Locked night, snow, small warm window; he is brightest, crowd dark grey, she has ponytail and pink scarf; only his heart glows; morning colours only at the end; quiet thin text."
   ]
  },
  "faults": [
   {
-   "id": "P10",
-   "at": 34.4,
-   "what": "From 34.3 to 35.0 his sad face switches to a small contented smile as he starts to run after her, then to a worried mouth from 35.1. The smile weakens the moment he understands she is gone. It should go from sad straight to worried.",
-   "weight": "small"
-  },
-  {
-   "id": "P10",
-   "at": 29.6,
-   "what": "In the fade-in 29.5-29.7 he smiles at the dead phone, although the glass just showed him worried, then amazed. Very dark, about 0.25 s.",
-   "weight": "small"
-  },
-  {
-   "id": "F2",
-   "at": 47.7,
-   "what": "The two far people do not lower or drop their phones: these go dark and melt away at 47.6-47.8.",
-   "weight": "small"
-  },
-  {
-   "id": "P9",
-   "at": 20.7,
-   "what": "She walks away into the distance but is drawn in front of the right end of the bench (20.0-21.2) while already smaller than it; she should pass behind it.",
+   "id": "P4",
+   "at": 9.5,
+   "what": "New, from the repair: the sled was moved behind the path, and on the hill top (9.0-11.9) it now hangs a hand's width above the snow, with its shadow on the dark hill far behind. Clearest at 9.5 and at 11.5 when she sits on it. Let it down so the runners touch the crest.",
    "weight": "small"
   },
   {
    "id": "F5",
-   "at": 45.2,
-   "what": "His backward step at 45.1-45.4 has no step sound (events list has none between 43.8 and 46.8).",
+   "at": 12.15,
+   "what": "Four footstep sounds of hers play while she sits on the sled and rides (12.15-13.10), because her steps are counted from her movement. Leave them out between 11.2 and 13.5.",
    "weight": "small"
   },
   {
-   "at": 30.5,
-   "what": "'He finally looked up.' (30.5-32.9) stands highest of all lines, about 170 px from the top: on some phones it may sit under the Shorts icons or the clock. It also says what we see anyway (M26).",
+   "id": "F6",
+   "at": 46.5,
+   "what": "For about half a second (46.3-46.8), while it rises, the sun is still a thin crescent beside their heads before it becomes round. A softer fade-in would hide it.",
    "weight": "small"
   },
   {
-   "at": 25.6,
-   "what": "The black stretch is long: 25.6 to 26.9 fully black, then black again 29.05-29.45. It works as the turn, but it is the likeliest place to swipe.",
+   "id": "P4",
+   "at": 29.3,
+   "what": "Turning round (5.7, 14.0, 19.15, 29.3, 43.0) still makes the body paper-thin for a few frames. Unchanged.",
+   "weight": "small"
+  },
+  {
+   "id": "also",
+   "at": 21.0,
+   "what": "50.8 s is still longer than the 37 to 43 s of the big films of this kind; 19.5 to 24 is the slowest part. Unchanged.",
    "weight": "small"
   }
  ],
- "summary": "No serious fault: the story is clear without words, the turn at 25.5-30 and the reversal at 41.5 land, and the last picture is strong. Five small slips, the smile at 34.4 s is the one most worth repairing."
+ "summary": "All three serious faults of round 1 are gone: a real sunrise in the last picture, one bus stop with the suitcase already in her hand, and a bus one knows at once. The story is sensible and relatable from start to end; only small faults are left, two of them new (the sled hangs a little above the hill top, footstep sounds while she rides)."
 }
