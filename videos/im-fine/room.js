@@ -24,9 +24,7 @@ function back(t,c,{day=0,rain=1,door=0}={}){M(c);const wl=day?'#59627f':'#313a59
  // pictures, a shelf with books and plants
  for(const[x,y,w,h,f]of[[.72,1.95,.34,.42,'#7f8fb8'],[1.10,2.12,.26,.26,'#b9836b'],[.76,1.58,.26,.28,'#8fae9c']]){box(x,y,w,h,'#d8cdbd',.01);box(x+.04,y+.04,w-.08,h-.08,f,.005,.006);circ(x+w*.4,y+h*.42,.045,'#2a3150',0);circ(x+w*.62,y+h*.38,.038,'#2a3150',0)}
  // coats by the door
- ln([[-2.95,1.86],[-2.35,1.86]],'#6b5a55',.05);poly([[-2.86,1.84],[-2.62,1.84],[-2.56,1.05],[-2.94,1.05]],'#4d6a72');poly([[-2.56,1.84],[-2.38,1.84],[-2.34,1.25],[-2.6,1.25]],'#8a6a3f');
- // the front door and the stairs behind it
- box(-4.2,0,.98,2.22,'#4a4048',0);if(door>0){box(-4.12,0,.82,2.12,'#c79a5e',0);glow(-3.7,1.3,1.2,'255,205,130',.5)}else{box(-4.12,0,.82,2.12,'#7a5148',.02);box(-4.02,1.15,.62,.8,'#6b463f',.02);box(-4.02,.2,.62,.8,'#6b463f',.02);circ(-3.40,1.02,.045,'#e2b566')}
+ ln([[-3.95,1.86],[-3.25,1.86]],'#6b5a55',.05);poly([[-3.86,1.84],[-3.62,1.84],[-3.56,1.05],[-3.94,1.05]],'#4d6a72');poly([[-3.52,1.84],[-3.34,1.84],[-3.30,1.25],[-3.56,1.25]],'#8a6a3f');
  // kitchen: cupboards, tiles, mirror, counter
  g.fillStyle=day?'#7f93a6':'#3f5468';for(let i=0;i<9;i++)for(let j=0;j<4;j++){box(1.45+i*.165,.97+j*.165,.155,.155,(i+j)%2?(day?'#8fa3b3':'#4a6076'):(day?'#8499ab':'#435870'),.01,0)}
  box(2.05,1.86,.95,.72,'#5c5470',.02);ln([[2.525,1.86],[2.525,2.58]],INK,.014);circ(2.47,1.98,.02,'#d9c089',0);circ(2.58,1.98,.02,'#d9c089',0);box(1.50,1.42,.44,.66,'#d8cdbd',.22);box(1.54,1.46,.36,.58,'#8fb0c8',.18,.008);ln([[1.62,1.62],[1.78,1.86]],'rgba(255,255,255,.4)',.02);
@@ -38,7 +36,9 @@ function back(t,c,{day=0,rain=1,door=0}={}){M(c);const wl=day?'#59627f':'#313a59
  box(-4.2,-.02,8.4,.05,'#6a4f48',0,0);for(let x=-4.2;x<4.2;x+=.42)ln([[x,-.018],[x,.025]],'rgba(13,17,32,.5)',.008);ln([[-4.2,.10],[4.2,.10]],'rgba(13,17,32,.35)',.012);
  // lamp over the kitchen
  ln([[2.25,CEIL],[2.25,CEIL-.18]],INK,.016)}
-// ---- what can float
+// the wall to the stairs, cut, with the door in it: open 0 = shut, 1 = open into the stairs
+function door(c,open=0){M(c);box(-4.40,2.14,.20,CEIL-2.14,'#4d5468',0,0);box(-4.42,2.10,.24,.06,'#8a6a55',.01);if(open){poly([[-4.36,0],[-4.36,2.10],[-5.02,2.22],[-5.02,-.10]],'#7a5148');poly([[-4.46,.25],[-4.46,1.0],[-4.90,1.03],[-4.90,.18]],'#6b463f',.012);poly([[-4.46,1.18],[-4.46,1.92],[-4.90,2.0],[-4.90,1.21]],'#6b463f',.012);circ(-4.94,1.02,.035,'#e2b566')}else{box(-4.36,0,.12,2.10,'#7a5148',.01);circ(-4.20,1.02,.035,'#e2b566');circ(-4.40,1.02,.035,'#e2b566')}}
+// ---- what can stand about
 function sofa(x,y,a){put(x,y,a,()=>{for(const q of[-.82,.72])box(q,-.02,.1,.12,'#3a2b2f',.01);box(-.92,.32,1.84,.62,'#8a4f55',.12);box(-.98,.08,1.96,.30,'#7c454c',.06);box(-.78,.34,.77,.17,'#a2626a',.06);box(.01,.34,.77,.17,'#a2626a',.06);box(-1.06,.08,.26,.60,'#94575e',.11);box(.80,.08,.26,.60,'#94575e',.11);put(-.55,.52,.25,()=>box(-.16,0,.34,.30,'#d9a85b',.06))})}
 function lamp(x,y,a,on=1){put(x,y,a,()=>{box(-.16,0,.32,.04,'#3a3448',.02);ln([[0,.03],[0,1.42]],'#3a3448',.03);if(on)glow(0,1.5,1.9,'255,190,105',.62);poly([[-.2,1.38],[.2,1.38],[.12,1.72],[-.12,1.72]],on?'#ffd596':'#8f7f78')})}
 function plant(x,y,a,s=1){put(x,y,a,()=>{for(const[q,l]of[[-.8,.38],[-.4,.5],[0,.55],[.4,.5],[.85,.36]]){g.save();g.translate(0,.2*s);g.rotate(-q*.8);g.beginPath();g.ellipse(0,l*s*.55,.055*s,l*s*.5,0,0,T2);g.fillStyle='#5f9a7a';g.fill();g.lineWidth=.012;g.strokeStyle=INK;g.stroke();g.restore()}poly([[-.13*s,.24*s],[.13*s,.24*s],[.09*s,0],[-.09*s,0]],'#c07a56')})}
@@ -57,4 +57,4 @@ const ring=(x,y,r,a)=>{g.strokeStyle=`rgba(225,248,255,${a})`;g.lineWidth=.016;g
 function msg(c,x,y,s,who,a=1,size=40){if(a<=0)return;I();const[X,Y]=at(c)(x,y);g.save();g.globalAlpha=a;g.font=`500 ${size}px Quiet`;const w=g.measureText(s).width+size*1.1,h=size*1.75;g.fillStyle=who?'#5b93f0':'#e9edf5';g.beginPath();g.roundRect(who?X-w:X,Y-h,w,h,who?[h/2,h/2,8,h/2]:[h/2,h/2,h/2,8]);g.shadowColor='rgba(5,8,18,.45)';g.shadowBlur=18;g.fill();g.shadowBlur=0;g.fillStyle=who?'#fff':'#1c2338';g.textAlign='center';g.fillText(s,(who?X-w/2:X+w/2),Y-h/2+size*.35);g.restore()}
 function name(c,x,y,s,a=1){I();const[X,Y]=at(c)(x,y);g.globalAlpha=a*.75;g.font='500 28px Quiet';g.textAlign='left';g.fillStyle='#dfe6f5';g.fillText(s,X,Y);g.globalAlpha=1}
 const vign=(a=.5)=>{I();const q=g.createRadialGradient(W/2,H*.48,H*.32,W/2,H*.48,H*.66);q.addColorStop(0,'rgba(5,7,16,0)');q.addColorStop(1,`rgba(5,7,16,${a})`);g.fillStyle=q;g.fillRect(0,0,W,H)};
-return{at,M,I,house,back,sofa,lamp,plant,shelf,cat,pot,slipper,mug,plate,book,fish,duck,pizza,pan,laptop,water,ring,bubbles,msg,name,glow,box,poly,circ,ln,put,fl,vign}}
+return{at,M,I,house,back,door,sofa,lamp,plant,shelf,cat,pot,slipper,mug,plate,book,fish,duck,pizza,pan,laptop,water,ring,bubbles,msg,name,glow,box,poly,circ,ln,put,fl,vign}}

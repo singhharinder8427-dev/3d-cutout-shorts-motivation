@@ -1,32 +1,24 @@
 # He Said "I'm Fine" Again
 
-**Shots and storyboard, 30 Dec 2026, waiting for the user.** About 52 s, no voice. Why we make it, what is special, how people relate: `brief.md` (the user chose this idea: "I'm Fine"). Pictures: `board/board1.jpg`, `board2.jpg`.
+**Shots and storyboard, version 2, 30 Dec 2026, waiting for the user.** About 53 s, no voice. `brief.md` first. Pictures: `board/board1.jpg`, `board2.jpg` (drawing: `room.js`, `mess.js`).
 
-**In one sentence:** with every "I'm fine" the water in his apartment rises, until a friend comes who does not ask.
-**The rule, seen without words:** he presses send, one drop falls from the phone, a ring runs over the water, the water rises. The same three beats each time, so that everybody understands it by the second time.
-**The place:** his small apartment in the evening, cut open like a doll's house, neighbours above and below who notice nothing. Window with rain and city, sofa, lamp, plants, pictures, fridge with notes, dishes, mirror, coats at the door. Everything that is loose begins to float.
-**The cat** is the friend of the viewer: it sees what he does not want to see, finds a cooking pot, and rides in it through the whole film.
+**In one sentence:** everybody hears "I'm fine", one friend comes and sees the room.
+**The rule:** with every "I'm fine" time passes and the room gets a little worse. Nothing else changes: he always smiles on the phone.
+**The turning point:** a friend who does not leave, and a door that opens.
 
-| # | Time | What we see | Why this shot | Words on the picture | Sound |
+| # | Time | What we see | Why this shot | Words | Sound |
 |---|---|---|---|---|---|
-| 1 | 0 to 4 | He sits on the sofa with his phone, the floor is under water, a slipper swims by. The cat stares at the water, then at him. He answers Mom without looking. Drop, ring, the water rises a hand's width | we know at once that something is wrong and that he pretends it is not | Mom: *You eating?* He: *I'm fine, Mom.* | a cosy, slow beat; the drop is a clear note |
-| 2 | 4 to 10 | Dinner, water up to the thighs. He opens the fridge, a fish swims out, he closes it again politely. The cat climbs into a pot. Boss, answer, drop | funny; we get used to it, as he does | Boss: *All good?* He: *All good.* | the beat again, a little duller; bubbles for hi-hats |
-| 3 | 10 to 16 | Video call. He holds the phone high: his friends see a tidy wall and a big smile. Below it the sofa floats and the lamp leans | the heart of the film: what they see, and what is true | Friends: *You coming?* He: *Next time.* | the party on the phone is bright, the room is under water |
-| 4 | 16 to 21 | The call is over, the smile falls. At the mirror he brushes his teeth, water up to his chest, and practises the smile again | the first time we see his real face | none | nearly only the brush, and the music from far away |
-| 5 | 21 to 27 | On his toes, chin at the water, one arm with the phone in the air. He smiles, answers, the drop falls, the water closes over the smile | it stops being funny | Mom: *You sure?* He: *I'm fine.* | the last note is swallowed |
-| 6 | 27 to 32 | Under water everything is slow and beautiful. He lets go, sinks onto the sofa, does not smile any more. His phone sinks past him and lights up | this friend does not ask: he came | *I'm outside.* | deep and soft, his heartbeat, one bubble; then the tune, very far, from behind the door |
-| 7 | 32 to 36 | He swims to the door. Warm light around its edges. His hand on the handle, he looks back at the mess, takes it away, puts it back | the hardest moment: letting somebody see it | none | the tune behind the door comes nearer, everything holds its breath |
-| 8 | 36 to 41 | He opens. Everything comes out: water, sofa, lamp, fish, the cat in its pot, he himself, down the stairs and over his friend with the umbrella | the big hit: loud, wet, a huge relief | none | **the music bursts open, full and bright for the first time** |
-| 9 | 41 to 46 | It drips. Both sit on the wet landing. The friend asks nothing and holds out a box of noodles. He cannot smile, and he does not have to | no advice, he just stays | none | drops in the rhythm of the beat, one soft guitar |
-| 10 | 46 to 52 | Morning. The socks and the pictures hang on a line across the room, the cat sits in a towel. Mom writes again; he types, deletes *I'm fi*, and tells the truth. The last puddle runs away | the first honest answer, and the water goes down by itself | Mom: *You okay?* He: *Not really. Can I call you?* Last line | the first tune again, now clear and dry |
+| 1 | 0 to 4 | Close: a tidy wall, a big smile, a video call. He hangs up, the smile falls, the camera draws back: only this one corner is tidy | the whole film in one picture | You good? / Never better. | a bright, cheap little tune out of the phone; when he hangs up the real, slow beat |
+| 2 | 4 to 10 | The cat's bowl is filled first. Then he sits between the laundry and eats dry cereal from the box | he looks after others, not after himself | You eating? / I'm fine, Mom. | the beat, crunching in rhythm |
+| 3 | 10 to 15 | Work call at an ironing board: collar and tie above, underwear with hearts below. The cat walks across the keyboard | funny, everybody knows it | All good? / All good. | keys, a second instrument comes in |
+| 4 | 15 to 21 | Monday, Thursday, Sunday: light changes in the window, he lies on the same sofa, boxes and mail grow, the plant hangs its head | nothing happened, that is the problem | You coming? / Next time. | the beat turns in a circle, a little lower each time |
+| 5 | 21 to 27 | 3:12 AM, only the light of the phone. He writes *I'm not okay*. Looks at it. Deletes it letter by letter. *I'm fine.* | the message we all know and never sent | see picture | each letter one note upwards; each deleted letter one downwards |
+| 6 | 27 to 32 | *I'm outside.* He jumps up, kicks a box under the sofa, puts the light out, stands still behind the door with a finger at his lips. The cat meows | he is ashamed; we laugh, and it hurts | I'm outside. | everything stops; the cat |
+| 7 | 32 to 38 | The friend does not go. He slides down against the door and sits. On the other side he sits down too. Back to back, the door between them | the picture people will remember | I brought food. We don't have to talk. | one guitar outside, then his own tune inside, softly together |
+| 8 | 38 to 42 | He gets up and opens. Boxes and laundry fall out onto the friend's shoes. He cannot look at him. The friend looks into the room, and at him | the hardest moment | none | nothing but what falls |
+| 9 | 42 to 47 | The friend goes past him, pushes up his sleeves and washes the first plate. After a moment he takes a towel. Bags are filled, the curtain opens | help is not advice, it is doing the dishes | none | **the beat comes in for the first time full and warm, made of plates, water and steps** |
+| 10 | 47 to 53 | Evening. Not perfect, but there is room on the sofa and one new leaf on the plant. Mom writes. He types *I'm fi*, deletes it, and tells the truth | the first honest answer | You okay? / Not really. Can I call you? / last line | the tune of the beginning, now real and whole |
 
-**The turning point is our own:** not darkness and a glowing heart, but a door that opens.
-**He wins with** the truth he could not write in 1, 2, 3 and 5.
-
-**Last line, options:**
-1. **Ask twice.** (on the storyboard)
-2. Check on the one who's always fine.
-3. You don't have to be fine.
-4. The strong ones need you, too.
-
-**Sensitive, so we keep it kind:** it is about hiding that one is not well, with humour, a cat and a good end. No drowning, no gasping for air: under water he is calm, as in a dream.
+**Seen twice:** the smile for the phone (1, 3) and the real one (9); a text that is deleted (5: the truth, 10: the lie).
+**Last line, options:** 1 **Ask twice.** 2 Check on the one who's always fine. 3 You don't have to be fine. 4 Help is just showing up.
+**Kept kind:** he is not ridiculous and not ill on show; the humour is on his side.
