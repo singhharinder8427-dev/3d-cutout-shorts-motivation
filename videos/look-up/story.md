@@ -40,4 +40,4 @@ About 50 s, no voice. Pictures: `board/board1.jpg`, `board/board2.jpg`.
 | phones | feed of silhouettes, no logo | his, hers | his dies in 6, hers falls in 10 |
 
 ## State, 30 Dec 2026
-Finished, 50.8 s, sent to the user, waiting for the verdict. Inspector round 1: sent back (the sun cut like a horn, two bus stops, a bus nobody recognised), all repaired; round 2: passed, 0 serious, 5 small. After round 2 two small ones were repaired and checked by the maker: the sled lies on the snow, no footsteps while she rides. Left: half a second in which the rising sun is a crescent, thin bodies for a few frames when someone turns, the length.
+**FINAL** (user, 30 Dec 2026: "Film is final"). 50.8 s, no new render. Inspector round 1: sent back (the sun cut like a horn, two bus stops, a bus nobody recognised), all repaired; round 2: passed, 0 serious, 5 small. After round 2 two small ones were repaired and checked by the maker: the sled lies on the snow, no footsteps while she rides. Left: half a second in which the rising sun is a crescent, thin bodies for a few frames when someone turns, the length.
