@@ -6,7 +6,7 @@
 3. **How people relate:** three moments from their own week that are in the film.
 4. **The place:** where does this really happen? The things that make it lived in. A new place for every film.
 5. **The captions,** all of them, with options for the last one.
-6. **Relatable, yes or no?** Have I lived this? Do I know it in the first three seconds? Whom would I send it to? Does it work without explaining? One no: another idea. Write the weak point too.
+6. **Relatable, yes or no?** Have I lived this? Do I know it in the first three seconds? Whom would I send it to? Does it work without explaining? Could all of it happen in real life (M31: no magic, no talking symbols, no animals or things that fall from the sky)? One no: another idea. Write the weak point too.
 The user approves the brief; only then come shots, pictures, film.
 
 **1. The idea.** Sources: our own list, the user, or the topics that work in the niche (`channels/motivation/NOTES.md`). A topic may be taken; title, scenes, order, objects and ending are our own (M3). Run `bash tools/made.sh` first: never offer an idea twice.

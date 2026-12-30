@@ -79,3 +79,5 @@ Read from public YouTube pages with `tools/yt_look.py`: about 16 channels and 35
 
 - **30 Dec 2026, He Was First and He Protected It From Every Storm: both REJECTED** (written by the user in the two film chats, the same words in both): "This one has no meaning the bg looks same old wtf we need something relatable". Do not upload them. No verdict yet on One Star and Look Up.
   **Reading (Claude's, not the user's words):** symbols (a dark wave, a magic lamp, two trees) are nobody's own life, so the meaning came only with the last line. One Thread worked because people do to him what people really do. And four films in one night with moon and mountain look like one film. **The parent chat's mistake:** it proposed these ideas and told all makers to use the same place.
+
+- **30 Dec 2026, Look Up (whale version): REJECTED**, words in rule M31. One Star: "Remake with the latest instructions". So all four films of batch `four` are out; One Thread stays the only finished one. The water and the fish in the first storyboard of `im-fine` had the same fault; replaced the same day, before the user answered.
