@@ -2,7 +2,7 @@
 import {C,act,full,set,S0,hand,neck,reach,track,ss,mix,cl,gait as step,U} from '../../kit/flat2d/people.js';export {ss,mix,cl,U,neck};
 const A=.056,PI=Math.PI,sin=Math.sin,cos=Math.cos,lerp=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),T_=(...a)=>track(a);export const bump=(a,b,c,d,t)=>ss(a,b,t)*(1-ss(c,d,t));
 export const FPS=30,END=56,CRF=18;
-export const E={q0:.25,a0:1.05,hang:1.95,pull:2.15,pour:4.45,sit:7.15,mom:7.55,ans1:8.95,boss:10.75,catup:11.0,lift:12.05,ans2:12.95,shut:13.5,fr:15.2,ans3:17.05,type:20.7,del:23.3,ans4:24.8,out:26.2,on:26.85,kick:27.45,off:28.15,still:30.25,meow:31.65,slide1:32.4,m5:33.6,m6:34.75,slide2:35.75,rise:38.4,hand:39.3,open:40.25,topple:40.75,land:41.2,go:42.7,wash:46.0,towel:47.2,clean:47.7,mom2:50.75,t2:51.35,d2:52.15,ans5:53.25,last:54.0};
+export const E={q0:.25,a0:1.05,hang:1.95,pull:2.15,pour:4.45,sit:7.15,mom:7.55,ans1:8.95,boss:10.75,catup:11.0,lift:12.05,ans2:12.95,shut:13.5,fr:15.2,ans3:17.05,type:20.7,del:23.3,ans4:24.8,out:26.2,on:27.0,kick:27.45,off:28.15,still:30.25,meow:31.65,slide1:32.4,m5:33.6,m6:34.75,slide2:35.75,rise:38.4,hand:39.3,open:40.25,topple:40.75,land:41.2,go:42.7,wash:46.0,towel:47.2,clean:47.7,mom2:50.75,t2:51.35,d2:52.15,ans5:53.25,last:54.0};
 // ---- time: slower where it matters
 const SP=T_([0,1],[7,1.1],[9,1],[10,1.15],[14.5,1.15],[19.6,1.12],[20.6,1],[25,1],[26.5,1.05],[32,1.1],[35.5,1.05],[37.4,1],[42.6,1.1],[46,1.15],[50,1.1],[53,1],[60,1]),W=[0];while(W[W.length-1]<END)W.push(W[W.length-1]+SP(W[W.length-1])/FPS/4);
 export const NF=Math.floor((W.length-1)/4),DUR=NF/FPS,story=f=>{const i=Math.min(W.length-1.001,f*4),a=i|0;return mix(W[a],W[a+1],i-a)},film=t=>{let a=0,b=W.length-1;while(b-a>1){const m=(a+b)>>1;W[m]<t?a=m:b=m}return a/4/FPS};
@@ -10,14 +10,14 @@ export const NF=Math.floor((W.length-1)/4),DUR=NF/FPS,story=f=>{const i=Math.min
 export const XF=[[9.75,.5],[14.35,.5],[16.25,.36],[17.65,.36],[49.95,.6]];
 export const day=T_([0,0],[9.55,0],[10.1,1],[13.9,1],[14.2,0],[14.5,0],[14.8,1],[15.9,1],[16.15,0],[16.35,0],[16.6,1],[17.3,1],[17.55,0],[17.75,0],[18.0,1],[18.7,1],[19.4,0],[48.0,0],[48.8,1],[49.5,1],[50.1,0],[60,0]);
 export const messy=T_([0,.5],[9.3,.5],[9.75,.62],[13.9,.62],[14.3,.74],[15.9,.74],[16.25,.86],[17.3,.86],[17.65,.95],[18.7,.95],[19.3,1],[47.7,1],[49.8,.07],[60,.06]);
-export const dim=t=>{let d=T_([0,0],[19.0,0],[20.2,.52],[26.8,.52],[26.9,0],[28.1,0],[28.2,.42],[38,.36],[42.8,.34],[44.6,.22],[45.6,.0],[60,0])(t);for(const[c,w]of[[14.35,.35],[16.25,.25],[17.65,.25]])d=Math.max(d,.34*bump(c-w,c-.05,c+.05,c+w,t));return d};
+export const dim=t=>{let d=T_([0,0],[19.0,0],[20.2,.52],[26.95,.52],[27.05,0],[28.1,0],[28.2,.42],[38,.36],[42.8,.34],[44.6,.22],[45.6,.0],[60,0])(t);for(const[c,w]of[[14.35,.35],[16.25,.25],[17.65,.25]])d=Math.max(d,.34*bump(c-w,c-.05,c+.05,c+w,t));return d};
 export const lampOn=t=>t<9.75||(t>13.95&&t<14.75)||(t>E.on&&t<E.off)||t>49.95,wilted=t=>T_([0,.15],[9.75,.3],[14.4,.45],[16.3,.68],[17.7,.9],[19.3,1],[48,1],[49.9,.14],[60,.10])(t);
 // ---- him: where he is, which way he looks
-const KX=[[0,1.02],[3.65,1.02],[4.15,.84],[5.65,.84],[7.05,-1.28],[9.7499,-1.28],[9.75,.40],[14.3499,.40],[14.35,-1.12],[26.45,-1.12],[26.85,-.58],[27.0,-.50],[27.6,-.42],[28.05,-.36],[28.3,-.36],[30.15,-3.66],[35.15,-3.66],[35.7,-3.98],[38.5,-3.98],[39.1,-3.76],[40.35,-3.76],[40.75,-3.45],[43.35,-3.45],[46.95,1.12],[49.9499,1.12],[49.95,-1.56],[60,-1.56]];
+const KX=[[0,1.02],[3.65,1.02],[4.15,.84],[5.65,.84],[7.05,-1.28],[9.7499,-1.28],[9.75,.40],[14.3499,.40],[14.35,-1.12],[26.4,-1.12],[26.93,-.40],[27.15,-.40],[27.6,-.42],[28.05,-.36],[28.3,-.36],[30.15,-3.66],[35.15,-3.66],[35.7,-3.98],[38.5,-3.98],[39.1,-3.76],[40.35,-3.76],[40.75,-3.45],[43.35,-3.45],[46.95,1.12],[49.9499,1.12],[49.95,-1.56],[60,-1.56]];
 const seg=(K,t)=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const[a,x]=K[i],[b,y]=K[i+1],u=cl((t-a)/(b-a||1e-6));const e=(y-x)&&Math.abs(y-x)>1?mix(ss(0,1,u),u,.55):ss(0,1,u);return mix(x,y,e)};
 export const X=t=>seg(KX,t);const cum=(F,jump)=>{const n=300,q=[0];for(let i=1;i<=(END+1)*n;i++){const d=Math.abs(F(i/n)-F((i-1)/n));q.push(q[i-1]+(d>.2?0:d))}return t=>{const i=cl(t,0,END+.9)*n,a=i|0;return mix(q[a],q[a+1],i-a)}};
 const S=cum(X),V=t=>(S(t+.03)-S(Math.max(0,t-.03)))/.06;
-const TURN=T_([0,-1],[7.0,-1],[7.16,1],[9.7499,1],[26.9,1],[27.05,-1],[27.7,-1],[27.86,1],[28.2,1],[28.36,-1],[35.72,-1],[35.9,1],[38.55,1],[38.72,-1],[43.2,-1],[43.36,1],[60,1]);
+const TURN=T_([0,-1],[7.0,-1],[7.16,1],[9.7499,1],[27.1,1],[27.22,-1],[27.7,-1],[27.86,1],[28.2,1],[28.36,-1],[35.72,-1],[35.9,1],[38.55,1],[38.72,-1],[43.2,-1],[43.36,1],[60,1]);
 const base=(t,l=6,run=.62)=>{const m=V(t),k=ss(.08,.7,m),w=step(S(t),run,.62,.2,.8);w[2]=l;w[3]=-2;return lerp(set(S0,{hy:.742+.004*sin(t*2.3)}),w,k)};
 const at=(p,w,P,x,d,sc=1,y=0)=>reach(p,w,(P[0]-x)*d/sc,(P[1]-y)/sc);
 export const BOWL=.42,phoneUp=t=>t<2.4||(t>7.5&&t<9.75)||(t>14.35&&t<26.6)||(t>33.4&&t<38.4)||t>50.4;
@@ -25,13 +25,13 @@ export const BOWL=.42,phoneUp=t=>t<2.4||(t>7.5&&t<9.75)||(t>14.35&&t<26.6)||(t>3
 const sit=(e={})=>set(S0,{hx:0,hy:.56,lean:-6,head:10,nx:.40,fx:.31,ns:16,ne:60,...e}),LIE=(e={})=>set(S0,{hx:0,hy:.60,lean:-58,head:44,ns:62,ne:48,fs:70,fe:46,nx:.52,ny:.60,na:20,fx:.44,fy:.66,fa:20,...e}),FL=(e={})=>set(S0,{hx:0,hy:.15,lean:-6,head:6,nx:.44,fx:.34,ns:26,ne:48,fs:30,fe:44,...e});
 export const crunch=[8.0,8.45,9.25];
 const Z={
- call:t=>{const f=ss(E.hang,2.35,t),p=set(S0,{hy:.742,lean:mix(-2,6+3*sin(t*3.4),f),head:mix(-5+1.5*sin(t*3),20+5*sin(t*2.6),f)});const wv=bump(-.3,-.1,1.0,1.4,t),q=[...p];p[1]+=.006*sin(t*9)*(1-f);reach(q,'n',.33+.045*sin(t*15),1.47);for(const n of[4,5])p[n]=mix(p[n],q[n],wv);const tap=bump(1.72,1.88,1.98,2.12,t),r=[...p];reach(r,'n',.36,1.34);for(const n of[4,5])p[n]=mix(p[n],r[n],tap);return reach(p,'f',mix(.44,.20,f),mix(1.38,.86,f))},
+ call:t=>{const f=ss(E.hang,2.35,t),p=set(S0,{hy:.742,lean:mix(-2,6+3*sin(t*3.4),f),head:mix(-5+5*sin(t*6.2),20+5*sin(t*2.6),f)});const wv=bump(-.3,-.1,1.0,1.4,t),q=[...p];p[1]+=.006*sin(t*9)*(1-f);reach(q,'n',.33+.045*sin(t*15),1.47);for(const n of[4,5])p[n]=mix(p[n],q[n],wv);const tap=bump(1.72,1.88,1.98,2.12,t),r=[...p];reach(r,'n',.36,1.34);for(const n of[4,5])p[n]=mix(p[n],r[n],tap);return reach(p,'f',mix(.44,.20,f),mix(1.38,.86,f))},
  cat:t=>{const k=ss(4.0,4.4,t),p=set(S0,{hx:-.02,hy:mix(.742,.43,k),lean:mix(4,24,k),head:mix(6,10,k),nx:.24,fx:-.28,fy:A+.05*k,fa:-58*k});const q=ss(4.35,4.6,t);reach(p,'n',mix(.14,.34,q),mix(.60,.40+.02*sin(t*20)*bump(4.6,4.7,5.2,5.3,t),q));return reach(p,'f',.30,.34)},
  eat:t=>{let k=0;for(const c of crunch)k=Math.max(k,bump(c-.35,c-.08,c+.08,c+.3,t));const p=sit({head:12-4*k,lean:-6});reach(p,'n',mix(.24,.12,k),mix(.98,1.17,k));const a=bump(8.6,8.82,9.0,9.2,t),q=[...p];reach(q,'n',.36,.74);for(const n of[4,5])p[n]=mix(p[n],q[n],a);return reach(p,'f',.30,.92)},
  work:t=>{const c=bump(E.lift-.35,E.lift,14.3,14.5,t),ty=.018*sin(t*31)*(1-ss(13.3,13.5,t)),p=set(S0,{hy:.742,lean:5,head:4+3*sin(t*2.2)}),sh=bump(13.3,13.5,13.65,13.9,t),dn=ss(13.6,13.95,t);reach(p,'f',mix(.42,.2,dn),mix(1.00+ty,.72,dn)+.10*sh*(1-dn));return reach(p,'n',mix(.38,mix(.60,.20,ss(E.lift,E.lift+.35,t)),c),mix(1.00-ty,mix(1.06,.88,ss(E.lift,E.lift+.35,t)),c))},
  lie1:t=>LIE({head:42+2*sin(t*1.3)}),lie2:t=>LIE({lean:-66,head:52+2*sin(t*1.3),ns:52,ne:66,nx:.50,ny:.44,fx:.42,fy:.70}),lie3:t=>LIE({lean:-70,head:60+2*sin(t*1.3),ns:58,ne:60,fs:64,fe:58}),
  up:t=>{const p=sit({head:-4,lean:6});return p},
- lamp:t=>{const p=set(S0,{hy:.74,lean:10,head:0});reach(p,'f',.42,1.30);return p},
+ lamp:t=>{const p=set(S0,{hy:.74,lean:10,head:0});reach(p,'f',.44,1.34);return p},
  kick:t=>{const q=cl((t-E.kick+.22)/.44),p=set(S0,{hy:.735,lean:-8+10*q,head:18,ns:-20,ne:30,fs:40,fe:30});p[8]=mix(-.22,.34,ss(.1,.62,q));p[9]=A+.13*sin(PI*cl(q))+.0;p[10]=mix(-20,16,q);return p},
  tip:t=>{const p=base(t,16,.44);p[1]-=.03;p[4]=54;p[5]=70;p[6]=62;p[7]=60;p[3]=-6;return p},
  hush:t=>{const m=bump(E.meow,E.meow+.12,32.1,32.5,t),p=set(S0,{hy:.735,lean:-7-4*m,head:-4+6*m,nx:.14,fx:-.16});reach(p,'n',.17,1.47);return reach(p,'f',.30,1.16+.05*m)},
@@ -40,7 +40,7 @@ const Z={
  shame:t=>set(S0,{hy:.73,lean:9,head:mix(22,31,ss(41.2,41.6,t)),ns:2,ne:12,fs:-4,fe:12}),
  dry:t=>{const w=t*7,p=set(S0,{hy:.742,lean:5,head:10});reach(p,'f',.30,1.10);return reach(p,'n',.24+.045*cos(w),1.12+.04*sin(w))},
  sofa:t=>{const p=sit({head:12});return reach(p,'f',.34,.86)}};
-const CLIPS=[[0,Z.call],[3.35,base,.3],[3.95,Z.cat,.35],[5.55,base,.35],[7.02,Z.eat,.42],[9.75,Z.work,.001],[14.35,Z.lie1,.001],[16.25,Z.lie2,.001],[17.65,Z.lie3,.001],[26.3,Z.up,.28],[26.62,Z.lamp,.3],[27.12,Z.kick,.16],[27.75,Z.lamp,.22],[28.22,Z.tip,.22],[30.1,Z.hush,.25],[35.1,base,.2],[35.72,Z.down,.25],[38.3,Z.rise,.6],[40.62,Z.shame,.35],[43.2,base,.35],[46.95,Z.dry,.4],[49.95,Z.sofa,.001]];
+const CLIPS=[[0,Z.call],[3.35,base,.3],[3.95,Z.cat,.35],[5.55,base,.35],[7.02,Z.eat,.42],[9.75,Z.work,.001],[14.35,Z.lie1,.001],[16.25,Z.lie2,.001],[17.65,Z.lie3,.001],[26.3,Z.up,.28],[26.6,Z.lamp,.3],[27.16,Z.kick,.12],[27.75,Z.lamp,.22],[28.22,Z.tip,.22],[30.1,Z.hush,.25],[35.1,base,.2],[35.72,Z.down,.25],[38.3,Z.rise,.6],[40.62,Z.shame,.35],[43.2,base,.35],[46.95,Z.dry,.4],[49.95,Z.sofa,.001]];
 export function pose(t){const x=X(t),d=t>=9.75&&t<26.85||t>=49.95?1:TURN(t),B=full(act(CLIPS,t),x,0,d,t),b=(...a)=>bump(...a,t);B.col='hero';B.glow=.85;B.heart=1;B.sc=1;B.wide=Math.max(.45,Math.abs(d));
  B.grin=Math.max(1-ss(E.hang+.02,E.hang+.3,t),b(9.8,9.81,13.55,13.8),b(24.55,24.7,25.05,25.3)*.5,ss(47.6,48.2,t)*(1-ss(50,50.3,t))*.9,ss(53.4,53.9,t)*.35);B.gasp=Math.max(b(26.25,26.35,26.9,27.1)*.8,b(30.2,30.3,31.5,31.7)*.45,b(E.meow,E.meow+.08,32.1,32.4)*.9,b(40.8,40.95,41.4,41.7)*.6);B.grit=b(28.3,28.5,29.9,30.1)*.8;
  B.s=Math.max(b(2.2,2.6,4.2,4.8)*.7,b(5.6,6.0,9.1,9.5)*.35,b(13.7,14.0,14.3,14.34)*.8,b(14.36,14.5,24.5,24.7)*.55,b(25.1,25.5,26.15,26.25)*.9,b(32.7,33.2,43.6,44.6)*.95,b(44.6,45,47,47.5)*.4);
@@ -71,4 +71,4 @@ const typed=(s,a,b,c,d,t)=>t<a||t>d?null:t<b?s.slice(0,Math.round(s.length*cl((t
 export const field=t=>t>20.3&&t<24.75?{s:typed("I'm not okay",E.type,22.3,E.del,24.6,Math.max(E.type,Math.min(24.59,t)))||'',a:bump(20.3,20.6,24.5,24.75,t),big:1}:t>51.0&&t<53.2?{s:typed("I'm fi",E.t2,51.85,E.d2,52.85,Math.max(E.t2,Math.min(52.84,t)))||'',a:bump(51.0,51.25,52.9,53.15,t)}:null;
 // ---- camera: x, z, and how far it is lifted (the call)
 const CX=T_([0,1.0],[2.1,1.0],[3.5,.34],[4.3,.30],[5.6,.20],[7.2,-.66],[9.55,-.66],[10.15,.62],[13.9,.62],[14.6,-.98],[19.6,-.98],[21,-1.04],[25.6,-1.02],[26.6,-.62],[28.3,-.75],[30.3,-3.90],[32.4,-4.08],[33.8,-4.30],[38.4,-4.26],[39.6,-4.10],[42.6,-4.05],[43.5,-3.15],[46.0,1.0],[47.4,1.72],[49.45,1.72],[50.35,-.98],[56,-1.0]),CZ=T_([0,1290],[2.1,1300],[3.5,352],[4.6,410],[5.8,410],[7.3,400],[9.4,412],[9.8,352],[10.4,400],[12.5,425],[14,400],[19.4,410],[21,560],[25.4,575],[26.5,405],[28.3,400],[30.4,392],[33.8,430],[38,455],[39.6,400],[42.5,402],[45.6,385],[47.6,410],[49.3,405],[49.9,322],[50.6,400],[56,425]),CY=T_([0,1.03],[2.1,1.03],[3.5,0],[60,0]);
-export const cam=t=>{const s=t>E.land?.012*Math.exp(-(t-E.land)*8):0;return{x:CX(t)+s*sin(t*80),z:CZ(t),y:CY(t)}};
+export const cam=t=>{const s=t>E.land?.012*Math.exp(-(t-E.land)*8):0;const h=1-ss(1.95,2.4,t);return{x:CX(t)+s*sin(t*80)+h*(.016*sin(t*4.7)+.009*sin(t*7.9+1)),z:CZ(t)*(1+.012*h*sin(t*3.1)),y:CY(t)+h*(.012*sin(t*5.3+.5)+.007*sin(t*9.1))}};
