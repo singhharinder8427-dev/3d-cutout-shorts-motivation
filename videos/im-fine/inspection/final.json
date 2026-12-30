@@ -1,0 +1,168 @@
+{
+ "gate": "final",
+ "round": 1,
+ "passed": false,
+ "time": "2026-12-30 01:50 UTC",
+ "subject": "out/final.mp4",
+ "subject_sha": "b6dd6b09b84411380d5a42a1f0ba15a115767953768b3be19ce84bedc9adb5dd",
+ "sources": "b079ab1a3c99517ab73ba0f4c13f9515f46ea409823a6223ad36a66a71058ed8",
+ "items": {
+  "F1": [
+   "pass",
+   "No FAIL in the report for this file; all 17 sheets opened. LOOKs: 1.77 = his arm swinging to the phone; 9.3, 13.3, 46.4 = melts between moments; 14.8-16.4 = day/night in the window; 25.2/26.3 = lamp on/off; 31.0 = phones light up, the friend's out of nothing (F2); 45.07 = laundry vanishing (F2)."
+  ],
+  "F2": [
+   "fail",
+   "30.27-30.47 the food bag sinks to the floor with no hand on it; 40.00 it jumps about 190 px from the floor into his hand in one frame. Also in one frame: friend's phone appears 31.00 and is gone 33.07, cat changes pose 8.20 / 24.45 / 49.33, laundry gone 45.10. No trembling (0.06 px)."
+  ],
+  "F3": [
+   "pass",
+   "By numbers only: meow +7.5 dB, washing-up beat +6.3, honest answer +5.2, I'm outside +2.8, hang-up -0.2, boxes -4.2 against the film (limit -8); hang-up, lamp and boxes rise within 0.01 s of the picture."
+  ],
+  "F4": [
+   "pass",
+   "No full silence is planned. The hush behind the door 28.0-29.5 s is -32 to -34 dB against about -17 around it, then the meow at -12; the beat returns at 44.5 (-10) with the washing up."
+  ],
+  "F5": [
+   "pass",
+   "By numbers only: hang-up +0.00 s, lamp on +0.00, lamp off +0.00, boxes land -0.01, meow +0.02. Steps of both are in the sound list; most show a clear rise within 0.1 s, the tiptoe ones are soft."
+  ],
+  "F6": [
+   "pass",
+   "Sofa, food, sleeping cat, 'Not really. Can I call you?' from 49.8 s, 'Ask twice.' readable from about 50.9 to 52.3 s. Quiet and meaningful; the last line could stay half a second longer."
+  ],
+  "F7": [
+   "pass",
+   "1080x1920, 30 fps, h264, 25 MB, 52.3 s."
+  ],
+  "F8": [
+   "pass",
+   "publish.md: title, short description, 5 hashtags, a question for the comments, music and sound are our own; 988 line added."
+  ],
+  "P1": [
+   "fail",
+   "qa.mjs says 1 to fix: head out of the picture at '50.0'. That is story time, the jump from kitchen to sofa; in the finished film his head is in every frame looked at. False alarm, but QA does not say PASSED."
+  ],
+  "P2": [
+   "fail",
+   "He breaks nothing. But his scarf goes through the closed door at 33.33 s and its tip lies over the door until 34.0; and at 40.57-40.67 the bag of the friend, who is behind him, is drawn in front of him."
+  ],
+  "P3": [
+   "fail",
+   "Named at once: phone call, cat food, cereal, ironing board, laptop, heart shorts, takeaway bag, dishes. Not: the pizza boxes (brown slabs with a grain line, no lid, no print) read as wooden planks, and at 38.2-38.8 it is planks that fall on the friend's shoes. The mail by the door reads as a heap of twigs."
+  ],
+  "P4": [
+   "pass",
+   "Steps and planted feet are right at 5.7-6.7, 26.6-28.0 (tiptoe) and 40-43.5; nobody glides; sitting down at 6.9, 30.6 and 34 s is on the seat or floor."
+  ],
+  "P6": [
+   "fail",
+   "Figures and place are right: a new, lived-in flat. But from 24.5 to 40 s the hero is dimmed (head brightness 93 at 39.7 s against 160 at the end), eyes and mouth grey, while the friend's are white. On the approved board pictures 6-8 he is bright with white eyes."
+  ]
+ },
+ "faults": [
+  {
+   "id": "F2",
+   "at": 30.27,
+   "what": "The food bag floats to the floor beside the friend with both his hands away from it (frames 908-914); at 40.00 s it leaps from the floor into his hand in one frame (1199 to 1200) while he is already walking away from it.",
+   "weight": "serious"
+  },
+  {
+   "id": "P3",
+   "at": 38.2,
+   "what": "The boxes read as wooden planks, in the living room, behind the door and most of all when they fall on the friend's shoes. The approved board let laundry, a food carton and letters fall. Give them lids, a print or a slice, a square top when they tip; let some laundry and cartons fall too.",
+   "weight": "serious"
+  },
+  {
+   "id": "P6",
+   "at": 24.5,
+   "what": "Hero too dark for 15 s, through the hiding, the back-to-back picture and the opened door: dull blue, grey eyes and mouth; the friend is easier to read. Board had him bright. Keep the room dark, not him.",
+   "weight": "serious"
+  },
+  {
+   "id": "F2",
+   "at": 8.6,
+   "what": "'I'm fine, Mom.' stands full for only about 0.45 s (8.67-9.1) and then melts with the scene. It is the title of the film; it needs about 1 s.",
+   "weight": "serious"
+  },
+  {
+   "id": "P2",
+   "at": 33.33,
+   "what": "Scarf swings through the closed door into the hallway, its tip lies over the door until 34.0 s.",
+   "weight": "small"
+  },
+  {
+   "id": "P2",
+   "at": 40.57,
+   "what": "The friend passes behind him, but his bag is in front of the hero for about 4 frames.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 31.0,
+   "what": "The friend's phone is suddenly in his hand and gone at 33.07.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 49.33,
+   "what": "The cat snaps from sitting to asleep in one frame in the quiet last scene; the same at 8.20, 11.2 and 24.45.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 45.1,
+   "what": "Laundry, cup and rubbish bags vanish one by one while both stand still at the sink. The light turning to day says time passes, but nobody is seen carrying anything.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 25.8,
+   "what": "The kicked box slides out left of the laundry for 6 frames and is gone; the kick is not understood.",
+   "weight": "small"
+  },
+  {
+   "id": "P3",
+   "at": 27.8,
+   "what": "The mail behind the door looks like twigs or wire.",
+   "weight": "small"
+  },
+  {
+   "id": "P1",
+   "at": 46.4,
+   "what": "QA says 1 to fix (head, at the jump): a false alarm of the test, still to be cleared.",
+   "weight": "small"
+  },
+  {
+   "at": 47.0,
+   "what": "47-52 s: he smiles all the way through 'You okay?', the deleted 'I'm fi' and 'Not really.', at the end with an open grin. The first honest answer has no face of its own: a short worried look while he deletes, then a small relieved smile.",
+   "weight": "small"
+  },
+  {
+   "at": 25.4,
+   "what": "25.4-26.3 s: he smiles while he turns the lamp off again to hide; the scared face comes only at 26.5. A startled face at the lamp would make the joke clear.",
+   "weight": "small"
+  },
+  {
+   "at": 11.7,
+   "what": "11.7-13 s: no arm is seen round the cat, its tail lies across his shorts like an arm.",
+   "weight": "small"
+  },
+  {
+   "at": 48.8,
+   "what": "48.8-49.3 s: the friend lifts the cup to his face, the chopsticks lie across his eyes.",
+   "weight": "small"
+  },
+  {
+   "at": null,
+   "what": "An oval bathroom mirror hangs over the kitchen sink.",
+   "weight": "small"
+  },
+  {
+   "at": null,
+   "what": "'I'm outside.' has no name above it, all the others have; one word (a name) would say who comes.",
+   "weight": "small"
+  }
+ ],
+ "summary": "The story is clear to a stranger without a word of explanation, and the two friends back to back with the door between them is a strong picture. Four things to repair first: the food bag that moves by itself, boxes that look like planks, a hero too dark in the most important fifteen seconds, and 'I'm fine, Mom.' that is gone before it is read. The time jumps are understood and no message covers a face."
+}

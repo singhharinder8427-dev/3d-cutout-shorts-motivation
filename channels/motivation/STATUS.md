@@ -74,3 +74,5 @@
 **30 Dec 2026: looked-back and storm-tree are rejected (see `NOTES.md`), one-star and look-up wait for a verdict.** Everyday stories are offered to the user in the parent chat. Nothing is built before the user has picked a story and seen pictures of its new place.
 
 **30 Dec 2026: `im-fine` storyboard version 2 approved ("Approve, build it"), last line "Ask twice."** Being built in the parent chat. In the other chats, waiting for the user: `dad-bike`, `already-ate`, `look-up` (new story), `one-star` (brief).
+
+**30 Dec 2026, `videos/im-fine/` "He Said I'm Fine Again" is built (53 s) and with the user.** Real apartment, real chats, last line "Ask twice." The Inspector's one round sent it back with 4 serious faults (food bag moved by itself, pizza boxes looked like planks, he was too dark at the door, "I'm fine, Mom." too short); all four and the small ones repaired, checked by the maker and by qa/film_check, **not** seen again by the Inspector. Sound is measured, not heard. Waiting for: is it final?
