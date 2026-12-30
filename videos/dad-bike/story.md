@@ -1,6 +1,6 @@
 # Dad Never Let Go of the Bike
 
-**Story and pictures, 30 Dec 2026, waiting for the user.** About 45 to 49 s, no voice.
+**Story and pictures approved by the user (30 Dec 2026: "Build the bike film").** Last line: "Someone once ran behind you, too." About 45 to 49 s, no voice.
 **In one sentence:** a dad holds his daughter's bike for ten years, until his holding makes her fall; years later she holds him, and knows when to let go.
 **He:** the blue hero. **She:** the girl of the channel (ponytail, pink scarf) at 5, 8, 12, 16 and grown up.
 

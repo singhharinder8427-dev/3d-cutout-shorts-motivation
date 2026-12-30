@@ -4,9 +4,14 @@
    "2026-12-30 01:57 UTC",
    "sound",
    "film built, inspection"
+  ],
+  [
+   "2026-12-30 02:03 UTC",
+   "sound",
+   "film finished, 49.6 s; two serious faults repaired and checked by the maker, no second inspection; waiting for the user"
   ]
  ],
  "stage": "sound",
- "note": "film built, inspection",
- "time": "2026-12-30 01:57 UTC"
+ "note": "film finished, 49.6 s; two serious faults repaired and checked by the maker, no second inspection; waiting for the user",
+ "time": "2026-12-30 02:03 UTC"
 }

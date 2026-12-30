@@ -31,9 +31,9 @@ fx(L.laugh({'n': 5, 'pitch': 260}), E['friends'] + .5, -16, -.5, .2); fx(L.laugh
 m = E['meet']; fx(squeal(.28), m - .55, -19, .1, .1); [(mu(pizz(p, .8), m + .12 + .30 * i, -4, -.1, .3), mu(bass(p, .25), m + .12 + .30 * i, -8)) for i, p in enumerate((43, 46, 42))]; fx(L.gulp({}), E['gulp'] + .05, -5, .35, .15); mu(pizz(91, .4), E['gulp'] + .45, -9, .3, .3); mu(pizz(42, .7), E['gulp'] + .72, -5, -.2, .3); fx(L.breath({}), E['off'] - .15, -14, -.2)
 n = play(R2, 32, 0, .55)
 # ---- he does not let go
-g, tp, cr = E['grab'], E['tip'], E['crash']; mu(L.riser({'dur': cr - g}), g, -7, 0, .2); [mu(strings(m, cr - g - .02, .3, .02), g, -9, (m % 3 - 1) * .3, .4) for m in (61, 67, 73, 79)]; fx(squeal(cr - E['squeal'] - .25), E['squeal'], -13, .2, .2); fx(L.gasp({}), g + .3, -10, .2, .2)
-for i in range(9): t = g + .12 + (cr - g - .2) * (1 - (1 - i / 9) ** .8); mu(snare(), t, -16 + 1.2 * i, 0, .2); mu(kick(), t, -12 + i)
-fx(L.crash({'dur': 1.2}), cr, 0, .15, .35); fx(L.clang({'pitch': 520, 'dur': 1.4}), cr + .02, -5, .2, .4); fx(L.thud({'pitch': 84}), cr, 1, 0, .25); fx(L.thud({'pitch': 100}), E['ground'], -3, .05, .2); fx(L.clang({'pitch': 830, 'dur': .8}), E['ground'] + .03, -11, .35, .3); fx(L.rustle({'dur': .7}), E['ground'], -13, .2)
+g, tp, cr = E['grab'], E['tip'], E['crash']; mu(L.riser({'dur': cr - g - .12}), g, -9, 0, .2); [mu(strings(m, cr - g - .12, .3, .02), g, -11, (m % 3 - 1) * .3, .4) for m in (61, 67, 73, 79)]; fx(squeal(cr - E['squeal'] - .32), E['squeal'], -13, .2, .2); fx(L.gasp({}), g + .3, -10, .2, .2)
+for i in range(9): t = g + .12 + (cr - g - .38) * (1 - (1 - i / 9) ** .8); mu(snare(), t, -16 + 1.2 * i, 0, .2); mu(kick(), t, -12 + i)
+fx(L.crash({'dur': 1.2}), cr, 6, .15, .35); fx(L.clang({'pitch': 520, 'dur': 1.4}), cr + .02, 1, .2, .4); fx(L.thud({'pitch': 84}), cr, 4, 0, .25); fx(L.slam({'dur': .5}), cr, 2, .1, .3); fx(L.thud({'pitch': 100}), E['ground'], 0, .05, .2); fx(L.clang({'pitch': 830, 'dur': .8}), E['ground'] + .03, -11, .35, .3); fx(L.rustle({'dur': .7}), E['ground'], -13, .2)
 M.cut(cr + .05, E['knee'] - .1)
 # ---- only the wheel
 for i, t in enumerate(E['ticks']): fx(tick1(), t, -9 - .15 * i, .3, .2)

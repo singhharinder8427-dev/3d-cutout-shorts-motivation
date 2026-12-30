@@ -1,4 +1,4 @@
-# Dad Never Let Go of the Bike: the brief (30 Dec 2026, waiting for the user)
+# Dad Never Let Go of the Bike: the brief (30 Dec 2026, approved: "Build the bike film")
 Picked by the user: "Draw the bike story". Pictures: `board/board1.jpg`, `board/board2.jpg`.
 
 1. **Why:** for every parent who cannot let go, and for every grown child who has forgotten who ran behind them. Afterwards the viewer should call their dad or mom, or send them the film.

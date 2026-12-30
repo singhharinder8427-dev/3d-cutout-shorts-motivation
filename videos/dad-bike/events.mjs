@@ -2,4 +2,5 @@
 import * as M from './motion.js';import fs from 'fs';const F=M.film,e={dur:M.DUR,steps:[],hers:[],ticks:[]};for(const[k,t]of Object.entries({...M.E,wave:10.2,shame:9.9,stare:14.75,squeal:20.35,ground:21.6,knee:22.4,stood:26.3,pick:27.75,wob:29.6,end8:33.3,snow:35.0,winter:36,season:37.6,clack1:40.45,clack2:42.25,clack3:43.15,turn:47.3}))e[k]=F(t);
 const walkers=[[M.pose,'steps'],[t=>M.girl(t),'hers']];for(const[f,n]of walkers){const l={};for(let i=1;i<M.END*120;i++){const t=i/120,P=f(t),Q=f(t+.03);if(!P||!Q||(n==='hers'&&(t<26.4||(t>28.2&&t<40)))||(n==='steps'&&t>33.1&&t<38.5))continue;for(const k of['N','F']){const h=P[k].y-.056-P.Y;if(l[k]>.012&&h<=.012&&Math.abs(Q.X-P.X)/.03>.12)e[n].push(F(t));l[k]=h}}e[n]=e[n].filter((t,i,a)=>!i||t-a[i-1]>.12)}
 {let a=null;for(let t=21.4;t<27.7;t+=1/240){const s=Math.floor(M.bike(t).spin/(Math.PI*2/7));if(a!==null&&s!==a)e.ticks.push(F(t));a=s}}
+[e.first,e.second,e.third]=e.steps.filter(t=>t>e.free+.3).slice(0,3);
 fs.mkdirSync(import.meta.dirname+'/out',{recursive:true});fs.writeFileSync(import.meta.dirname+'/out/events.json',JSON.stringify(e));console.log(JSON.stringify(e,(k,v)=>typeof v==='number'?+v.toFixed(2):v));

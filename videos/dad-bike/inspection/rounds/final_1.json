@@ -1,0 +1,120 @@
+{
+ "gate": "final",
+ "round": 1,
+ "passed": false,
+ "time": "2026-12-30 01:59 UTC",
+ "subject": "out/final.mp4",
+ "subject_sha": "7b6dc09257c8d71453dac103a19b66b57707919219761dda81975b67f994d040",
+ "sources": "c8067224efea663dd4f06a6ce2f66bd5d8573055b965a3902272f77bb1376919",
+ "items": {
+  "F1": [
+   "pass",
+   "film_check report has no FAIL; all 14 sheets opened. LOOK P10 (last frame differs from first by 49): intended, night start against morning end, no loop wanted."
+  ],
+  "F2": [
+   "fail",
+   "21.53 to 21.57 (frames 647/648), in the slow motion of the fall: her whole body switches from in front of the bike to behind it in one frame; saddle and red frame are suddenly across her belly and legs. The automatic pop check did not see it. No shaking elsewhere."
+  ],
+  "F3": [
+   "fail",
+   "Judged by numbers only: at the crash (21.9) the phone band measures -16.5 dB, the same as the half second before it (-16 to -17.5) and about 4 dB under the music at 19.5 to 20.5 (-12.5). It can be heard and the drop after it is clear, but it is not the loudest thing there. The other big sounds measure +3 to +5 dB."
+  ],
+  "F4": [
+   "pass",
+   "No full silence is wanted. After the crash the level falls from -16.5 to -27 dB at 22.5 and -36 dB at 23.25 with the wheel ticks, and comes back at 23.5 and fully when she rides alone (about -14.5 dB at 31). Numbers only."
+  ],
+  "F5": [
+   "fail",
+   "The three steps he walks alone, the high point: the heavy sounds start at 44.2, 45.03 and 45.80, the feet land at 44.37, 45.23 and 46.03 (frames 1331, 1357, 1381). The sound is 0.17 to 0.23 s early; at the third his foot is still behind him in the air. His running steps and her steps are timed on contact."
+  ],
+  "F6": [
+   "pass",
+   "From 46.3 to 49.6 father and daughter smile at each other in the morning, the line stays over 3 s: it means something. Text placing is listed as a small fault."
+  ],
+  "F7": [
+   "pass",
+   "1080x1920, 30 fps, h264, 49.6 s, 31 MB."
+  ],
+  "F8": [
+   "pass",
+   "publish.md: title, short description, 5 hashtags, question 'Who ran behind you?', and 'Animation, music and sound are our own'."
+  ],
+  "P1": [
+   "pass",
+   "qa.mjs says QA PASSED. SOLID is empty; by eye he runs through nothing: the flower boy steps to the back at 16.7 and the bike passes in front of him, the walker is lifted aside at 44.1 and he passes in front of it."
+  ],
+  "P2": [
+   "na",
+   "No obstacle is broken in this film. The one hit is the fall at 21.9: bike lies flat, dust, bleeding knee, and bike and wound stay there until she lifts it at 28.2."
+  ],
+  "P3": [
+   "pass",
+   "Named in the sheets: house, street lamp, mailbox, basketball hoop, bike, basket, backpack, flower, walker, snow. All clear at once."
+  ],
+  "P4": [
+   "pass",
+   "Run about 3.2 steps a second and calm, planted feet do not slide (QA and sheets 0 to 20 s); slow careful steps with the walker."
+  ],
+  "P6": [
+   "pass",
+   "Hero with scarf and heart, girl with ponytail and pink scarf, dark grey crowd without hearts. A lived-in suburban street at night, dark and muted, morning only at the end; not the mountain and not the old city. He is the brightest figure."
+  ]
+ },
+ "faults": [
+  {
+   "id": "F5",
+   "at": 44.2,
+   "what": "The three heavy step sounds of his walk alone come 0.17 to 0.23 s before the feet land (sound 44.20 / 45.03 / 45.80, feet 44.37 / 45.23 / 46.03).",
+   "weight": "serious"
+  },
+  {
+   "id": "F2",
+   "at": 21.57,
+   "what": "In the slow-motion fall she jumps in one frame from in front of the bike to behind it: the frame and saddle cut through her body.",
+   "weight": "serious"
+  },
+  {
+   "id": "F3",
+   "at": 21.9,
+   "what": "The crash is not louder than the drum roll before it on a phone (-16.5 dB against -12.5 dB for the music a second earlier).",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 35.8,
+   "what": "The walker fades in like a ghost across his lap (35.7 to 36.3) in a quiet close-up; nobody brings it.",
+   "weight": "small"
+  },
+  {
+   "id": "P3",
+   "at": 35.5,
+   "what": "The little pink bike on the porch hangs from nothing: the short black bar starts on the wall and ends above the saddle without touching it. Clear in the close-up 35 to 37.5.",
+   "weight": "small"
+  },
+  {
+   "id": "F6",
+   "at": 46.3,
+   "what": "The last line runs almost edge to edge (about 50 px left) and its full stop touches the lamp post, until the end.",
+   "weight": "small"
+  },
+  {
+   "id": "F6",
+   "at": 47.0,
+   "what": "In the last picture the hanging bike's wheel sits exactly between his arms and face; it looks as if he holds a wheel or basket.",
+   "weight": "small"
+  },
+  {
+   "id": "P6",
+   "at": 25.2,
+   "what": "The wound is drawn on her forearm while she sits (23.8 to 26.4) and is on her knee when she stands (27).",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 25.4,
+   "what": "When she turns to him her scarf stands straight up and lies over her ponytail for about half a second, with no wind.",
+   "weight": "small"
+  }
+ ],
+ "summary": "The story is clear without a voice and the street is dark, lived in and new. Two things must be repaired: the three big steps at the end sound too early, and in the slow-motion fall the girl jumps through the bike in one frame."
+}
