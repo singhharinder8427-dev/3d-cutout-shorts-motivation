@@ -34,7 +34,7 @@ export const PULL=t=>bump(1.6,1.9,4.35,4.7,t)*(.5+.5*sin((t-1.65)*7.5));
 // ---- him: what he does
 const TUG=[-1.60,1.02],pullAt=t=>[TUG[0]+.05*sin((t-39.5)*12)*bump(39.5,39.6,40.2,40.35,t),G(-1.6)+TUG[1]];
 const Z={
- walk:t=>{const v=V(t),[p,k]=stride(X(t),v,1),l=back(t),w=PULL(t);p[0]-=.035*w;p[1]-=.006*w;p[2]+=1-6.5*w;p[3]=mix(13+1.5*sin(t*1.3)+4*w,5,l);return go(p,'f',.40-.04*l,1.20+.008*sin(t*7)-.20*l,1)},
+ walk:t=>{const v=V(t),[p,k]=stride(X(t),v,1),l=back(t),w=PULL(t);p[0]-=.055*w;p[1]-=.012*w;p[2]+=1-11*w;p[3]=mix(13+1.5*sin(t*1.3)+4*w,5,l);return go(p,'f',.40-.04*l,1.20+.008*sin(t*7)-.20*l,1)},
  up:t=>{const u=ss(28.0,28.7,t),p=set(S0,{hy:.742+.004*sin(t*2.4),lean:mix(8,1,u),head:mix(17,-7,u),nx:.12,fx:-.12,ns:6,ne:16});go(p,'f',mix(.40,.30,u),mix(1.18,.98,u),1-ss(28.9,29.15,t));return p},
  // where is she? nobody. Then he sees the paper in his scarf
  alone:t=>{const a=ss(29.7,30.2,t),d=ss(30.3,30.6,t),e=ss(30.85,31.2,t),p=set(S0,{hy:mix(.742,.73,a),lean:mix(4,8,a),head:mix(2,17,a)+5*d-5*e+1.5*sin(t*2)*e,nx:.13,fx:-.12});go(p,'n',.44,.98,bump(29.35,29.6,29.75,30.2,t));go(p,'n',-.01,.86,bump(30.3,30.6,30.7,31.0,t));go(p,'n',.24,1.06,e);return go(p,'f',.34,1.08,e)},
@@ -60,7 +60,7 @@ export function girl(t){if(t>24.5&&t<35.5)return null;if(t>=35.5)return grown(t)
  if(t>18.95){const L=leave(t),d=cos(PI*ss(18.95,19.3,t)),sc=.90,w=step(L.d*1.0/sc,.56,.62,.3,.5),p=lerp(set(S0,{hy:.735,lean:6,head:16}),w,ss(19.1,19.5,t));p[2]=7;p[3]=18-12*bump(20.4,20.7,21.2,21.6,t);handBack(p,ss(19.05,19.35,t));const P=per(p,L.x,0,d,t,sc,{girl:'pony',sway:3+4*sin(t*4),s:.9,blink:blk(t,.3)});P.far=L.k;return P}
  const x=GX(t),v=(GX(t+.03)-GX(t-.03))/.06,sc=scT(t),[p,k]=stride(x,v,sc,{run:.6}),o={girl:'pony',blink:blk(t,.4),s:0,gasp:0,grin:0};let ly=0,d=1;
  // 1: she pulls and points at her cake. Then she blows out the candles alone
- const a=1-ss(4.35,4.65,t);if(a>0){const w=PULL(t),h=Math.max(0,sin(t*5.6))*bump(-1,-.9,1.5,1.7,t);ly=.05*h;p[1]-=.03*w;p[2]=mix(p[2],-7-7*w,a);p[3]=mix(p[3],-12+4*w,a);p[8]+=.06*a;p[11]-=.10*a;go(p,'n',.47-.04*w,1.12,a);go(p,'f',-.42-.02*sin(t*9),1.26,a*(1-ss(4.2,4.5,t)));o.grin=a*(1-.7*Math.max(0,sin(t*5.6)));o.gasp=a*.8*Math.max(0,sin(t*5.6)-.35)}
+ const a=1-ss(4.35,4.65,t);if(a>0){const w=PULL(t),h=Math.max(0,sin(t*5.6))*bump(-1,-.9,4.2,4.4,t);ly=.09*h;p[1]-=.03*w;p[2]=mix(p[2],-7-12*w,a);p[3]=mix(p[3],-12+4*w,a);p[8]+=.06*a;p[11]-=.10*a;go(p,'n',.47-.04*w,1.12,a);go(p,'f',-.42-.02*sin(t*9),1.26,a*(1-ss(4.2,4.5,t)));o.grin=a*(1-.7*Math.max(0,sin(t*5.6)));o.gasp=a*.8*Math.max(0,sin(t*5.6)-.35)}
  d=t<4.4?1:t<7?cos(PI*bump(4.4,4.7,5.55,5.85,t)):1;const bl=bump(4.95,5.05,5.3,5.5,t),inh=bump(4.65,4.9,4.95,5.05,t);p[2]+=-9*inh+13*bl;p[3]+=-6*inh+2*bl;o.gasp=Math.max(o.gasp,.5*inh,.75*bl);
  // she takes the folded drawing from the bench, looks round: did he see it?
  go(p,'n',.27,.86,bump(5.7,5.95,6.0,6.25,t));const hd=ss(6.05,6.35,t)*(1-ss(8.2,8.5,t));go(p,'n',.20,.92,hd*(1-ss(7.35,7.7,t)));o.grin=Math.max(o.grin,bump(5.9,6.1,6.6,6.9,t)*.8);o.s=Math.max(o.s,bump(6.8,7.05,8.3,8.7,t)*.55);p[3]+=-10*bump(5.8,6.0,8.0,8.4,t);
@@ -90,7 +90,7 @@ export function paper(t){const lie=[1.24,G(1.24)+.55];if(t<5.95)return{p:lie,fla
  if(t<30.65){const e=tailEnd(t),h=handOf(girl(Math.min(t,18)),'n'),k=ss(7.95,8.1,t),b=tail(t),q=b[b.length-2];return{p:[mix(h[0],e[0],k),mix(h[1],e[1],k)],r:cl((e[0]-q[0])*-6,-1.2,1.2)*k,scarf:1}}
  const P=pose(t);if(t<33.4){const n=handOf(P,'n');return{p:n,r:.1}}if(t<42.85){const f=handOf(P,'f');return{o:[f[0]+P.dir*.13,f[1]+.125],r:.10+.05*sin(t*9)*(t<38.8)}}
  const a=artAt(t),k=ss(42.85,43.15,t),f=handOf(P,'f'),h=ss(46.25,46.6,t),g=handOf(girl(t),'f'),A=[mix(f[0]+P.dir*.13,a[0],k),mix(f[1]+.125,a[1],k)];return{o:[mix(A[0],g[0]-.02,h),mix(A[1],g[1]-.15,h)],r:mix(.10,0,k)+.12*h,two:ss(44.4,44.55,t)*(1-ss(46.2,46.3,t)),k:mix(1,.84,k)-.06*h}}
-export const reading=t=>({a:bump(31.0,31.3,33.3,33.6,t),open:ss(31.4,31.95,t)});
+export const reading=t=>({a:bump(31.0,31.35,33.05,33.6,t),open:ss(31.4,31.95,t)});
 // ---- the cake: how much of each flame is left, and the smoke
 export const flame=(i,t)=>1-ss(5.08+.035*(5-i),5.14+.035*(5-i),t),lean=t=>bump(5.0,5.08,5.25,5.4,t),smoke=t=>t<5.15?-1:t-5.15;
 // ---- sled, suitcase, bus
@@ -99,7 +99,7 @@ export const bagAt=t=>{if(t>=35.5)return{x:-1.60+.02,k:1,y:0,back:1};if(t>24.6)r
 export const BUS=T_([35,-16],[36.6,-11],[39.0,-3.6],[39.7,-3.25],[60,-3.25]);
 // ---- the others, each behind a screen
 const cr=(t,x,v,sc,hat,q,ly)=>{const[p]=stride(x,v,sc,{run:.6});p[2]=5;p[3]=13+2*sin(t+q);go(p,'f',.40,1.20+.008*sin(t*6+q),1);return per(p,x,ly,1,t,sc,{hat,blink:blk(t,q),scr:1,scroll:t*.5+q})};
-export function crowd(t){const L=[];if(t<7){L.push(cr(t,2.34+1.05*t,1.05,.95,'beanie',.7,.10),cr(t,2.80+1.05*t,1.05,.98,'cap',1.4,.10),cr(t,-1.5+1.18*t,1.18,.93,'bun',.2,.13),cr(t,-2.3+1.18*t,1.18,.97,'',1.9,.13))}
+export function crowd(t){const L=[];if(t<7){L.push(cr(t,2.34+.80*t,.80,.95,'beanie',.7,.10),cr(t,2.80+.84*t,.84,.98,'cap',1.4,.10),cr(t,-1.5+1.18*t,1.18,.93,'bun',.2,.13),cr(t,-2.3+1.18*t,1.18,.97,'',1.9,.13))}
  if(t>18&&t<24.6){const u=t-20;L.push(cr(t,10.95+.60*u,.60,.90,'cap',.3,.08),cr(t,11.48+.60*u,.60,.88,'',1.1,.10))}return L}
 // ---- footprints
 export const prints=t=>{const L=[],m=t<33.6?X(t):XB,h=t<18.95?GX(t):8.62;for(let i=2;i*.62<m-.12;i++)L.push([i*.62,.10+.045*(i%2),1,.55]);let x=1.5,i=0;while(x<h-.05){const s=x<3.8?.64:x<6?.77:.9;if(x<3.9||x>5.7)L.push([x,.235+.03*(i%2),s*.9,.62]);x+=.60*s;i++}if(t>30)for(let j=0;j<5;j++)L.push([-.55-.27*j,.12+.05*(j%2),-.9,.6]);return L};
@@ -107,6 +107,6 @@ export const trail=t=>{const L=[];for(let u=19.1;u<Math.min(t,24.2);u+=.40){cons
 export const glass=t=>({a:bump(E.glass,25.95,27.4,27.7,t),look:bump(26.3,26.6,26.95,27.2,t),s:.75});
 export const FLY=[],HELD=[[11.2,15.1]],SOLID=[],ground=x=>G(x),QUIET=[[24.65,25.4]],FASTARM=[[27.5,27.8]];
 // ---- camera
-const CZ=T_([0,300],[1.4,300],[3.6,322],[7.9,330],[9.6,285],[11.8,272],[13.6,278],[16.0,290],[17.6,312],[19,314],[21,300],[24.2,302],[28.2,300],[30,310],[31,330],[33.4,300],[34.6,282],[38,284],[39.4,306],[42.8,306],[44.8,330],[46.4,322],[48.6,288],[52,282]),CO=T_([0,-.35],[1.5,-.62],[4.6,-.72],[6.8,-.72],[8.2,-.45],[9.6,-.45],[11.6,-1.12],[14.2,-1.12],[15.6,-.40],[17.6,-.55],[19.2,-.55],[20.8,-.34],[24.2,-.33],[28.3,-.2],[30,-.05],[33.4,-.05],[34.8,-.30],[60,-.30]),CA=T_([37,-.9],[39,-1.95],[41.8,-2.0],[43,-2.38],[60,-2.42]);
+const CZ=T_([0,276],[1.2,289],[2.4,306],[3.6,324],[4.8,336],[7.9,330],[9.6,285],[11.8,272],[13.6,278],[16.0,290],[17.6,312],[19,314],[21,300],[24.2,302],[28.2,300],[30,310],[31,330],[33.4,300],[34.6,282],[38,284],[39.4,306],[42.8,306],[44.8,330],[46.4,322],[48.6,288],[52,282]),CO=T_([0,-.35],[1.5,-.56],[3.0,-.67],[4.6,-.76],[6.8,-.72],[8.2,-.45],[9.6,-.45],[11.6,-1.12],[14.2,-1.12],[15.6,-.40],[17.6,-.55],[19.2,-.55],[20.8,-.34],[24.2,-.33],[28.3,-.2],[30,-.05],[33.4,-.05],[34.8,-.30],[60,-.30]),CA=T_([37,-.9],[39,-1.95],[41.8,-2.0],[43,-2.38],[60,-2.42]);
 export const cam=t=>{const z=CZ(t),k=ss(37.2,38.8,t);return{x:mix(X(t)+CO(t),CA(t),k),y:348/z,z}};
 export const WORDS=[['One moment.',2.85,5.1,330],['She stopped asking.',21.2,23.6,330],['He finally looked up.',28.75,31.05,330],['One moment.',40.65,42.8,330],["They won't ask forever.",47.1,60,330]];
