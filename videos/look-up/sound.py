@@ -52,7 +52,7 @@ for i, m in enumerate((62, 69, 74, 76)): tune(m, s + .36 * i, .36 if i < 3 else 
 M.cut(13.88, E['go2'] + .02); fx(marimba(59, .8), 14.2, -8, .1, .5); fx(L.breath({}), 14.25, -15, .1, .3)
 # ---- 3, grown up. No pull, no note
 g = E['go2'] + .03; mu(kick(), g, -1); groove(g, 17.3, .20, -5, 2.0); groove(17.35, 18.9, .20, -13, .6)
-for a in (16.95, 17.15): fx(L.tick({}), a, -14, -.2, .2)
+fx(L.wind({'dur': 3.2}), 14.9, -13, .2, .3); fx(breathy(1.3) * .5, 16.4, -16, -.4, .1)
 for m in (62, 66, 69): mu(strings(m, 3.2, .9, 1.2), 17.0, -13, (m % 3 - 1) * .4, .7)
 fx(L.breath({}), 18.15, -13, -.3, .3); mu(piano(69, 3), 18.3, -10, -.3, .8); mu(piano(66, 3), 18.95, -11, -.3, .8); mu(piano(62, 3), 19.5, -12, -.3, .8)
 # ---- 4, to nobody: faster, fuller, emptier
