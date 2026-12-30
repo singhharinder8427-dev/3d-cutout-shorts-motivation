@@ -4,9 +4,19 @@
    "2026-12-30 01:28 UTC",
    "board",
    "storyboard shown to the user in the looked-back chat"
+  ],
+  [
+   "2026-12-30 01:42 UTC",
+   "build",
+   "user: Build Dad film (last line 1)"
+  ],
+  [
+   "2026-12-30 01:51 UTC",
+   "render",
+   "full film, before the inspection"
   ]
  ],
- "stage": "board",
- "note": "storyboard shown to the user in the looked-back chat",
- "time": "2026-12-30 01:28 UTC"
+ "stage": "render",
+ "note": "full film, before the inspection",
+ "time": "2026-12-30 01:51 UTC"
 }
