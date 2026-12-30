@@ -20,7 +20,7 @@ window.draw=async f=>{const t=K.story(f),c=K.cam(t),z=c.z,S=N.at(c),hp=K.hope(t)
  const vis=(x,w)=>Math.abs(x-c.x)*z<540+w*z,bx=K.BUS(t);
  const places=()=>{if(vis(K.BENCH,1.2)){const[X,Y]=S(K.BENCH,K.G(K.BENCH));M.bench(X,Y-.09*z,z);const[CX]=S(K.CAKE,0);if(t<20)M.cake(CX,Y-.59*z,1.43*z,i=>K.flame(i,t),K.lean(t),K.smoke(t))}
   for(const[x,h]of[[K.STOP,2.1]])if(vis(x,.5)&&(x>0||t>30)){const[X,Y]=S(x,K.G(x));M.sign(X,Y-.11*z,.84*z)}};
- const theSled=()=>{const q=K.sled(t),[X,Y]=S(q.x,K.G(q.x));if(vis(q.x,1)){g.fillStyle='rgba(5,8,16,.30)';g.save();g.translate(X,Y-.07*z);g.rotate(q.a);g.beginPath();g.ellipse(0,3,.42*z,.03*z,0,0,T2);g.fill();g.restore();M.sled(X,Y-.08*z,.74*z,q.a)}};
+ const theSled=()=>{const q=K.sled(t),[X,Y]=S(q.x,K.G(q.x));if(vis(q.x,1)){g.fillStyle='rgba(5,8,16,.30)';g.save();g.translate(X,Y-.03*z);g.rotate(q.a);g.beginPath();g.ellipse(0,3,.42*z,.03*z,0,0,T2);g.fill();g.restore();M.sled(X,Y-.035*z,.74*z,q.a)}};
  const theBag=()=>{const q=K.bagAt(t);if(q.far){const[X,Y]=K.project(q.x,q.k,c);M.bag(X,Y,.92*z*q.k);return}if(vis(q.x,.5)){const[X,Y]=S(q.x,K.G(q.x));g.fillStyle='rgba(5,8,16,.4)';g.beginPath();g.ellipse(X,Y+3,.26*z,.035*z,0,0,T2);g.fill();M.bag(X,Y,.92*z)}};
  if(t>35&&vis(bx,4.8)){const[X,Y]=S(bx,K.G(-3));M.bus(X,Y-.13*z,.89*z,1);for(let i=0;i<8;i++)if(t<39.7)disc(X-(.6+4*rnd(i,1))*z,Y-.12*z-rnd(i,2)*20,4+7*rnd(i,3),'#c9d4ea',.35)}else if(t>35.4)glow(...S(bx,.5),1.6*z,'255,214,150',.5,'screen');
  // ---- everybody
