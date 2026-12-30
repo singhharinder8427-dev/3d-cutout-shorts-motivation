@@ -1,0 +1,45 @@
+{
+ "loud": [
+  {
+   "name": "the third lamp, the whole band",
+   "from": 12.82,
+   "to": 13.57
+  },
+  {
+   "name": "the crash",
+   "from": 21.85,
+   "to": 22.4
+  },
+  {
+   "name": "she rides alone",
+   "from": 31.1,
+   "to": 32.15
+  },
+  {
+   "name": "three steps alone",
+   "from": 45.76,
+   "to": 46.51
+  },
+  {
+   "name": "the end",
+   "from": 46.66,
+   "to": 47.71
+  }
+ ],
+ "quiet": [],
+ "black": [],
+ "moments": [
+  4.09,
+  8.25,
+  12.87,
+  14.53,
+  19.93,
+  21.9,
+  25.51,
+  29.76,
+  40.78,
+  43.48,
+  44.23,
+  45.81
+ ]
+}
