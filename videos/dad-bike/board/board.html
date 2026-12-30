@@ -1,0 +1,79 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Quiet;src:url(/fonts/montserrat-latin-500-normal.woff2)}body{margin:0;background:#000}canvas{display:block}</style><canvas id=o width=1080 height=1920></canvas>
+<script type="module">
+import {hero,defs} from '/kit/glow-heart/hero.js';import {faced,full,set,S0,gait,reach,hand,neck,C,mix,ss,U} from '/kit/flat2d/people.js';import {night} from '/kit/flat2d/night.js';import {stage} from '/kit/flat2d/draw.js';import {street,SEA,S_,W,H,GP} from '../street.js';
+const g=document.getElementById('o').getContext('2d'),N=night(g),R=street(g,N),ST=stage(g),T2=Math.PI*2;await document.fonts.load('500 52px Quiet');
+const paint=async b=>{const im=new Image();im.src='data:image/svg+xml;charset=utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs}${b}</svg>`);await im.decode();g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(im,0,0);g.restore()};
+// anybody: x, pose, direction, size. tail = how his or her scarf flies: [dx,dy] steps in metres from the neck, as if looking right
+const WIND=[[-.09,.02],[-.19,.05],[-.29,.03],[-.40,.08],[-.52,.05]],HANG=[[-.075,-.06],[-.105,-.16],[-.12,-.27],[-.125,-.38]];
+const who=async(x,p,S,z,{y=0,dir=1,sc=1,tail,...o}={})=>{const P={...full(p,0,0,dir,0),col:'hero',heart:1,glow:1,s:0,set:0,blink:0,...o},F=faced(P);const nk=[F.x+Math.sin(F.lean)*130*U,F.y+Math.cos(F.lean)*130*U],r=tail?[[[nk[0]-.05,nk[1]-.01],...tail.map(([a,b])=>[nk[0]+a,nk[1]+b])],[[nk[0]-.05,nk[1]-.03],...tail.map(([a,b],i)=>[nk[0]+a*.9,nk[1]+b-.05-.015*i])]]:null,X=x+P.x*sc,Y=y+P.y*sc,[A,B]=S(X,Y);
+ if(P.col==='hero'){const h=S(x+dir*sc*(p[0]+(Math.sin(P.lean)*84+Math.cos(P.lean)*18)*U),y+sc*(p[1]+(Math.cos(P.lean)*84-Math.sin(P.lean)*18)*U));N.glow(...h,.8*z,'255,177,78',.42*P.glow,'screen')}
+ await paint(`<g transform="translate(${A} ${B}) scale(${dir*U*z*sc} ${U*z*sc})">${hero(F,r)}</g>`);return{P,x,y,sc,dir,h:w=>{const q=hand(P.raw,w);return[x+dir*q[0]*sc,y+q[1]*sc]}}};
+const girl={col:'shade',girl:'pony',heart:0},shade=(x,w,S,z,y=0)=>{const[X,Y]=S(x,y);g.fillStyle='rgba(5,8,16,.42)';g.beginPath();g.ellipse(X,Y+4,w*z,.04*z,0,0,T2);g.fill()};
+const reachW=(p,w,P,x,y,dir,sc)=>reach(p,w,(P[0]-x)*dir/sc,(P[1]-y)/sc);
+// she sits on her bike: hips on the seat, hands on the bars, feet on the pedals
+const ride=(x,k,sc,b,{lean=20,head=-6,rot=0}={})=>{const Q=(a)=>[a[0]/sc,a[1]/sc],s=Q(b.seat),p=set(S0,{hx:s[0],hy:s[1]+.075,lean,head});const f=b.ped.map(Q);p[8]=f[0][0]-.05;p[9]=f[0][1]+.06;p[10]=0;p[11]=f[1][0]-.05;p[12]=f[1][1]+.06;p[13]=0;reach(p,'n',(b.bar[0]-.09*k)/sc,(b.bar[1]+.02)/sc);reach(p,'f',(b.bar[0]-.05*k)/sc,(b.bar[1]+.03)/sc);return p};
+// him, running bent over behind the bike with one hand on the seat
+const push=(x,at,{u=.14,lean=30,run=1}={})=>{const p=run?gait(u,.80,.44,0,.8):gait(u,.62,.62,0,.8);p[2]=lean;p[3]=-lean*.55;const w='f';for(let i=0;i<10;i++){const l=p[2]*Math.PI/180,sx=p[0]+(Math.sin(l)*107+Math.cos(l)*13)*U,sy=p[1]+(Math.cos(l)*107-Math.sin(l)*13)*U,dx=at[0]-x-sx,dy=at[1]-sy,d=Math.hypot(dx,dy);if(d>.49){p[0]+=dx/d*(d-.49)*.4;p[1]+=dy/d*(d-.49)*.8}}return reach(p,w,at[0]-x,at[1])};
+const speed=(S,x,y,n,al=.35)=>{for(let i=0;i<n;i++){const[X,Y]=S(x-.1*i,y+.28*i);N.line(new Path2D(`M${X} ${Y}h${-90-30*(i%3)}`),'#c9d4ea',5,al)}};
+const vig=(a=.5)=>N.vignette(a),say=(s,x,y,a=1)=>{g.save();g.globalAlpha=.95*a;g.font='500 52px Quiet';g.textAlign='center';g.letterSpacing='1.5px';g.shadowColor='rgba(12,16,30,.8)';g.shadowBlur=16;g.fillStyle='#fdf1dc';g.fillText(s,x,y);g.restore()};
+// the two of them on the move
+const duo=async(S,z,{x,k,sc,col,lean=20,rot=0,ped=.5,train=0,basket=0,tass=0,gopt={},dad={},gap=.66,u=.14,dl=30,before})=>{shade(x,.62*k,S,z);shade(x-gap*Math.max(.9,k),.32,S,z);const b0=R.BK(k),dx=x-(gap+.12*(k-.5)),at=[x-.29*k,.80*k],dp=push(dx,at,{u,lean:dl,...dad.p});
+ await who(dx,dp,S,z,{tail:WIND,...dad});const b=R.bike(x,0,k,S,z,{col,ped,train,basket,tass});const p=ride(x,k,sc,b,{lean});if(before)before(b);await who(x,p,S,z,{sc,tail:WIND,sway:26,...girl,...gopt});
+ // his hand stays on top of the seat
+ g.setTransform(z,0,0,-z,W/2-CAM.x*z,GP);const P={...full(dp,dx,0,1,0),col:'hero',glow:1};ST.armTop(P,'f',{only:1});g.setTransform(1,0,0,1,0,0)};
+let CAM;const place=(c,sea,o)=>{CAM=c;return R.world(c,sea,o)};
+const friend=async(S,z,x,k,sc,o)=>{shade(x,.5*k,S,z,o.y||0);const b=R.bike(x,o.y||0,k,S,z,{col:o.col,ped:o.ped});await who(x,ride(x,k,sc,b,{lean:24}),S,z,{sc,y:o.y||0,col:'shade',heart:0,...o.who})};
+const V={
+// 1
+1:async()=>{const c={x:0,z:400},{S}=place(c,SEA.summer,{off:-.2,first:2}),z=c.z;R.lamp(...S(-1.15,.02),z*.78,.9);R.mailbox(...S(1.22,.06),z*.8);
+ {const[X,Y]=S(-.2,-.55);g.globalAlpha=.5;g.strokeStyle='#d9b8c8';g.lineWidth=6;for(let i=0;i<4;i++){g.strokeRect(X-330+i*92,Y-90,84,44)}g.globalAlpha=1}
+ await duo(S,z,{x:.42,k:.60,sc:.60,col:'#c05a72',train:0,tass:1,ped:.7,lean:14,gopt:{gasp:.75,sway:20},dad:{grin:1},gap:.62,dl:46,u:.12});speed(S,-1.0,.35,4);vig(.42);say('“I’ve got you.”',620,400)},
+// 2
+2:async()=>{const c={x:0,z:350},{S}=place(c,SEA.autumn,{off:-5.6,first:4}),z=c.z;R.lamp(...S(-.55,.02),z*.80,1);R.leaves(c,SEA.autumn,90);R.mailbox(...S(-1.4,.06),z*.8,0);
+ await duo(S,z,{x:.50,k:.74,sc:.72,col:'#4f8f93',ped:1.3,lean:18,basket:1,gopt:{grin:.9,sway:30},dad:{grin:.8},gap:.86,dl:38,u:.55});speed(S,-1.05,.4,4);vig(.42)},
+// 3
+3:async()=>{const c={x:.05,z:320},{S}=place(c,SEA.spring,{off:-2.4,first:7}),z=c.z;R.lamp(...S(.95,.02),z*.82,1);R.leaves(c,SEA.spring,40);
+ await friend(S,z,-1.05,.86,.80,{y:.30,col:'#8a7a4f',ped:.2,who:{hat:'cap',grin:1}});await friend(S,z,1.32,.86,.82,{y:.30,col:'#5a6fa0',ped:1.8,who:{hat:'bun',grin:1}});
+ await duo(S,z,{x:.46,k:.86,sc:.82,col:'#8a6fa8',ped:.4,lean:18,gopt:{s:.55,sway:20},dad:{grin:.7},gap:.98,dl:30,u:.2,before:b=>{}});
+ {const[X,Y]=S(.235,.97);g.save();g.translate(X,Y);g.rotate(.32);R.rr(-46,-52,74,104,22,'#0b1126');R.rr(-41,-47,64,94,18,'#c0894a');R.rr(-34,-2,48,34,8,'#9c6a36');g.restore()}vig(.42)},
+// 4
+4:async()=>{const c={x:0,z:315},{S}=place(c,SEA.summer,{off:-4.3,first:1}),z=c.z;R.lamp(...S(-1.3,.02),z*.82,1);
+ const bx=1.28,q=set(S0,{hy:.742,lean:-7,head:4,ns:20,ne:70,fs:16,fe:84});shade(bx,.28,S,z);const B=await who(bx,q,S,z,{dir:-1,sc:.98,col:'shade',heart:0,hat:'cap',gasp:.5});{const h=B.h('f'),[X,Y]=S(h[0]-.02,h[1]+.05);N.line(new Path2D(`M${X} ${Y+44}L${X-6} ${Y-54}`),'#4f7a5c',7);for(let i=0;i<6;i++){const a=i/6*T2;N.disc(X-6+Math.cos(a)*15,Y-62+Math.sin(a)*15,12,'#d9788f')}N.disc(X-6,Y-62,9,'#f0d28a')}
+ await duo(S,z,{x:.20,k:1,sc:.90,col:'#a8524c',ped:2.4,lean:12,gopt:{s:.2,blink:.9,set:.35,sway:8},dad:{set:.75,s:0},gap:1.06,dl:22,u:.3});vig(.42)},
+// 5
+5:async()=>{const c={x:0,z:330},{S}=place(c,SEA.autumn,{off:-6.6,first:3}),z=c.z;R.lamp(...S(1.15,.02),z*.82,1);R.leaves(c,SEA.autumn,70);const k=1,x=.28;shade(x,.6,S,z);
+ // the bike goes over because he does not let go
+ const dx=-.78,seat=[x-.29,.86],dp=push(dx,[-.10,.92],{lean:26,u:.1});dp[8]=.26;dp[9]=.056;dp[11]=-.40;reach(dp,'n',.60,.88);await who(dx,dp,S,z,{gasp:1,tail:HANG.map(([a,b])=>[a-.12,b+.10])});
+ const b=R.bike(x,.02,k,S,z,{col:'#a8524c',ped:.6,rot:-.30,pivot:[.5,.33]});const p=ride(x,k,.90,b,{lean:34,head:-10});p[2]=44;p[0]+=.10;p[1]+=.12;p[8]=.42;p[9]=.10;reach(p,'n',.62,1.10);reach(p,'f',.70,1.02);await who(x,p,S,z,{sc:.90,...girl,gasp:1,tail:WIND.map(([a,b])=>[a,b+.12]),sway:44});g.setTransform(z,0,0,-z,W/2-c.x*z,GP);ST.armTop({...full(dp,dx,0,1,0),col:'hero',glow:1},'f',{only:1});ST.armTop({...full(dp,dx,0,1,0),col:'hero',glow:1},'n',{from:1});g.setTransform(1,0,0,1,0,0);
+ for(let i=0;i<9;i++){const[a,q,r]=N.D[i+9],[X,Y]=S(.75+.5*a,.05+.35*q);N.disc(X,Y,5+10*r,'#b3a99c',.55)}vig(.42);say('“Dad. Let go.”',500,380)},
+// 6
+6:async()=>{const c={x:.05,z:350},{S}=place(c,SEA.autumn,{off:-6.2,first:3}),z=c.z;R.lamp(...S(1.2,.02),z*.80,1);R.leaves(c,SEA.autumn,70);
+ {const[X,Y]=S(.98,-.12);g.fillStyle='rgba(5,8,16,.42)';g.beginPath();g.ellipse(X,Y+14,.85*z,.16*z,0,0,T2);g.fill();g.save();g.translate(X,Y);g.transform(1,0,-.35,.42,0,0);R.bike(0,-.55,1,(a,b)=>[a*z,-b*z],z,{col:'#a8524c',ped:.6});g.restore()}const gx=.34,q=set(S0,{hy:.70,hx:-.02,lean:13,head:-12,nx:.12,fx:-.14,ns:22,ne:12});reach(q,'f',.46,1.10);shade(gx,.3,S,z);
+ const dx=-.72,p=set(S0,{hx:-.05,hy:.42,lean:12,head:-10,nx:.22,fx:-.30,fy:.1,fa:-58});reach(p,'n',.40,.78);reach(p,'f',.44,.96);shade(dx,.42,S,z);await who(dx,p,S,z,{s:.9,tail:HANG});
+ const G=await who(gx,q,S,z,{dir:-1,sc:.90,...girl,set:.35,tail:HANG,sway:0});{const f=G.P,[X,Y]=S(gx-.90*.10,.36);N.disc(X-6,Y,13,'#c0524f',.95);N.line(new Path2D(`M${X-6} ${Y+8}q-4 16 2 30`),'#c0524f',6)}vig(.42)},
+// 7
+7:async()=>{const c={x:-.05,z:290},sea=SEA.night,{S}=place(c,sea,{off:-3.2,first:5}),z=c.z;for(const[x,u,a]of[[1.55,.50,.95],[.72,.66,1],[-1.45,.86,.9]])R.lamp(...S(x,.05),z*u,a);
+ const gx=1.12,ks=.62;shade(gx,.34,S,z,.10);const b=R.bike(gx,.10,ks,S,z,{col:'#a8524c',ped:1.0});await who(gx,ride(gx,ks,.56,b,{lean:20,head:-10}),S,z,{sc:.56,y:.10,...girl,grin:1,tail:WIND,sway:36});
+ const p=set(S0,{hy:.735,lean:10,head:-2,nx:.20,fx:-.20,ns:4,ne:14});reach(p,'f',.50,.98);shade(-.80,.32,S,z);await who(-.80,p,S,z,{s:.45,tail:HANG,glow:.8});vig(.48)},
+// 8
+8:async()=>{const c={x:0,z:300},sea=SEA.winter,{S,info,u,yH}=place(c,sea,{off:-2.1,first:2,on:[2],porch:1}),z=c.z;
+ // the porch, near: he sits on the steps and waits
+ const X0=S(-1.35,0)[0];R.rr(X0-240,560,1100,760,0,'#3a4460');for(let i=1;i<13;i++)N.line(new Path2D(`M${X0-240} ${560+i*58}h1100`),'#0b1020',3,.18);R.rr(X0-280,470,1180,110,0,'#1d2438');R.rr(X0-280,452,1180,26,10,'#aeb9d0');R.rr(X0+300,790,250,510,6,'#7a4640');R.rr(X0+350,840,150,150,6,'#f0b468');N.glow(X0+425,915,240,'255,190,110',.35);N.disc(X0+515,1060,9,'#e2c48c');N.glow(X0+640,800,430,'255,196,118',.55);R.rr(X0+616,770,48,66,10,'#ffd99a');R.win(X0-90,820,250,260,1,{who:'lamp'});for(const q of[-190,800])R.rr(X0+q,580,46,720,3,'#8d90a6');
+ for(let i=0;i<3;i++)R.rr(X0+170-i*46,1296+i*52,540+i*92,56,3,['#6b7088','#5d627a','#50556c'][i]);R.rr(X0+124,1346,632,9,4,'#aeb9d0');
+ // her first bike hangs by the door
+ {const SS=(a,b)=>[X0+690+a*300,1170-b*300];R.rr(X0+684,955,12,92,3,'#141a2b');R.bike(0,0,.60,SS,300,{col:'#c05a72',tass:1,ped:.5})}
+ g.fillStyle='#a7b2c9';g.fillRect(0,1452,W,H);g.fillStyle=N.lin(0,1452,0,H,[[0,'#93a0ba'],[1,'#3d4862']]);g.fillRect(0,1452,W,H);
+ const SP=(a,b)=>[X0+440+a*330,1450-b*330],p=set(S0,{hx:0,hy:.36,lean:12,head:4,nx:.40,fx:.32,ns:34,ne:52,fs:38,fe:46});await who(0,p,SP,330,{s:.6,tail:HANG,glow:.75});for(let i=0;i<70;i++){const[a,q,r,v]=N.D[i+40];N.disc(a*W,q*H*.95,2+4.5*v,'#e3e9f5',.35+.4*r)}vig(.5)},
+// 9
+9:async()=>{const c={x:0,z:370},{S}=place(c,SEA.summer,{off:-.2,first:2}),z=c.z;R.lamp(...S(-1.25,.02),z*.78,.9);R.mailbox(...S(1.28,.06),z*.8);
+ const x=.10,p=set(S0,{hy:.70,lean:22,head:-6,nx:.16,fx:-.14});walker(S,z,x+.46);reach(p,'n',.40,.80);reach(p,'f',.44,.84);shade(x,.34,S,z);await who(x,p,S,z,{grit:.8,s:.45,tail:HANG,glow:.9});
+ const gx=-.53,q=gait(.12,.5,.62,0,.5);q[2]=8;q[3]=-4;const sc=.93;reachW(q,'n',[x-.10,1.02],gx,0,1,sc);shade(gx,.32,S,z);await who(gx,q,S,z,{sc,...girl,grin:.7,tail:HANG,sway:6});walkerFront(S,z,x+.46);g.setTransform(z,0,0,-z,W/2-c.x*z,GP);ST.armTop({...full(p,x,0,1,0),col:'hero',glow:.9},'n',{from:1});g.setTransform(1,0,0,1,0,0);vig(.42);say('“I’ve got you, Dad.”',640,330)},
+// 10
+10:async()=>{const c={x:0,z:330},{S}=place(c,SEA.morning,{off:-.2,first:2}),z=c.z;R.lamp(...S(1.38,.02),z*.80,0);R.mailbox(...S(-1.45,.06),z*.8);
+ walker(S,z,-.42);walkerFront(S,z,-.42);const x=.48,p=gait(.12,.5,.62,0,.6);p[2]=4;p[3]=-8;p[4]=-38;p[5]=22;p[6]=62;p[7]=20;shade(x,.32,S,z);await who(x,p,S,z,{grin:1,tail:HANG,glow:1.2});
+ const gx=-.98,sc=.93,q=set(S0,{hy:.735,lean:12,head:-6,nx:.18,fx:-.16});reach(q,'n',.44,.96);reach(q,'f',.52,1.06);shade(gx,.32,S,z);await who(gx,q,S,z,{sc,...girl,grin:1,tail:HANG,sway:8});vig(.28);say('Someone once ran behind you, too.',540,330)}};
+const WK=(S,z,x)=>{const P=(a,b)=>S(x+a,b);return{P,L:(a,c='#aab3c8')=>{const q=a.map(p=>P(...p));R.ln(q,'#0b1126',.045*z+6);R.ln(q,c,.045*z)}}};
+function walker(S,z,x){const{L,P}=WK(S,z,x);L([[-.06,.86],[-.02,.86],[.20,.05]],'#7f89a3');L([[.02,.60],[.12,.60]],'#7f89a3')}
+function walkerFront(S,z,x){const{L,P}=WK(S,z,x);L([[-.16,.05],[-.10,.80],[-.04,.84],[.04,.80],[.10,.05]]);L([[-.13,.42],[.07,.42]]);for(const q of[-.16,.10]){const[X,Y]=P(q,.04);N.disc(X,Y-2,.045*z,'#c9a25a')}const a=P(-.10,.83),b=P(.05,.83);R.ln([a,b],'#0b1126',.07*z+5);R.ln([a,b],'#4a3a40',.07*z)}
+window.shot=async n=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);await V[n]()};document.title='ready';
+</script>
