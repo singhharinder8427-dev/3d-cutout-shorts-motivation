@@ -1,0 +1,96 @@
+{
+ "gate": "final",
+ "round": 1,
+ "passed": false,
+ "time": "2026-12-30 01:57 UTC",
+ "subject": "out/final.mp4",
+ "subject_sha": "50905c626f8a85da61b8dd905953766e4d0d4a8293a056fcb2f4145604b673c0",
+ "sources": "b4d84a9d732ffd505364d58f591ddda3eb53711493a698bd1e7e4c3fc2a3119f",
+ "items": {
+  "F1": [
+   "pass",
+   "Report on this file has 0 FAIL. All 15 sheets opened. The one LOOK (P10, last against first frame: 27) is fine: old men eating against the first dinner, same table and framing, no black."
+  ],
+  "F2": [
+   "fail",
+   "Dad's fork is in his hand at 1.17 s and gone in the next frame, 1.20 s, in mid-air. Camera is steady, no flicker or shake elsewhere on the sheets."
+  ],
+  "F3": [
+   "fail",
+   "By numbers only, I cannot hear. Slides (+4 to +5 dB), pan, drawer and forks are clear. The first stomach growl (3.25 s) is not in the check's list: fitted out of the mix it is about -10.8 dB against the film on a phone, below the -8 limit, and about 11 dB under the music at that moment. Second growl (13.95 s): about -13."
+  ],
+  "F4": [
+   "na",
+   "The film plans no full silence (QUIET is empty); the quiet kitchen at 29 s falls to about -35 dB and the slide comes in after it."
+  ],
+  "F5": [
+   "pass",
+   "By numbers: slide levels rise within 0.1 to 0.2 s of the hand moving (1.75, 12.5, 18.0, 29.9, 39.0), pan scrape at 6.9, fork at 42.7. Every step of son and dad has a sound event, though those at 35.3 and 35.8 are covered by the music."
+  ],
+  "F6": [
+   "pass",
+   "45.7 to 50.6: both eat from one plate, blossom at the window, 'That was never about food.' stands nearly five seconds, readable, covers no face."
+  ],
+  "F7": [
+   "pass",
+   "1080x1920, 30 fps, h264, 21 MB, 50.6 s."
+  ],
+  "F8": [
+   "pass",
+   "Title, short description, 5 hashtags, a question for the comments, and 'Animation, music and sound are our own' are there."
+  ],
+  "P1": [
+   "pass",
+   "qa.mjs run again: QA PASSED. SOLID is empty; by eye he walks in front of the chair and sits on it, nobody passes through table or chair."
+  ],
+  "P2": [
+   "na",
+   "Nothing is hit or broken in this film. Looked at 0.2 s before and after every contact: hands meet plate, lunch box, drawer and fork."
+  ],
+  "P3": [
+   "pass",
+   "Judged on film frames without text, no separate bare set drawn: table, spaghetti, lamp, fridge with drawings, window, clock, stove, pan, pot, lunch box, suitcase, headphones, phone, forks, all clear at once."
+  ],
+  "P4": [
+   "pass",
+   "Steps at 5.3, 11.4, 17.0, 23.8, 26.3 and 35.3 are planted and calm; sitting down and standing up is shown; no gliding seen."
+  ],
+  "P6": [
+   "pass",
+   "A dark lived-in kitchen with height marks, bills, seasons at the window; not a place of the night world. Hero blue with scarf and heart, only he has a heart; green Dad with moustache, ageing to white with glasses."
+  ]
+ },
+ "faults": [
+  {
+   "id": "F2",
+   "at": 1.2,
+   "what": "Dad's fork vanishes from his hand in one frame (frame 35 there, 36 gone) beside his face, before the hand goes down, and it is not on the plate afterwards. It is the opening, and the fork is the thing the ending is about. He should lay it down on the plate or table.",
+   "weight": "serious"
+  },
+  {
+   "id": "F3",
+   "at": 3.25,
+   "what": "The first stomach growl, the sound that shows Dad is lying, is about 11 dB under the music on a phone (about -10.8 dB against the film, limit -8). Same at 13.95 (about -13). Neither is in hero.json, so the film check never measured them.",
+   "weight": "serious"
+  },
+  {
+   "id": "F2",
+   "at": 37.25,
+   "what": "The pot lid rises by itself and fades away like a ghost in about 0.2 s; no hand takes it and it lies nowhere afterwards.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 45.0,
+   "what": "Dad's fork is gone from the plate for two frames (1350, 1351) before it is in his hand.",
+   "weight": "small"
+  },
+  {
+   "id": "F2",
+   "at": 6.83,
+   "what": "The fork jumps from the plate into Dad's hand in one frame and for a moment points down through the table edge.",
+   "weight": "small"
+  }
+ ],
+ "summary": "The story reads without a word, the kitchen is real and lived in, and the second fork is a strong ending. Sent back for two things: Dad's fork disappears in the opening, and the first growl that gives the lie away is buried under the music on a phone."
+}

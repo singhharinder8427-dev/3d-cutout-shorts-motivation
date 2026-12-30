@@ -14,9 +14,14 @@
    "2026-12-30 01:51 UTC",
    "render",
    "full film, before the inspection"
+  ],
+  [
+   "2026-12-30 02:03 UTC",
+   "sound",
+   "film ready for the user; one inspection (sent back: 2 serious, 3 small), all five repaired and checked by the maker, no second inspection"
   ]
  ],
- "stage": "render",
- "note": "full film, before the inspection",
- "time": "2026-12-30 01:51 UTC"
+ "stage": "sound",
+ "note": "film ready for the user; one inspection (sent back: 2 serious, 3 small), all five repaired and checked by the maker, no second inspection",
+ "time": "2026-12-30 02:03 UTC"
 }

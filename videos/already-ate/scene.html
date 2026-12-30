@@ -15,7 +15,7 @@ window.draw=async i=>{const t=K.story(i),v=K.view(t);B.reset();const D=K.dad(t),
  b.push(B.shade(D.x+30,1));if(s)b.push(B.shade(S.x-(S.e<3?16:10),.9*S.s/Z));
  const lunch=K.lunch(t),plate=B.plate(pl[0],K.food(t),pl[1])+fk.filter(f=>f[4]).map(FK).join('')+B.steam(pl[0],pl[1]-34-52*K.food(t),K.steamK(t),t),hf=fk.filter(f=>!f[4]);
  const front=t>22.75&&t<28.75,sf=S.e===3||(t<10.4&&t>5.2)||(S.e===4&&t<36.2),onTable=()=>{b.push(B.table(K.drawerK(t)),B.bills(K.bill(t),t))};
- const potN=t>35?K.potAt(t):null,pot=potN?B.pot(potN[0],potN[1],potN[3],potN[4],potN[2]):'';
+ const potN=t>35?K.potAt(t):null,pot=potN?B.pot(potN[0],potN[1],potN[3],potN[4],potN[2])+B.steam(potN[0],potN[1]-104,(1-ss(37.3,37.7,t))*.9,t):'';
  // behind the table, the table, what is on it, the arms over it
  if(s&&S.e===3&&t<27.2)b.push('');if(!front)b.push(d.body);if(s&&!(S.e===3))b.push(s.body);onTable();
  if(potN&&t>=36.25&&potN[1]>TOP-2)b.push(pot);b.push(plate);if(t>=6.05&&t<=9.9)b.push(pan);if(potN&&!(t>=36.25&&potN[1]>TOP-2)&&S.e===4)b.push(pot);

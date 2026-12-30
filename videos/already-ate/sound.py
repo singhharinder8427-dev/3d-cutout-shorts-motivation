@@ -35,9 +35,9 @@ def groove(a, b, db=-10, full=1., mel=None, bar0=0, soft=0):
         t += B; n += 1
 MEL = [71, 74, 71, 67, 71, 76, 74, 71, 72, 76, 79, 76, 74, 78, 74, 69]
 # ---- 1: hungry
-[(fx(kn(), .02 + .209 * i, -2 - .3 * i, .35, .15), fx(ding(2100 + 90 * (i % 2), .25), .02 + .209 * i, -12, .35, .2)) for i in range(7)]; fx(L.fire({'dur': 5}), 0, -30, -.4); groove(0, 1.4, -6, .8, None); fx(ding(1700), 1.5, -11, -.3, .2)
+[fx(kn(), .02 + .209 * i, -1 - .3 * i, .35, .15) for i in range(7)]; fx(L.fire({'dur': 5}), 0, -30, -.4); groove(0, 1.4, -6, .8, None); fx(ding(1700), 1.5, -11, -.3, .2)
 s = E['slide1']; fx(slide(.85), s, -3, -.1, .15); fx(ding(1250, .5), s + .82, -9, .2, .25); mu(kick(), s + .1, -5); say(s + .15, -4); [mu(strings(m, 2.6, .4, 1.), s, -15, (k - 1) * .4, .5) for k, m in enumerate((55, 59, 62))]
-fx(growl(), E['growl1'], -3, -.2, .15); fx(L.cough({}), E['growl1'] + .55, -11, -.3, .15); [fx(ding(2300 + 120 * (i % 2), .22), b + .1, -10, .25, .2) for i, b in enumerate(E['bites'])]
+fx(growl(), E['growl1'], 5, -.2, .15); fx(L.cough({}), E['growl1'] + .75, -9, -.3, .15); [fx(ding(2300 + 120 * (i % 2), .22), b + .1, -10, .25, .2) for i, b in enumerate(E['bites'])]
 fx(slide(.4), E['back1'], -8, .1, .15); fx(ding(1900, .4), E['back1'] + .36, -11, -.1, .2); fx(L.wood_scrape({'dur': .3}), 4.95, -14, .3, .1); groove(2.6, 5.4, -14, .5, None, 1)
 # ---- 2: what is left in the pan
 fx(L.clank({}), E['pan'] + .35, -11, -.4, .25); fx(kn(), 6.98, -6, 0, .2); fx(ding(700, .5), 6.98, -9, 0, .3)
@@ -55,7 +55,7 @@ for i in range(4): fx(L.paper({'dur': .16}), 10.3 + .2 * i, -12, -.2, .1)
 for i in range(3): fx(L.paper({'dur': .16}), 15.9 + .24 * i, -12, -.2, .1)
 # ---- 3 and 4: the same evening again, and the beat grows
 groove(11.25, E['slide2'], -9, .9, MEL, 0); s = E['slide2']; fx(slide(.8), s, -2, -.1, .15); fx(ding(1250, .5), s + .78, -8, .2, .25); mu(kick(), s, -3); say(s + .15, -3); groove(s + .5, 15.55, -9, 1., None, 1)
-fx(growl(.6), E['growl2'], -6, -.2, .15); fx(slide(.4), E['back2'], -7, .1, .15); fx(ding(1900, .4), E['back2'] + .36, -10, -.1, .2)
+fx(growl(.7), E['growl2'], 5, -.2, .15); fx(slide(.4), E['back2'], -7, .1, .15); fx(ding(1900, .4), E['back2'] + .36, -10, -.1, .2)
 def phones(a, b, db):                                                          # his music, small and far inside the headphones
     n = 0; t = a
     while t < b: fx(band(snare() if n % 2 else kick(), 900, 6000), t, db + 6, .35, .05); fx(hat(), t + .125, db + 2, .35, .05); [fx(band(lead(m, .12), 700, 6000), t + .0625 * q, db + 3, .35, .05) for q, m in enumerate((76, 79, 83, 79))]; t += .25; n += 1
@@ -89,4 +89,5 @@ for m, dt in zip(SAY, STEP): warm(m, q - .85 + dt, -5, 2.); young(m + 12, q - .8
 [mu(piano(m, 2.6), q + .2, -7, (m % 5 - 2) * .2, .7) for m in (43, 55, 59, 62, 71, 83)]; [mu(strings(m, 1.8, .2, 1.), q + .2, -14, 0, .6) for m in (55, 59, 62, 71)]; fx(ding(2300, .9), q + .2, -8, .2, .5)
 for x, k in E['son']: fx(L.footsteps({'n': 1}), x, (-13, -12, -10, -10, -10)[k], .5, .1)
 for x, k in E['dad']: fx(L.footsteps({'n': 1}), x, -11, 0, .12)
+M.cut(E['growl1'] - .05, E['growl1'] + .85, .28); M.cut(E['growl2'] - .05, E['growl2'] + .75, .28)
 M.master(H + '/out/sound_raw.wav', end=.8)

@@ -1,5 +1,5 @@
 # Dad Always Said He Already Ate
-**Storyboard, 30 Dec 2026, waiting for the user.** Brief: `brief.md`. Pictures: `board/board1.jpg`, `board/board2.jpg`. About 49 s, no voice.
+**Storyboard, 30 Dec 2026, approved with "Build Dad film".** Brief: `brief.md`. Pictures: `board/board1.jpg`, `board/board2.jpg`. About 49 s, no voice.
 The user: "Draw Dad Already Ate."
 
 **In one sentence:** a father gives away his dinner for twenty years with one small lie, until his son tells him the same lie.
@@ -20,4 +20,5 @@ The user: "Draw Dad Already Ate."
 | 10 | 43 to 49 | They eat from one plate. Blossom at the window | last line | two forks, the tune complete |
 
 **He wins with what he gained (M15):** the lie of his father (1, 3, 4) is what he gives back (8).
-**Last line, options:** 1 That was never about food. (on the picture) 2 Some lies are love. 3 Someone went without for you. 4 Call home.
+**One fork in the house:** it travels with the plate and whoever eats uses it (1, 2, 3, 4). So the second fork (9) is new, and it is the answer. The son brings a pot, no bags; it holds only one plateful.
+**Last line, options:** 1 That was never about food. (chosen) 2 Some lies are love. 3 Someone went without for you. 4 Call home.
