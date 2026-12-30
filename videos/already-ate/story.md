@@ -1,4 +1,5 @@
 # Dad Always Said He Already Ate
+**FINAL (user, 30 Dec 2026: "Dad film is final"). 50.6 s. No new render without the user asking; `qa-lock.json` guards the picture.**
 **Storyboard, 30 Dec 2026, approved with "Build Dad film".** Brief: `brief.md`. Pictures: `board/board1.jpg`, `board/board2.jpg`. About 49 s, no voice.
 The user: "Draw Dad Already Ate."
 

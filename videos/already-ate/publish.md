@@ -1,4 +1,4 @@
-# Upload texts
+# Upload texts (final, 30 Dec 2026)
 **Title:** Dad Always Said He Already Ate
 **Description:**
 One plate. One small lie. Twenty years at the same kitchen table.

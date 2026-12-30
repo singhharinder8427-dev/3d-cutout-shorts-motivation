@@ -19,9 +19,14 @@
    "2026-12-30 02:03 UTC",
    "sound",
    "film ready for the user; one inspection (sent back: 2 serious, 3 small), all five repaired and checked by the maker, no second inspection"
+  ],
+  [
+   "2026-12-30 07:42 UTC",
+   "sound",
+   "FINAL: the user, 30 Dec 2026, \"Dad film is final\""
   ]
  ],
  "stage": "sound",
- "note": "film ready for the user; one inspection (sent back: 2 serious, 3 small), all five repaired and checked by the maker, no second inspection",
- "time": "2026-12-30 02:03 UTC"
+ "note": "FINAL: the user, 30 Dec 2026, \"Dad film is final\"",
+ "time": "2026-12-30 07:42 UTC"
 }
