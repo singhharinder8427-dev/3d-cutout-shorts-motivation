@@ -1,0 +1,8 @@
+# He Said "I'm Fine" Again: the brief (30 Dec 2026, waiting for the user)
+1. **Why:** nearly everyone says "I'm fine" when it is not true, and the people around them believe it. After the film the viewer should text one friend.
+2. **Special:** every "I'm fine" lets the water in his apartment rise a little. He goes on living in it: cooks with wet knees, works on a laptop that floats, brushes his teeth with water up to his chest. Funny first, then not. Nobody notices, because all they see is his smile on the phone. No blackout, no glowing heart as the plot. The music slowly goes under water with him. Not found on YouTube on 30 Dec 2026.
+3. **How people relate:** Mom asks on the phone if he is eating; the boss writes "All good?"; he tells his friends "next time" and lies back on the sofa.
+4. **The place:** a small apartment in the evening: sofa, lamp, fridge with magnets, plants, dirty dishes, a cat, rain and city windows outside. The things begin to float.
+5. **Captions** (as real messages): Mom: You eating? / I'm fine, Mom. - Boss: All good? / All good. - Friends: You coming? / Next time. - A friend, who does not ask: **I'm outside.** - Last line, options: 1 Ask twice. 2 Check on the one who's always fine. 3 You don't have to be fine. 4 Who would notice?
+   **The end:** he opens the door, the water runs out down the stairs. The friend sits down beside him on the wet floor. Nothing is solved, but he is not alone.
+6. **Relatable: yes.** Lived by almost everybody; the phone message is known in the first second; everyone has a friend to send it to; the water needs no explaining. **Weak point:** the topic "I'm fine" itself is often used, so the water must be beautiful and surprising from the first seconds.
